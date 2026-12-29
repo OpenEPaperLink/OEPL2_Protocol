@@ -49,6 +49,23 @@ have it too.
 - **Wi-Fi:** channel 26 overlaps Wi-Fi channel 13, and 25 overlaps 12–13. If a tag on such a channel has trouble, move
   your Wi-Fi off channels 12–13, or give the AP another channel.
 
+## Choosing a quiet channel
+
+Other 2.4 GHz equipment shares the air with your APs: Wi-Fi, Bluetooth, Zigbee and Thread devices (smart home
+gateways, border routers), even a microwave oven. A busy channel costs your tags retries and battery.
+
+- **A new AP measures by itself:** at its first connection it listens on every channel for a few seconds and takes
+  the quietest one that no other AP of yours uses.
+- **Channels…** on an AP's card measures again on request, and shows a bar per channel: how much of the time the
+  channel was busy, split into *Zigbee-like* and *Thread-like* 802.15.4 traffic, *other OEPL2 networks* nearby, and
+  *something else* (busy without 802.15.4 frames: Wi-Fi, Bluetooth and the like). The kinds of traffic are a guess from
+  what the AP hears; the table under the graph has the numbers. With tags, the AP keeps serving them while it
+  measures, so it takes a few minutes.
+- **Only 15, 20, 25 and 26 can be used** for OEPL2; the other channels are shown for context. If another channel is
+  clearly quieter, the dialog offers to move the AP there. Its tags find it again by themselves within a minute or
+  two. Nothing moves an AP with tags without you; a channel you set stays.
+- This needs AP firmware 030D or later (in development, for the ESP32-C6/H2 and the EFR32 alike).
+
 ## On the AP's page
 
 - **Radio:** switch an AP's radio off (it stops transmitting at once) and on.
