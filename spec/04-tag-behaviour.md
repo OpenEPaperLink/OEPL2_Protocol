@@ -15,8 +15,13 @@ battery rules).
 3. **Wrong code:** a JOIN_ACCEPT that fails verification under Kp increments `rejects`, which the tag sends in every
    following JOIN_REQ. When the coordinator sees it go up after a code was entered, it withdraws the accept and asks
    for the code again.
-4. **Paired:** the tag stores Kt, the network id, its channel and interval in non-volatile memory, shows that it is
-   paired, and continues with a scan.
+4. **Paired:** the tag stores Kt, the network id, its channel and interval in non-volatile memory, and continues with a
+   scan and its first CHECKIN (flag `paired`), without a reboot in between where it can avoid one.
+   - **The screen comes after the check-in:** the tag SHOULD NOT refresh its display before that first check-in has
+     been answered: a refresh takes seconds, and the coordinator (and the user waiting at it) only learns of the
+     pairing from the check-in. Until then the pairing code stays on the screen.
+   - After the answer it shows that it is paired, unless an image arrived with that answer: then the image replaces
+     the code, and the "paired" screen is skipped.
 
 Re-pairing gives a new Kt, and the tag's counter restarts low; the coordinator deletes the old key at the APs first.
 

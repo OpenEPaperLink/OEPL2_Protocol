@@ -33,6 +33,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)](../spec/06-commands.md) | – | – |
 | [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)](../spec/07-identify.md) | – | – |
 | [Tag counter rules (epoch stored before use, a used-up epoch drops the key)](../spec/02-security.md) | since 001F | since 010D |
+| [After pairing, the first check-in before the screen refresh](../spec/04-tag-behaviour.md) | ? | ? |
 | [Migration from OEPL1 through the bridge](../spec/13-oepl1-bridge.md) | yes | – |
 
 **Tested on:**
