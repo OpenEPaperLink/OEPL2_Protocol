@@ -29,6 +29,9 @@ battery rules).
      left its progress screen) shows that it is paired after its first answered check-in as well.
    - **Back from power-save** (a restart is the way out): the "sleeping" screen must not stay once the tag is online
      again. After its first answered check-in it shows its stored image again, or "paired" when it has none.
+   - **Icons over the image** (no signal, low battery) must not outlive a restart either: after the first answered
+     check-in the tag redraws its image when it can't be sure the icons on screen are still right. Unless that answer
+     is a REDRAW with icons: that one is drawn as asked, and nothing redraws over it.
 
 Re-pairing gives a new Kt, and the tag's counter restarts low; the coordinator deletes the old key at the APs first.
 
