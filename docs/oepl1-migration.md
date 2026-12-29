@@ -17,8 +17,8 @@ programmer, no opening the tag.
 ## Which tags
 
 - **ZBS243 (OEPL M2 family):** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD, 2.7" and 4.2" UC.
-- **Solum M3 (nRF52811):** the 4.3" and 2.2" BWR (OEPL types 2F and 31), with
-  [Tag_FW_nRF52811](https://github.com/OpenEPaperLink/Tag_FW_nRF52811). Migration has been done once so far.
+- **Solum M3 (nRF52811):** the 4.3", 2.2" and 11.6" BWR (OEPL types 2F, 31 and 37), with
+  [Tag_FW_nRF52811](https://github.com/OpenEPaperLink/Tag_FW_nRF52811). Moved over the air so far: a 2.2" and an 11.6".
 - **Not possible:** tags without an OEPL2 firmware (for example Gicisky/Telink tags). They are listed, so you can see
   them, but have no button.
 
@@ -31,4 +31,6 @@ programmer, no opening the tag.
 - **Check the address against the label before you migrate or pair.** Some OEPL1 firmware builds for the 88MZ100
   7.5" were made with a fixed address, so several of those tags can share one. A shared address can't be told apart on
   air; give such a tag its own address (its label's) first.
+- **Solum M3 tags keep their OEPL1 bootloader** after moving over the air (a new bootloader, which checks its copy,
+  only comes with a wired installation). Give them a fresh battery before moving them, and before their later updates.
 - **It is a firmware update:** don't remove the battery while the tag is fetching or applying it.
