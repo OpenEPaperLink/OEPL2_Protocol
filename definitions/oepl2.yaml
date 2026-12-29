@@ -383,6 +383,7 @@ groups:
       OEPL1_OFFER: {value: 0x32}
       OEPL1_DATA: {value: 0x33}
       TX_POWER: {value: 0x34}
+      SCAN: {value: 0x35, doc: "mask(4) perChannel(2) slice gap(2): measure channels (AP fw 030D+)"}
 
   link_event:
     prefix: OEPL2_E
@@ -409,3 +410,4 @@ groups:
       OEPL1_NEED: {value: 0xB1}
       OEPL1_XFER: {value: 0xB2}
       TXPOWER: {value: 0xB3}
+      SCAN: {value: 0xB4, doc: "40 bytes per measured channel (spec/12 Channel measurement)"}

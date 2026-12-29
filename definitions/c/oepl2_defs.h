@@ -283,6 +283,7 @@
 #define OEPL2_M_OEPL1_OFFER 0x32
 #define OEPL2_M_OEPL1_DATA 0x33
 #define OEPL2_M_TX_POWER 0x34
+#define OEPL2_M_SCAN 0x35  /* mask(4) perChannel(2) slice gap(2): measure channels (AP fw 030D+) */
 
 /* link_event (spec/12-ap-link.md) */
 #define OEPL2_E_AP_READY 0xA0
@@ -305,5 +306,6 @@
 #define OEPL2_E_OEPL1_NEED 0xB1
 #define OEPL2_E_OEPL1_XFER 0xB2
 #define OEPL2_E_TXPOWER 0xB3
+#define OEPL2_E_SCAN 0xB4  /* 40 bytes per measured channel (spec/12 Channel measurement) */
 
 #endif /* OEPL2_DEFS_H */

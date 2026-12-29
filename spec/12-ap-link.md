@@ -81,6 +81,7 @@ Byte 0 is the type.
 | 32 OEPL1_OFFER | c->a | `tag(8) imageId(4) size(4) dataVer(8)` (size 0 = withdraw) |
 | 33 OEPL1_DATA | c->a | `imageId(4) block offset(2) data(<= 1 KB)` |
 | 34 TX_POWER | c->a | `dBm` (int8): the radio clamps it to what it supports and answers B3 |
+| 35 SCAN | c->a | `mask(4) perChannel(2) slice gap(2)`: measure channels, see "Channel measurement" below. mask 0 stops a running scan |
 | A1 EV_JOIN | a->c | `tag(8) rssi lqi joinReq...` |
 | A2 EV_CHECKIN | a->c | `tag(8) ctr(4) rssi lqi cmdSeqSent(2) body` (the CHECKIN body as received, up to 64 bytes) |
 | A3 EV_BLOCK | a->c | `tag(8) imageId(4) block(2) sent retries noAck` |
@@ -99,6 +100,7 @@ Byte 0 is the type.
 | B1 EV_OEPL1_NEED | a->c | `tag(8) imageId(4) block` |
 | B2 EV_OEPL1_XFER | a->c | `tag(8) kind block parts frames lateMs(2)`: kind 0 block sent, 1 complete, 2 refused |
 | B3 EV_TXPOWER | a->c | `dBm` (int8): what the radio applied |
+| B4 EV_SCAN | a->c | 40 bytes per measured channel, see "Channel measurement" below |
 
 ## AP behaviour
 
@@ -149,3 +151,42 @@ at the APs (IMG_DEL) only when no tag has it queued any more.
   platform's own image verification.
 - **Trial and rollback:** the new image boots on trial and confirms itself when a coordinator session comes up. Without
   one within 120 s it restarts, and the previous image comes back.
+
+## Channel measurement
+
+The coordinator can ask an AP how busy channels are, to pick a quiet one for it: when the AP is added (before it has
+tags) and on request. AP firmware 030D and later; an older AP ignores SCAN.
+
+**SCAN** (35): `mask(4) perChannel(2) slice gap(2)`, little endian.
+- `mask`: bit n = channel n (11..26). Every channel can be measured; only 15, 20, 25 and 26 can be chosen.
+- `perChannel`: the total time to measure each channel, in ms.
+- `slice`: ms per visit to a channel; `gap`: ms back on the AP's own channel between visits.
+- **With tags, the AP keeps them served:** at most 20 ms per visit (a tag's check-in, with its retries, takes about as
+  long), at least 1000 ms between visits, and no visit while a transfer or a pairing exchange is going on, nor within
+  about 200 ms of a frame from one of its tags. A measurement costs a tag at most one missed check-in.
+- `mask` 0 stops a running scan.
+
+**EV_SCAN** (B4), one per channel once that channel is done, 40 bytes:
+
+| bytes | field | |
+|---|---|---|
+| 0 | channel | |
+| 1 | flags | bit0 = the AP's own channel, bit1 = the last one of this scan, bit2 = stopped early |
+| 2-3 | listenMs | time spent listening for frames |
+| 4-5 | samples | energy samples taken |
+| 6-7 | busy | samples at or above -75 dBm |
+| 8, 9 | avg, max | dBm (int8) over the energy samples |
+| 10-17 | hist | the share of samples per level (255 = all): below -95, -95, -85, -75, -65, -55, -45, -35 dBm and up |
+| 18-24 | Zigbee-like | `frames(2) airtime(4, µs) max(int8 dBm, -128 = none)`: 802.15.4 frames without MAC security, and ACKs |
+| 25-31 | Thread-like | the same, for frames with MAC security or a newer frame version |
+| 32-38 | other OEPL2 | the same, for PAN 0x4F32 frames from tags that are not in this AP's table, and from other APs |
+| 39 | reserved | |
+
+- The kinds of traffic are a guess from the frame header.
+- The AP's own tags and frames are not counted in the groups, but show in the energy on its own channel.
+- **Something else** (Wi-Fi, Bluetooth, a microwave oven) is the busy share minus the airtime share of the three
+  groups (airtime / listenMs), never below 0: an estimate, as frames and energy are measured in turns.
+
+**Choosing** (coordinator): among 15, 20, 25 and 26, leaving out other APs' channels (with more than four APs, the
+least used one), the lowest busy share, then the fewest foreign frames per second; when they are close, the channel
+farthest from the other APs. A channel set by hand stays; automatic moves of an AP with tags are off by default.
