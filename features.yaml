@@ -151,6 +151,11 @@ features:
     spec: spec/07-identify.md
     zbs243: "no"
     88mz100: "no"
+  - id: epoch_rules
+    title: Tag counter rules (epoch stored before use, a used-up epoch drops the key)
+    spec: spec/02-security.md
+    zbs243: "001F"
+    88mz100: "010D"
   - id: oepl1_migration
     title: Migration from OEPL1 through the bridge
     spec: spec/13-oepl1-bridge.md

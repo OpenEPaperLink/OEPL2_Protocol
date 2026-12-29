@@ -52,6 +52,11 @@ to something only the tag and AP know (ACK, PART_AUTH: see below).
     is lost while the key survives, the tag MUST drop its key and ask to be paired again. Wrapping to 0 would reuse
     nonces, and the APs would refuse the lower counters anyway. A new key may start from any counter: the
     coordinator registers it with the APs.
+  - **The pairing key too:** these rules cover every key the counter is used with: the tag key Ka and the key from
+    the pairing code, which seals the JOIN frames with the same counter. Dropping a key drops the pairing code with it,
+    so the next pairing shows a new code; an unpaired tag whose epoch restarts gets a new code as well.
+  - **Order:** when dropping, delete the key and the code first and reset the epoch last, so a power loss in between
+    never leaves an old key with a new count.
   - **Damaged storage:** a tag may skip ahead by more epochs than can have been lost; the APs accept any higher
     counter.
 - **AP counters:** `session << 16 | n`. The coordinator hands out a new, never-reused 16-bit `session` on every link
