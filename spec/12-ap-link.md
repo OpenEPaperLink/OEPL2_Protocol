@@ -14,12 +14,35 @@ authenticated end to end, so a bridge can carry it unchanged. Frames are SLIP (C
 | 81 HELLO_AP | a->c | `ver mac(8) Ns(16) fwVer(2)` |
 | 02 CONFIG_SET | c->a, **USB only** | TLVs: `03 psk(16)`, `04 name` |
 | 82 CONFIG_OK | a->c | `mac(8) status` |
-| 03 CONFIG_GET | c->a, USB only | |
-| 83 CONFIG_INFO | a->c | `mac(8) hasPsk 0 0(4) fwVer(2) chip` (chip 6 = ESP32-C6, 2 = ESP32-H2) |
+| 03 CONFIG_GET | c->a, any link | |
+| 83 CONFIG_INFO | a->c | `mac(8) hasPsk claimable 0(4) fwVer(2) chip` (chip 6 = ESP32-C6, 2 = ESP32-H2, 21 = EFR32MG21, 24 = EFR32MG24); claimable 1 = no PSK and in the claim window (below) |
+| 04 CLAIM | c->a, any link | `coordPub(32)`, then TLVs: `04 name` |
+| 84 CLAIM_OK | a->c | `mac(8) status apPub(32)`; status 0 = a pending PSK is derived, 1 = the AP has a PSK, 2 = the claim window is over, 3 = failed (apPub then absent) |
 | 8F ERROR | a->c | |
 | 10 SEALED | both | `ctr(4) ciphertext MIC(8)` |
 
-**Provisioning** (setting the link PSK) is accepted on USB only: someone on a UART or TCP bridge can't take an AP over.
+## Provisioning
+
+An AP needs a link PSK before it can open a session.
+
+- **Over USB:** CONFIG_SET sets the PSK directly. It is accepted on USB only, the one link where the person setting up
+  the AP is physically there.
+- **Over any link: claiming.** For an AP without a USB link (for example an EFR32 behind a TCP-to-UART bridge), or
+  set up from a distance. It is accepted only while the AP has no PSK, and only in the **claim window**: the first
+  10 minutes after power-on.
+  1. The coordinator makes a fresh X25519 key pair and sends CLAIM with its public key.
+  2. The AP makes a fresh key pair of its own, computes the shared secret, and answers CLAIM_OK with its public key.
+     An all-zero shared secret is refused (status 3).
+  3. Both derive `PSK = SHA-256("OEPL2-CLAIM" | shared(32) | apMac(8) | coordPub(32) | apPub(32))[0..15]`.
+  4. The AP keeps the PSK **pending** in RAM. It stores it only when a session opened with it succeeds (HELLO, then a
+     SESSION whose MIC verifies under the pending PSK). A lost CLAIM_OK therefore leaves the AP unclaimed. A new CLAIM
+     replaces a pending PSK, and a power cycle forgets it.
+  5. Then the AP has a PSK like any other: further CLAIMs get status 1. Only a reflash that erases the key, or a
+     CONFIG_SET over USB, sets a new one.
+- **What it protects against:** a passive listener on the network learns nothing about the PSK. Someone who can
+  intercept and change traffic during the claim (a man in the middle), or who claims the AP first, can take it over.
+  That is why the window is short, why the coordinator warns before claiming, and why USB is the safer way where there
+  is one. The coordinator shows the AP's MAC (from CONFIG_INFO) so it can be checked against the AP's label.
 
 ## Secure channel
 

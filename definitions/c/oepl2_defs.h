@@ -12,6 +12,7 @@
 #define OEPL2_MIC_LEN 8  /* AES-CCM MIC length (M = 8) */
 #define OEPL2_CODE_LEN 15  /* random letters of a pairing code (a 16th is the check letter) */
 #define OEPL2_KDF_ROUNDS 1024  /* AES rounds of the pairing-code KDF */
+#define OEPL2_CLAIM_WINDOW_S 600  /* seconds after power-on in which an AP without a PSK accepts CLAIM */
 
 /* channels (spec/03-radio.md) */
 #define OEPL2_CHANNEL_A 15
@@ -245,12 +246,20 @@
 /* link_plain (spec/12-ap-link.md) */
 #define OEPL2_L_HELLO 1
 #define OEPL2_L_CONFIG_SET 2  /* USB only */
-#define OEPL2_L_CONFIG_GET 3  /* USB only */
+#define OEPL2_L_CONFIG_GET 3  /* any link */
+#define OEPL2_L_CLAIM 4  /* coordPub(32) [TLVs]: set the PSK by X25519, any link, only without a PSK and in the claim window */
 #define OEPL2_L_SEALED 0x10
 #define OEPL2_L_HELLO_AP 0x81
 #define OEPL2_L_CONFIG_OK 0x82
 #define OEPL2_L_CONFIG_INFO 0x83
+#define OEPL2_L_CLAIM_OK 0x84  /* mac(8) status apPub(32) */
 #define OEPL2_L_ERROR 0x8F
+
+/* claim_status (spec/12-ap-link.md) */
+#define OEPL2_CLAIM_PENDING 0  /* a pending PSK is derived; stored at the first successful session */
+#define OEPL2_CLAIM_HAS_PSK 1
+#define OEPL2_CLAIM_WINDOW_OVER 2  /* more than OEPL2_CLAIM_WINDOW_S after power-on */
+#define OEPL2_CLAIM_FAILED 3
 
 /* link_msg (spec/12-ap-link.md) */
 #define OEPL2_M_SESSION 0x20

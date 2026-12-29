@@ -18,6 +18,7 @@ The first public version. Since revision 3 every change below has been an extens
 - **CHECKIN TLVs** up to 14, including battery under load and power state (08), the refresh that ran (09), and which
   button woke the tag (05, third byte).
 - **LED patterns**: command 12, identify TLV 11, CHECKIN TLV 0A.
+- **AP claiming**: CLAIM / CLAIM_OK sets an AP's link PSK over any link by X25519, only without a PSK and in the first 10 minutes after power-on (spec/12).
 - **Tag counters**: an epoch is stored before use; a used-up or lost epoch drops the key (spec/02).
 - **Refresh modes**: tags describe their display refresh modes with flags (clears, flashes, differential, rectangle,
   weak colours, keeps other inks, experimental, unbalanced, shadows); a tag-side burn-in limit.

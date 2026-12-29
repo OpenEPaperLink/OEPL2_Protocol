@@ -26,6 +26,7 @@ groups:
       MIC_LEN: {value: 8, doc: "AES-CCM MIC length (M = 8)"}
       CODE_LEN: {value: 15, doc: "random letters of a pairing code (a 16th is the check letter)"}
       KDF_ROUNDS: {value: 1024, doc: "AES rounds of the pairing-code KDF"}
+      CLAIM_WINDOW_S: {value: 600, doc: "seconds after power-on in which an AP without a PSK accepts CLAIM"}
   channels:
     prefix: OEPL2_CHANNEL
     kind: value
@@ -337,12 +338,24 @@ groups:
     entries:
       HELLO: {value: 0x01}
       CONFIG_SET: {value: 0x02, doc: "USB only"}
-      CONFIG_GET: {value: 0x03, doc: "USB only"}
+      CONFIG_GET: {value: 0x03, doc: "any link"}
+      CLAIM: {value: 0x04, doc: "coordPub(32) [TLVs]: set the PSK by X25519, any link, only without a PSK and in the claim window"}
       SEALED: {value: 0x10}
       HELLO_AP: {value: 0x81}
       CONFIG_OK: {value: 0x82}
       CONFIG_INFO: {value: 0x83}
+      CLAIM_OK: {value: 0x84, doc: "mac(8) status apPub(32)"}
       ERROR: {value: 0x8F}
+
+  claim_status:
+    prefix: OEPL2_CLAIM
+    kind: value
+    doc: spec/12-ap-link.md
+    entries:
+      PENDING: {value: 0, doc: "a pending PSK is derived; stored at the first successful session"}
+      HAS_PSK: {value: 1}
+      WINDOW_OVER: {value: 2, doc: "more than OEPL2_CLAIM_WINDOW_S after power-on"}
+      FAILED: {value: 3}
 
   link_msg:
     prefix: OEPL2_M

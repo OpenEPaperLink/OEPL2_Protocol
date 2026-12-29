@@ -12,6 +12,7 @@ PAN = 20274
 MIC_LEN = 8
 CODE_LEN = 15
 KDF_ROUNDS = 1024
+CLAIM_WINDOW_S = 600
 
 # channels (spec/03-radio.md)
 CHANNEL_A = 15
@@ -269,12 +270,21 @@ LED_STATE_NAMES = {0: 'off', 1: 'running', 2: 'ended_by_press', 3: 'suppressed'}
 L_HELLO = 1
 L_CONFIG_SET = 2
 L_CONFIG_GET = 3
+L_CLAIM = 4
 L_SEALED = 0x10
 L_HELLO_AP = 0x81
 L_CONFIG_OK = 0x82
 L_CONFIG_INFO = 0x83
+L_CLAIM_OK = 0x84
 L_ERROR = 0x8F
-LINK_PLAIN_NAMES = {1: 'hello', 2: 'config_set', 3: 'config_get', 0x10: 'sealed', 0x81: 'hello_ap', 0x82: 'config_ok', 0x83: 'config_info', 0x8F: 'error'}
+LINK_PLAIN_NAMES = {1: 'hello', 2: 'config_set', 3: 'config_get', 4: 'claim', 0x10: 'sealed', 0x81: 'hello_ap', 0x82: 'config_ok', 0x83: 'config_info', 0x84: 'claim_ok', 0x8F: 'error'}
+
+# claim_status (spec/12-ap-link.md)
+CLAIM_PENDING = 0
+CLAIM_HAS_PSK = 1
+CLAIM_WINDOW_OVER = 2
+CLAIM_FAILED = 3
+CLAIM_STATUS_NAMES = {0: 'pending', 1: 'has_psk', 2: 'window_over', 3: 'failed'}
 
 # link_msg (spec/12-ap-link.md)
 M_SESSION = 0x20
