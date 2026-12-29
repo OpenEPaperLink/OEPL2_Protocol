@@ -166,8 +166,8 @@ features:
   - id: paired_checkin_first
     title: After pairing, the first check-in before the screen refresh
     spec: spec/04-tag-behaviour.md
-    zbs243: "?"
-    88mz100: "?"
+    zbs243: "0020"
+    88mz100: "0110"
   - id: oepl1_migration
     title: Migration from OEPL1 through the bridge
     spec: spec/13-oepl1-bridge.md
