@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (001F) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0110) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (001F) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0111) |
 |---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 |
@@ -34,6 +34,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)](../spec/07-identify.md) | – | – |
 | [Tag counter rules (epoch stored before use, a used-up epoch drops the key)](../spec/02-security.md) | since 001F | since 010D |
 | [After pairing, the first check-in before the screen refresh](../spec/04-tag-behaviour.md) | since 0020 | since 0110 |
+| [No stale screens after a restart (power cut, firmware update, power-save)](../spec/04-tag-behaviour.md) | since 0020 | since 0111 |
 | [Migration from OEPL1 through the bridge](../spec/13-oepl1-bridge.md) | yes | – |
 
 **Tested on:**
