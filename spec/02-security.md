@@ -46,6 +46,14 @@ to something only the tag and AP know (ACK, PART_AUTH: see below).
   coordinator (TAG_SET `lastCtr`), so an AP that rebooted can't be replayed to.
 - **Tag counters:** `epoch << 16 | n`. The epoch goes up at every boot and is kept in non-volatile memory; when n
   wraps, the tag moves to a new epoch.
+  - **Stored before use:** before it sends anything under a key in a new epoch, a tag MUST have stored that epoch (or
+    a higher one) and read it back. If it can't, it MUST NOT send under that key, so a counter is never used twice.
+  - **Used up:** when the epoch would pass 65535 (a reboot loop of 5 s gets there in about 4 days), or the epoch record
+    is lost while the key survives, the tag MUST drop its key and ask to be paired again. Wrapping to 0 would reuse
+    nonces, and the APs would refuse the lower counters anyway. A new key may start from any counter: the
+    coordinator registers it with the APs.
+  - **Damaged storage:** a tag may skip ahead by more epochs than can have been lost; the APs accept any higher
+    counter.
 - **AP counters:** `session << 16 | n`. The coordinator hands out a new, never-reused 16-bit `session` on every link
   connection, and whenever the AP asks (EV_NEED_SESSION). At `n = 0xFF00` the AP asks for a new session, and at
   `0xFFFF` it stops sending secured frames until it has one. The AP needs no persistent state for this.
