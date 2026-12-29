@@ -218,7 +218,8 @@ groups:
       G5_MAX_FLIPS: {value: 0x0E, doc: "flips(2): most colour changes per line the G5 decoder takes"}
       REFRESH: {value: 0x0F, doc: "flags entryLen, then refresh mode entries"}
       BUTTONS: {value: 0x10, doc: "mask(2): bit i = button i+1"}
-      LED: {value: 0x11, doc: "colours maxOn(ms) maxFlashes: an LED that takes the LED command"}
+      LED: {value: 0x11, doc: "colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command"}
+      POWER: {value: 0x12, doc: "sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use"}
 
   format:
     prefix: OEPL2_FMT

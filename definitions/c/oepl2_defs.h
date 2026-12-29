@@ -147,7 +147,8 @@
 #define OEPL2_ID_G5_MAX_FLIPS 0x0E  /* flips(2): most colour changes per line the G5 decoder takes */
 #define OEPL2_ID_REFRESH 0x0F  /* flags entryLen, then refresh mode entries */
 #define OEPL2_ID_BUTTONS 0x10  /* mask(2): bit i = button i+1 */
-#define OEPL2_ID_LED 0x11  /* colours maxOn(ms) maxFlashes: an LED that takes the LED command */
+#define OEPL2_ID_LED 0x11  /* colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command */
+#define OEPL2_ID_POWER 0x12  /* sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use */
 
 /* format (spec/07-identify.md) */
 #define OEPL2_FMT_RAW1BPP_BIT 0

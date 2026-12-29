@@ -161,7 +161,8 @@ ID_G5_MAX_FLIPS = 0x0E
 ID_REFRESH = 0x0F
 ID_BUTTONS = 0x10
 ID_LED = 0x11
-IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led'}
+ID_POWER = 0x12
+IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led', 0x12: 'power'}
 
 # format (spec/07-identify.md)
 FMT_RAW1BPP_BIT = 0

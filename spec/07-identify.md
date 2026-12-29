@@ -33,9 +33,10 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 0E | 2 | G5: the most colour changes one line may have; the coordinator sends a picture with a busier line in another format |
 | 0F | 2 + 9n | refresh modes ([9](09-refresh-modes.md)); without it, mode 0 only |
 | 10 | 2 | buttons: bit i = the tag has button i+1 (numbering as CHECKIN TLV 05); without it, feature bit 0 is all that is known |
-| 11 | 3 | LED: `colours maxOn maxFlashes`; colours bit0 red, 1 green, 2 blue; maxOn the longest flash in ms; maxFlashes the most flashes per pattern. It means "takes the LED command" ([6](06-commands.md#led-patterns)); feature bit 2 stays informational |
+| 11 | 3 or 8 | LED: `colours maxOn maxFlashes [wake lit red green blue]`; colours bit0 red, 1 green, 2 blue; maxOn the longest flash in ms; maxFlashes the most flashes per pattern. It means "takes the LED command" ([6](06-commands.md#led-patterns)); feature bit 2 stays informational. The optional 5 bytes are the LED's energy model, see below |
+| 12 | 3 | power: `sleep(1) checkin(2)`: the tag's sleep current in 0.1 µA, and the charge of an ordinary check-in in 0.1 µC. Lets the coordinator show what the tag itself uses |
 
-**New TLVs** (free: 12 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
+**New TLVs** (free: 13 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 
 ## Features (TLV 0A)
@@ -55,6 +56,25 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The
 one exception is old ZBS243 firmware from before a feature bit existed, which the coordinator judges by version.
+
+## Energy estimates (TLV 11 bytes 3..7, TLV 12)
+
+A tag can say what its LED and its own operation cost, measured by its maker, so the coordinator can estimate the
+battery cost of an LED pattern without knowing the tag:
+- **wake:** the charge per flash or dark pause for waking up, in 10 nC;
+- **lit:** the current while a flash lasts besides the LEDs, in 50 µA;
+- **red, green, blue:** each LED's current at level 15, in 50 µA.
+
+For levels r, g, b (0..15) and a flash of `on` ms (mA × ms = µC):
+
+```
+flash_uC   = wake × 0.01 + on × 0.05 × (lit + red × r²/225 + green × g²/225 + blue × b²/225)   (a dark flash: wake × 0.01 only)
+average_uA = Σ flash_uC / (Σ (on + pause) in s)
+mAh/year   = average_uA × 8.766
+baseline_uA (TLV 12) = sleep × 0.1 + checkin × 0.1 / interval_s
+```
+
+These are estimates: the reference measurement fitted 34 flashes within 6 % on one tag at 3.0 V.
 
 ## Chips
 
