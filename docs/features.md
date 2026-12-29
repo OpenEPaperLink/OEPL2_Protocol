@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (001E) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (010C) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (001F) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (010F) |
 |---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 |
@@ -17,6 +17,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Images, zlib (with window size)](../spec/08-images.md) | – | since 0100 |
 | [BLOCK_WAIT (keeps listening while the AP fetches)](../spec/08-images.md) | since 0012 | since 0100 |
 | [Firmware update over the air](../spec/10-firmware-update.md) | since 0006 | since 0100 |
+| [Its update address (identify TLV 09), so any coordinator finds its releases](../spec/10-firmware-update.md) | – | since 010F |
 | [Forced update to the same version reinstalls](../spec/10-firmware-update.md) | – | since 0108 |
 | [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 |
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 |
@@ -41,6 +42,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 
 **Notes:**
 
+- **Its update address (identify TLV 09), so any coordinator finds its releases, ZBS243:** release builds carry it from the next release after 001F
 - **No-signal icon and power-save when the network is gone, 88MZ100:** icon after 30 minutes without an AP, long-term sleep after 7 days
 - **Low-battery guard (no radio or flash writes below the limit), ZBS243:** below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again
 - **Low-battery guard (no radio or flash writes below the limit), 88MZ100:** below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write

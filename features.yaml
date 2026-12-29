@@ -12,12 +12,12 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "001E"
+    current: "001F"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
-    current: "010C"
+    current: "010F"
     tested: "7.5\" BWR. The 7.5\" BW and 4.2\" BWR/BW builds compile but are untested, and offer no refresh modes"
 
 features:
@@ -76,6 +76,13 @@ features:
     spec: spec/10-firmware-update.md
     zbs243: "0006"
     88mz100: "0100"
+  - id: ota_url
+    title: Its update address (identify TLV 09), so any coordinator finds its releases
+    spec: spec/10-firmware-update.md
+    zbs243: "no"
+    88mz100: "010F"
+    notes:
+      zbs243: "release builds carry it from the next release after 001F"
   - id: ota_force_same
     title: Forced update to the same version reinstalls
     spec: spec/10-firmware-update.md
