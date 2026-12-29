@@ -21,7 +21,10 @@ battery rules).
      been answered: a refresh takes seconds, and the coordinator (and the user waiting at it) only learns of the
      pairing from the check-in. Until then the pairing code stays on the screen.
    - After the answer it shows that it is paired, unless an image arrived with that answer: then the image replaces
-     the code, and the "paired" screen is skipped.
+     the code, and the "paired" screen is skipped. (The coordinator refuses images until it has that check-in, so an
+     image only comes with it when the tag missed an earlier answer.)
+   - If the first answer is REBOOT or SET_MAC, the tag shows that it is paired before it restarts, so the used code
+     doesn't stay on the screen.
 
 Re-pairing gives a new Kt, and the tag's counter restarts low; the coordinator deletes the old key at the APs first.
 
