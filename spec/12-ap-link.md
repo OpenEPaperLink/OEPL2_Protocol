@@ -187,6 +187,15 @@ tags) and on request. AP firmware 030D and later; an older AP ignores SCAN.
 - **Something else** (Wi-Fi, Bluetooth, a microwave oven) is the busy share minus the airtime share of the three
   groups (airtime / listenMs), never below 0: an estimate, as frames and energy are measured in turns.
 
-**Choosing** (coordinator): among 15, 20, 25 and 26, leaving out other APs' channels (with more than four APs, the
-least used one), the lowest busy share, then the fewest foreign frames per second; when they are close, the channel
-farthest from the other APs. A channel set by hand stays; automatic moves of an AP with tags are off by default.
+**Choosing** (coordinator):
+- **From the last day, not one snapshot:** traffic comes and goes over minutes, so the coordinator keeps each AP's
+  results per channel for 24 hours and ranks by a high value (the 90th percentile), not by the last measurement.
+- **Not usable:** a channel busy nearly all the time without 802.15.4 frames (a constant signal: an interferer, or a
+  harmonic of a nearby clock) is never recommended.
+- **The order:** among 15, 20, 25 and 26, leaving out other APs' channels (with more than four APs, the least used
+  one): the lowest busy share, then the fewest foreign frames per second. When channels are about as quiet (within 3
+  points), the AP's current channel wins, since a move costs its tags a search; otherwise the one farthest from the
+  other APs.
+- **A new AP** measures all channels at its first connection, then the four usable ones three more times a minute
+  apart, and moves only then (it has no tags yet). A channel set by hand stays; automatic moves of an AP with tags are
+  off by default.
