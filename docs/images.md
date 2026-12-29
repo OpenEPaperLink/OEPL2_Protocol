@@ -36,6 +36,10 @@ setting, and the upload dialog can override it per picture:
 
 - **Measure battery** (tags that support it): measures now, at rest and with the radio on.
 - **Firmware update…**: see the tag firmware's repository for release files.
+- **LED pattern…** (tags with an LED the coordinator can drive): flashes of colour with pauses, from presets or your
+  own. Drag colours onto the strip, set each flash's length (a few ms) and the pause after it (up to 30 s), choose how
+  long it runs and whether a button press stops it. The battery hint shows how often the tag wakes for it; short pauses
+  "until stopped" cost battery.
 - **NFC content…** (tags with an NFC chip): a URL, text, contact card, Wi-Fi network and more, for a phone to read.
 - **Check in every …**: the tag's interval. Quiet hours (*Settings*) make every tag check in less often at night;
   pictures and commands queued then wait for the next check-in.

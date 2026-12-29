@@ -29,6 +29,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)](../spec/05-checkin.md) | – | – |
 | [No-signal icon and power-save when the network is gone](../spec/04-tag-behaviour.md) | since 000E | since 0100 |
 | [Low-battery guard (no radio or flash writes below the limit)](../spec/04-tag-behaviour.md) | since 0010 | since 0108 |
+| [LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)](../spec/06-commands.md) | – | – |
 | [Migration from OEPL1 through the bridge](../spec/13-oepl1-bridge.md) | yes | – |
 
 **Tested on:**

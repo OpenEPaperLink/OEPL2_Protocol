@@ -35,6 +35,9 @@ def check_group(gname, g):
         raise SystemExit("%s: unknown group keys %s or kind %r" % (gname, sorted(unknown), g["kind"]))
     seen = {}
     for name, e in g["entries"].items():
+        if not isinstance(name, str):
+            raise SystemExit("%s: entry name %r is not text: quote it (YAML reads ON, OFF, YES, NO as true/false)"
+                             % (gname, name))
         if set(e) - {"value", "doc"} or not isinstance(e.get("value"), int):
             raise SystemExit("%s.%s: only 'value' (a number) and 'doc' are allowed; quote a doc with a comma "
                              "or colon in it (got %r)" % (gname, name, e))

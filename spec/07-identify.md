@@ -33,8 +33,9 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 0E | 2 | G5: the most colour changes one line may have; the coordinator sends a picture with a busier line in another format |
 | 0F | 2 + 9n | refresh modes ([9](09-refresh-modes.md)); without it, mode 0 only |
 | 10 | 2 | buttons: bit i = the tag has button i+1 (numbering as CHECKIN TLV 05); without it, feature bit 0 is all that is known |
+| 11 | 3 | LED: `colours maxOn maxFlashes`; colours bit0 red, 1 green, 2 blue; maxOn the longest flash in ms; maxFlashes the most flashes per pattern. It means "takes the LED command" ([6](06-commands.md#led-patterns)); feature bit 2 stays informational |
 
-**New TLVs** (free: 11 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
+**New TLVs** (free: 12 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 
 ## Features (TLV 0A)
@@ -43,7 +44,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 |---|---|---|
 | 0 | button | (informational; TLV 10 says which buttons) |
 | 1 | NFC chip present | set only when the chip was found at boot |
-| 2 | LED | (informational) |
+| 2 | LED | (informational; identify TLV 11 says whether the coordinator can drive it) |
 | 3 | RF wake | (informational; CHECKIN TLV 04 has the switch state) |
 | 4 | temperature | |
 | 5 | battery sense | |

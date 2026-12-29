@@ -83,6 +83,7 @@ groups:
       RF_WAKE: {value: 9, doc: "on"}
       REDRAW: {value: 10, doc: "icons [options]"}
       MEASURE: {value: 11, doc: "battery now, at rest and with the radio on (feature MEASURE)"}
+      LED: {value: 12, doc: "time(2) flash*n: an LED pattern (identify TLV LED)"}
 
   redraw_icon:
     prefix: OEPL2_ICON
@@ -119,6 +120,7 @@ groups:
       NFC_RESULT: {value: 0x07, doc: "status bytes(2)"}
       POWER: {value: 0x08, doc: "loadedMv(2) state"}
       REFRESH: {value: 0x09, doc: "mode time(2, 0.1 s) sinceClear"}
+      LED: {value: 0x0A, doc: "state: the LED pattern's state"}
       BATTERY: {value: 0x10, doc: "mv(2) temp(int8)"}
       SIGNAL: {value: 0x11, doc: "rssi(int8) lqi"}
       IMAGE: {value: 0x12, doc: "imageId(4) stored"}
@@ -216,6 +218,7 @@ groups:
       G5_MAX_FLIPS: {value: 0x0E, doc: "flips(2): most colour changes per line the G5 decoder takes"}
       REFRESH: {value: 0x0F, doc: "flags entryLen, then refresh mode entries"}
       BUTTONS: {value: 0x10, doc: "mask(2): bit i = button i+1"}
+      LED: {value: 0x11, doc: "colours maxOn(ms) maxFlashes: an LED that takes the LED command"}
 
   format:
     prefix: OEPL2_FMT
@@ -289,6 +292,42 @@ groups:
       MODES: {value: 0x01, doc: "1 to 4 mode ids, run in order"}
       RECT: {value: 0x02, doc: "x y w h (2 bytes each); reserved"}
       CLEAR_LIMIT: {value: 0x03, doc: "a lower burn-in limit for this refresh (0 = the tag's own)"}
+
+  led_colour:
+    prefix: OEPL2_LED
+    kind: bit
+    doc: spec/06-commands.md
+    entries:
+      RED: {value: 0}
+      GREEN: {value: 1}
+      BLUE: {value: 2}
+
+  led_time:
+    prefix: OEPL2_LED_TIME
+    kind: mask
+    doc: spec/06-commands.md
+    names: false
+    entries:
+      FOREVER: {value: 0x7FFF, doc: "bits 0-14: how long, in 10 s; 7FFF = until stopped"}
+      UNTIL_PRESS: {value: 0x8000, doc: "a button press or a phone at the NFC area ends it"}
+
+  led_pause:
+    prefix: OEPL2_LED_PAUSE
+    kind: mask
+    doc: spec/06-commands.md
+    names: false
+    entries:
+      LONG: {value: 0x80, doc: "set: (n & 7F) * 250 ms; clear: n * 10 ms"}
+
+  led_state:
+    prefix: OEPL2_LED_STATE
+    kind: value
+    doc: spec/05-checkin.md
+    entries:
+      "OFF": {value: 0, doc: "time is up, or switched off"}
+      RUNNING: {value: 1}
+      ENDED_BY_PRESS: {value: 2, doc: "ended by a button or a phone"}
+      SUPPRESSED: {value: 3, doc: "off because of a low battery or no network"}
 
   link_plain:
     prefix: OEPL2_L

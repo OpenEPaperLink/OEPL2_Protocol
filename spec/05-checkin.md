@@ -32,13 +32,14 @@ then the next check-in carries it again. A check-in with nothing new is just the
 | 07 | 3 | NFC write result: `status bytes(2)`; status 0 written and verified, 1 no chip, 2 chip did not answer, 3 read-back differs, 4 larger than the NDEF area, 5 transfer failed | once, after the write |
 | 08 | 3 | `loadedMv(2) state`: the supply with the radio on, and what the tag makes of it. **state:** 0 normal; 1 too low for firmware updates (the tag refuses them with flag `20`; the coordinator refuses to queue them); 2 empty: this is the last check-in, the tag stops using radio, display and flash and only measures again, rarely | with TLV 10, by tags with feature MEASURE |
 | 09 | 4 | `mode time(2, 0.1 s) sinceClear`: the refresh that really ran ([9. Refresh modes](09-refresh-modes.md)); for a sequence its last mode and the total time | with TLV 06, after a REDRAW, and with the next check-in after a refresh of the tag's own |
+| 0A | 1 | LED state: 0 off (time is up, or switched off), 1 running, 2 ended by a button or a phone, 3 off because of a low battery or no network | when it changed, by tags with identify TLV 11; not after a boot (a boot means off) |
 | 10 | 3 | `mv(2) temp(int8, °C)` | after each measurement |
 | 11 | 2 | `rssi(int8) lqi`: how the tag hears the AP | after boot, and when it moved by 3 dB or more |
 | 12 | 4 | image id stored | after boot and whenever it changes |
 | 13 | 2 | firmware version | after boot |
 | 14 | 2 | `ackSeq`: the last command carried out | when it changed; the AP then clears that command |
 
-**New TLVs** (free: 0A..0F, 15 and up) need no protocol change: the AP and the coordinator skip types they don't
+**New TLVs** (free: 0B..0F, 15 and up) need no protocol change: the AP and the coordinator skip types they don't
 know. Send them only when they changed, like the others. Register the number in
 [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 

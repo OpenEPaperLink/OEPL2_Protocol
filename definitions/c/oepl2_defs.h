@@ -53,6 +53,7 @@
 #define OEPL2_CMD_RF_WAKE 9  /* on */
 #define OEPL2_CMD_REDRAW 0x0A  /* icons [options] */
 #define OEPL2_CMD_MEASURE 0x0B  /* battery now, at rest and with the radio on (feature MEASURE) */
+#define OEPL2_CMD_LED 0x0C  /* time(2) flash*n: an LED pattern (identify TLV LED) */
 
 /* redraw_icon (spec/06-commands.md) */
 #define OEPL2_ICON_NO_SIGNAL 1
@@ -78,6 +79,7 @@
 #define OEPL2_CI_TLV_NFC_RESULT 7  /* status bytes(2) */
 #define OEPL2_CI_TLV_POWER 8  /* loadedMv(2) state */
 #define OEPL2_CI_TLV_REFRESH 9  /* mode time(2, 0.1 s) sinceClear */
+#define OEPL2_CI_TLV_LED 0x0A  /* state: the LED pattern's state */
 #define OEPL2_CI_TLV_BATTERY 0x10  /* mv(2) temp(int8) */
 #define OEPL2_CI_TLV_SIGNAL 0x11  /* rssi(int8) lqi */
 #define OEPL2_CI_TLV_IMAGE 0x12  /* imageId(4) stored */
@@ -145,6 +147,7 @@
 #define OEPL2_ID_G5_MAX_FLIPS 0x0E  /* flips(2): most colour changes per line the G5 decoder takes */
 #define OEPL2_ID_REFRESH 0x0F  /* flags entryLen, then refresh mode entries */
 #define OEPL2_ID_BUTTONS 0x10  /* mask(2): bit i = button i+1 */
+#define OEPL2_ID_LED 0x11  /* colours maxOn(ms) maxFlashes: an LED that takes the LED command */
 
 /* format (spec/07-identify.md) */
 #define OEPL2_FMT_RAW1BPP_BIT 0
@@ -216,6 +219,27 @@
 #define OEPL2_ROPT_MODES 1  /* 1 to 4 mode ids, run in order */
 #define OEPL2_ROPT_RECT 2  /* x y w h (2 bytes each); reserved */
 #define OEPL2_ROPT_CLEAR_LIMIT 3  /* a lower burn-in limit for this refresh (0 = the tag's own) */
+
+/* led_colour (spec/06-commands.md) */
+#define OEPL2_LED_RED_BIT 0
+#define OEPL2_LED_RED (1u << 0)
+#define OEPL2_LED_GREEN_BIT 1
+#define OEPL2_LED_GREEN (1u << 1)
+#define OEPL2_LED_BLUE_BIT 2
+#define OEPL2_LED_BLUE (1u << 2)
+
+/* led_time (spec/06-commands.md) */
+#define OEPL2_LED_TIME_FOREVER 0x7FFF  /* bits 0-14: how long, in 10 s; 7FFF = until stopped */
+#define OEPL2_LED_TIME_UNTIL_PRESS 0x8000  /* a button press or a phone at the NFC area ends it */
+
+/* led_pause (spec/06-commands.md) */
+#define OEPL2_LED_PAUSE_LONG 0x80  /* set: (n & 7F) * 250 ms; clear: n * 10 ms */
+
+/* led_state (spec/05-checkin.md) */
+#define OEPL2_LED_STATE_OFF 0  /* time is up, or switched off */
+#define OEPL2_LED_STATE_RUNNING 1
+#define OEPL2_LED_STATE_ENDED_BY_PRESS 2  /* ended by a button or a phone */
+#define OEPL2_LED_STATE_SUPPRESSED 3  /* off because of a low battery or no network */
 
 /* link_plain (spec/12-ap-link.md) */
 #define OEPL2_L_HELLO 1

@@ -18,6 +18,7 @@ change.
 | 9 | RF_WAKE | `on` | RF wake during sleep on (1) or off (0), stored. The tag reports the result in CHECKIN TLV 04 |
 | 10 | REDRAW | `icons [options]` | draw the stored image again, with icons added: `01` no-signal, `02` low battery (on top of those the tag shows anyway). `0` = as normal, which also clears a test redraw. Refresh options when the tag's refresh modes have flags bit0 ([9](09-refresh-modes.md)). Feature REDRAW |
 | 11 | MEASURE | | measure the battery now, at rest and with the radio on, then check in again about 1 s later with TLV 10, TLV 08 and the ackSeq. Feature MEASURE |
+| 12 | LED | `time(2) flash*n` | an LED pattern, see below. Tags with identify TLV 11 |
 
 ## Delivery
 
@@ -31,6 +32,25 @@ change.
 - **IMAGE** stays until the tag reports the new image id (TLV 06 or 12), or for firmware until it acknowledges or
   reports the new version.
 - **One at a time:** the coordinator keeps a queue per tag and gives the APs only its head.
+
+## LED patterns
+
+A tag with an LED it can drive says so in identify TLV 11 (`colours maxOn maxFlashes`); command 12 sets a pattern.
+
+`time(2) flash*n`, with n = 0..maxFlashes and 3 bytes per flash. The longest pattern (7 flashes) is exactly the 24
+command bytes an AP passes.
+- **time:** bits 0–14 = how long the pattern repeats, in units of 10 s (`7FFF` = until told otherwise); bit 15 = a
+  button press, or a phone held to the NFC area, ends it. n = 0 or time = 0: the LED off.
+- **flash:** byte 0 = `red << 4 | green`, byte 1 = `blue << 4 | on`, byte 2 = the pause after this flash.
+  - red, green, blue: levels 0..15 as the eye sees them (the top 4 bits of an sRGB value; the tag applies the gamma).
+  - on: 1..15 ms (at most the tag's maxOn). A flash with on = 0, or with all levels 0, is only a pause.
+  - pause: bit 7 clear = n × 10 ms (0..1.27 s); bit 7 set = (n & 7F) × 250 ms (up to 31.75 s).
+- **Running:** the flashes run in order, then start again; the pause after the last one is the pause between repeats.
+  The tag sleeps between flashes. A new command replaces the pattern at once.
+- **Not during work:** no flashes while the tag receives data or refreshes its display. A tag with a low battery refuses
+  or stops a pattern.
+- **State:** CHECKIN TLV 0A, when it changed ([5](05-checkin.md)). The pattern is kept in RAM only: after a reboot the
+  LED is off (and no TLV 0A is sent for that); the coordinator may send the pattern again while it should still run.
 
 ## RF wake
 

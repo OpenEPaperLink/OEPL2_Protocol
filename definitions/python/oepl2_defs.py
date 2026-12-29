@@ -56,7 +56,8 @@ CMD_SET_MAC = 8
 CMD_RF_WAKE = 9
 CMD_REDRAW = 0x0A
 CMD_MEASURE = 0x0B
-CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure'}
+CMD_LED = 0x0C
+CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led'}
 
 # redraw_icon (spec/06-commands.md)
 ICON_NO_SIGNAL = 1
@@ -84,12 +85,13 @@ CI_TLV_RENDER_DONE = 6
 CI_TLV_NFC_RESULT = 7
 CI_TLV_POWER = 8
 CI_TLV_REFRESH = 9
+CI_TLV_LED = 0x0A
 CI_TLV_BATTERY = 0x10
 CI_TLV_SIGNAL = 0x11
 CI_TLV_IMAGE = 0x12
 CI_TLV_FW = 0x13
 CI_TLV_ACK = 0x14
-CHECKIN_TLV_NAMES = {1: 'epd_fault', 2: 'interval', 3: 'batt_probe', 4: 'caps', 5: 'wake', 6: 'render_done', 7: 'nfc_result', 8: 'power', 9: 'refresh', 0x10: 'battery', 0x11: 'signal', 0x12: 'image', 0x13: 'fw', 0x14: 'ack'}
+CHECKIN_TLV_NAMES = {1: 'epd_fault', 2: 'interval', 3: 'batt_probe', 4: 'caps', 5: 'wake', 6: 'render_done', 7: 'nfc_result', 8: 'power', 9: 'refresh', 0x0A: 'led', 0x10: 'battery', 0x11: 'signal', 0x12: 'image', 0x13: 'fw', 0x14: 'ack'}
 
 # epd_fault (spec/05-checkin.md)
 EPD_FAULT_RESET = 1
@@ -158,7 +160,8 @@ ID_NFC = 0x0D
 ID_G5_MAX_FLIPS = 0x0E
 ID_REFRESH = 0x0F
 ID_BUTTONS = 0x10
-IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons'}
+ID_LED = 0x11
+IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led'}
 
 # format (spec/07-identify.md)
 FMT_RAW1BPP_BIT = 0
@@ -237,6 +240,29 @@ ROPT_MODES = 1
 ROPT_RECT = 2
 ROPT_CLEAR_LIMIT = 3
 REFRESH_OPT_NAMES = {1: 'modes', 2: 'rect', 3: 'clear_limit'}
+
+# led_colour (spec/06-commands.md)
+LED_RED_BIT = 0
+LED_RED = 1 << 0
+LED_GREEN_BIT = 1
+LED_GREEN = 1 << 1
+LED_BLUE_BIT = 2
+LED_BLUE = 1 << 2
+LED_COLOUR_NAMES = {0: 'red', 1: 'green', 2: 'blue'}
+
+# led_time (spec/06-commands.md)
+LED_TIME_FOREVER = 0x7FFF
+LED_TIME_UNTIL_PRESS = 0x8000
+
+# led_pause (spec/06-commands.md)
+LED_PAUSE_LONG = 0x80
+
+# led_state (spec/05-checkin.md)
+LED_STATE_OFF = 0
+LED_STATE_RUNNING = 1
+LED_STATE_ENDED_BY_PRESS = 2
+LED_STATE_SUPPRESSED = 3
+LED_STATE_NAMES = {0: 'off', 1: 'running', 2: 'ended_by_press', 3: 'suppressed'}
 
 # link_plain (spec/12-ap-link.md)
 L_HELLO = 1

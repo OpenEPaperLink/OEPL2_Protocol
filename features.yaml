@@ -141,6 +141,11 @@ features:
     notes:
       zbs243: "below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again"
       88mz100: "below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write"
+  - id: led
+    title: LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)
+    spec: spec/06-commands.md
+    zbs243: "no"
+    88mz100: "no"
   - id: oepl1_migration
     title: Migration from OEPL1 through the bridge
     spec: spec/13-oepl1-bridge.md
