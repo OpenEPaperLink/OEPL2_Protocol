@@ -35,6 +35,7 @@ the original OpenEPaperLink protocol.
 | [OEPL2_AP_Firmware](https://github.com/OpenEPaperLink/OEPL2_AP_Firmware) | access point firmware (ESP32-C6, ESP32-H2) |
 | [Tag_FW_ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) | tag firmware for ZBS243 tags (OEPL M2 family) |
 | [Tag_FW_88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) | tag firmware for 88MZ100 tags (7.5", 4.2") |
+| [Tag_FW_nRF52811](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) | tag firmware for Solum M3 tags with the nRF52811 (one build for every size; tested on the 4.3" and 2.2" BWR) |
 
 ## What makes it different
 
