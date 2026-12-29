@@ -12,13 +12,18 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "001F"
+    current: "0020"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
     current: "0111"
     tested: "7.5\" BWR. The 7.5\" BW and 4.2\" BWR/BW builds compile but are untested, and offer no refresh modes"
+  nrf52811:
+    name: nRF52811 (Solum M3)
+    repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
+    current: "0224"
+    tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types; the others are untested"
 
 features:
   - id: pairing
@@ -26,61 +31,77 @@ features:
     spec: spec/04-tag-behaviour.md
     zbs243: "0004"
     88mz100: "0100"
+    nrf52811: "020E"
+    notes:
+      nrf52811: "020E is the oldest version matched to a commit: read it as 020E or earlier"
   - id: multi_ap
     title: Several APs, scan and fail-over
     spec: spec/04-tag-behaviour.md
     zbs243: "0004"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: checkin_compact
     title: CHECKIN 0x57 (only new TLVs)
     spec: spec/05-checkin.md
     zbs243: "001B"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: ack_token
     title: Authenticated ACK ("nothing new")
     spec: spec/05-checkin.md
     zbs243: "000A"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: identify
     title: Identify packet
     spec: spec/07-identify.md
     zbs243: "0004"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: fmt_raw2bpp
     title: Images, raw 2bpp
     spec: spec/08-images.md
     zbs243: "0003"
     88mz100: "0100"
+    nrf52811: "020E"
+    notes:
+      nrf52811: "for tags with a third colour; black/white tags announce raw 1bpp (not tried yet)"
   - id: fmt_g5
     title: Images, G5
     spec: spec/08-images.md
     zbs243: "0003"
     88mz100: "no"
+    nrf52811: "no"
   - id: g5_max_flips
     title: G5 line limit (identify TLV 0E)
     spec: spec/07-identify.md
     zbs243: "001D"
     88mz100: "n/a"
+    nrf52811: "n/a"
   - id: fmt_zlib
     title: Images, zlib (with window size)
     spec: spec/08-images.md
     zbs243: "no"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: block_wait
     title: BLOCK_WAIT (keeps listening while the AP fetches)
     spec: spec/08-images.md
     zbs243: "0012"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: ota
     title: Firmware update over the air
     spec: spec/10-firmware-update.md
     zbs243: "0006"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: ota_url
     title: Its update address (identify TLV 09), so any coordinator finds its releases
     spec: spec/10-firmware-update.md
     zbs243: "no"
     88mz100: "010F"
+    nrf52811: "no"
     notes:
       zbs243: "release builds carry it from the next release after 001F"
   - id: ota_force_same
@@ -88,56 +109,71 @@ features:
     spec: spec/10-firmware-update.md
     zbs243: "no"
     88mz100: "0108"
+    nrf52811: "020E"
   - id: ota_battery_gate
     title: Refuses firmware on a low battery
     spec: spec/10-firmware-update.md
     zbs243: "001D"
     88mz100: "0108"
+    nrf52811: "020E"
   - id: battery_voltage
     title: Battery voltage (CHECKIN TLV 10, cap 01)
     spec: spec/05-checkin.md
     zbs243: "0010"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: measure
     title: MEASURE command, battery under load (CHECKIN TLV 08)
     spec: spec/06-commands.md
     zbs243: "no"
     88mz100: "0108"
+    nrf52811: "020E"
   - id: redraw
     title: REDRAW command with status icons
     spec: spec/06-commands.md
     zbs243: "0017"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: refresh_modes
     title: Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)
     spec: spec/09-refresh-modes.md
     zbs243: "no"
     88mz100: "010C"
+    nrf52811: "no"
   - id: nfc_write
     title: NFC content
     spec: spec/11-nfc.md
     zbs243: "board"
     88mz100: "board"
+    nrf52811: "board"
+    notes:
+      nrf52811: "TNB132M since 0215; the NTAG code never ran on an M3"
   - id: rf_wake
     title: RF wake (RF_WAKE command)
     spec: spec/06-commands.md
     zbs243: "0010"
     88mz100: "no"
+    nrf52811: "no"
   - id: set_mac
     title: SET_MAC command
     spec: spec/06-commands.md
     zbs243: "0010"
     88mz100: "0100"
+    nrf52811: "020E"
   - id: buttons
     title: Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)
     spec: spec/05-checkin.md
     zbs243: "no"
     88mz100: "no"
+    nrf52811: "0211"
+    notes:
+      nrf52811: "only tags with buttons"
   - id: lost_network
     title: No-signal icon and power-save when the network is gone
     spec: spec/04-tag-behaviour.md
     zbs243: "000E"
     88mz100: "0100"
+    nrf52811: "020E"
     notes:
       88mz100: "icon after 30 minutes without an AP, long-term sleep after 7 days"
   - id: low_battery_guard
@@ -145,6 +181,7 @@ features:
     spec: spec/04-tag-behaviour.md
     zbs243: "0010"
     88mz100: "0108"
+    nrf52811: "020E"
     notes:
       zbs243: "below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again"
       88mz100: "below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write"
@@ -153,28 +190,38 @@ features:
     spec: spec/06-commands.md
     zbs243: "no"
     88mz100: "no"
+    nrf52811: "0216"
+    notes:
+      nrf52811: "only tags with an LED"
   - id: energy_model
     title: Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)
     spec: spec/07-identify.md
     zbs243: "no"
     88mz100: "no"
+    nrf52811: "021E"
   - id: epoch_rules
     title: Tag counter rules (epoch stored before use, a used-up epoch drops the key)
     spec: spec/02-security.md
     zbs243: "001F"
     88mz100: "010D"
+    nrf52811: "0220"
   - id: paired_checkin_first
     title: After pairing, the first check-in before the screen refresh
     spec: spec/04-tag-behaviour.md
     zbs243: "0020"
     88mz100: "0110"
+    nrf52811: "0223"
   - id: no_stale_screens
     title: No stale screens after a restart (power cut, firmware update, power-save)
     spec: spec/04-tag-behaviour.md
     zbs243: "0020"
     88mz100: "0111"
+    nrf52811: "0224"
   - id: oepl1_migration
     title: Migration from OEPL1 through the bridge
     spec: spec/13-oepl1-bridge.md
     zbs243: "yes"
     88mz100: "no"
+    nrf52811: "yes"
+    notes:
+      nrf52811: "done once, a 2.2 inch tag from OEPL1 0028"
