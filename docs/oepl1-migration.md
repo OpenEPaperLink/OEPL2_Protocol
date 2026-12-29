@@ -27,4 +27,7 @@ programmer, no opening the tag.
   neighbour's whose own AP is down.
 - **Battery:** OEPL1 firmware's battery reading isn't reliable, so it is shown as approximate and doesn't block a
   migration. The tag reports a proper value after it joined OEPL2.
+- **Check the address against the label before you migrate or pair.** Some OEPL1 firmware builds for the 88MZ100
+  7.5" were made with a fixed address, so several of those tags can share one. A shared address can't be told apart on
+  air; give such a tag its own address (its label's) first.
 - **It is a firmware update:** don't remove the battery while the tag is fetching or applying it.
