@@ -57,7 +57,8 @@ Rules for the coordinator:
 - **No signatures are required:** the network stays open for own builds and other people's tags. A tag key is per tag,
   so a tag running bad firmware is one compromised tag, not a compromised network.
 
-(Release sources work today for AP firmware. Tag firmware from releases and from TLV 09 is planned.)
+A coordinator downloads tag firmware only for the builds its network uses (its paired tags, and OEPL1 tags it could
+move to OEPL2), and checks its sources once a day unless the user turns that off.
 
 ## Release manifest
 
@@ -84,18 +85,20 @@ A release publishes its files and a `manifest.json` next to them:
 ```
 
 - `url` is relative to the manifest, or absolute (https).
+- **File names:** tag files are named `oepl2-<chip>-<build>-<VERSION>.bin` (VERSION as 4 upper-case hex digits), AP
+  files `oepl2-ap-<chip>-<link>-<version>[-full].bin`. A GitHub release without a manifest is read by these names.
 - `kind` is `tag` or `ap`. AP files carry `chip` (`c6`, `h2`, …), `link` (`usb`, `uart…`), `version`, and
   `"full": true` for an image that goes to a blank device from address 0.
 - `requires` is optional. Each key is a minimum: the protocol version, the coordinator version, and the AP firmware
   version every AP needs before tags can use this release.
 - The older AP manifest, `{"files": [{"url", "sha256"}]}`, stays valid: what is missing is read from the file itself.
 
-## Compatibility (planned, coordinator)
+## Compatibility
 
-- **Updates the coordinator can't support are not offered:** a file whose `requires.coordinator` is newer than the
+- **Updates the coordinator can't support are not offered** (tag firmware, done): a file whose `requires.coordinator` is newer than the
   running coordinator is listed with "needs coordinator x.y". One whose `requires.ap` is newer than an AP shows
   "update the APs first".
-- **Before a coordinator update:** a coordinator release's manifest can carry
+- **Before a coordinator update** (planned): a coordinator release's manifest can carry
   `"supports": {"protocol": [2], "ap": "0305", "tag": {"zbs243": "0006", "88mz100": "0100"}}` (oldest versions it
   still works with). The coordinator lists the APs and tags it runs that fall outside, before the user updates.
 - Feature bits still decide everything else: these limits are only for real breaks, such as a new protocol version.
