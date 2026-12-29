@@ -17,8 +17,25 @@ the coordinator gives it in advance. Firmware and developer documentation:
 - **Flash a device:** a blank board, or one with other firmware. The coordinator writes the OEPL2 AP firmware to it
   (from the firmware library: local builds, release sources or an upload), then sets it up as an AP. Flashing erases
   the board.
-- **By path:** an AP behind a UART or a TCP bridge (`/dev/ttyUSB0`, `socket://192.168.1.20:4732`), with the link key it
-  got when it was set up on USB.
+- **By path:** an AP behind a UART or a TCP bridge (`/dev/ttyUSB0`, `socket://192.168.1.20:4732`). Either with the link
+  key it got when it was set up on USB, or, for an AP without a key, by **setting it up over the network** (below).
+
+### Setting up an AP over the network
+
+An AP that has no link key yet can get one over its UART or TCP connection: leave the link key empty in *By path*.
+The coordinator asks the AP for its address and offers *Set up over the network*.
+
+- **Check the address** it shows against the AP's label, so you set up your own AP.
+- **Do it right after switching the AP on:** an AP accepts this only in the first 10 minutes after power-on, and only
+  while it has no key. Too late? Switch it off and on again.
+- **What is safe and what isn't:** the coordinator and the AP agree on the key by a key exchange, so someone who only
+  listens on the network learns nothing. Someone who can intercept the connection during the setup, or who sets the
+  AP up before you do, could take the AP over, and with it the keys of the tags it serves. Do it on a network you
+  trust. Where the AP has USB, setting it up over USB is safer.
+- **Afterwards** the AP keeps its key; it can't be set up over the network again until it is reflashed (or given a
+  new key over USB).
+
+This needs AP firmware that supports it (the EFR32 APs, and ESP32 APs from the release after 030C).
 
 ## Channels and several APs
 
