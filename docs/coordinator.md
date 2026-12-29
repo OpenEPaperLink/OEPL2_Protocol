@@ -74,6 +74,21 @@ Everything the coordinator knows is in its data folder (`data/` by default):
 - **Keep it private.** It holds every key of your network. Never attach it to a bug report: use the
   [debug bundle](troubleshooting.md#the-debug-bundle), which leaves the keys out.
 
+## Firmware
+
+*Settings → Firmware sources* lists where the coordinator looks for AP and tag firmware: GitHub repositories (their
+releases), manifest `.json` URLs or `.bin` URLs, https only. A new installation starts with the official repositories.
+
+- **Checking:** *Check now*, and once a day unless you switch that off. Tag firmware is downloaded only for the boards
+  in your network.
+- **Nothing installs by itself.** A tag with newer firmware available shows **Update to …** on its page; an AP shows it
+  under *Access points → Firmware…*. A release can need newer APs or a newer coordinator first: then the button says so.
+- **Your own builds:** upload them in *Settings → Tag firmware library*, or send a file straight to one tag with
+  *Firmware update…*.
+- **Tags that bring their own source:** a tag can tell the coordinator where its maker publishes firmware. Those
+  addresses are listed under the sources, and are used only after you allow the domain, and only for that tag's own
+  board.
+
 ## Expert mode
 
 The web UI hides diagnostic tag commands (identify, scan, reboot, redraw, change MAC, RF wake) and raw data unless you

@@ -35,7 +35,8 @@ setting, and the upload dialog can override it per picture:
 ## Other commands on a tag's page
 
 - **Measure battery** (tags that support it): measures now, at rest and with the radio on.
-- **Firmware update…**: see the tag firmware's repository for release files.
+- **Update to …** appears when the firmware library has a newer version for the tag's board; **Firmware update…**
+  sends a file of your own. See [Firmware](coordinator.md#firmware).
 - **LED pattern…** (tags with an LED the coordinator can drive): flashes of colour with pauses, from presets or your
   own. Drag colours onto the strip, set each flash's length (a few ms) and the pause after it (up to 30 s), choose how
   long it runs and whether a button press stops it. The battery hint shows how often the tag wakes for it; short pauses
