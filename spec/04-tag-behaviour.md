@@ -23,10 +23,12 @@ battery rules).
    - After the answer it shows that it is paired, unless an image arrived with that answer: then the image replaces
      the code, and the "paired" screen is skipped. (The coordinator refuses images until it has that check-in, so an
      image only comes with it when the tag missed an earlier answer.)
-   - If the first answer is REBOOT or SET_MAC, the tag shows that it is paired before it restarts, so the used code
-     doesn't stay on the screen.
+   - If the first answer is REBOOT or SET_MAC, the tag shows that it is paired before it restarts or after it, as long
+     as the used code doesn't stay on the screen.
    - A paired tag that boots with nothing to show (a power cut came before "paired" was drawn, or a firmware update
      left its progress screen) shows that it is paired after its first answered check-in as well.
+   - **Back from power-save** (a restart is the way out): the "sleeping" screen must not stay once the tag is online
+     again. After its first answered check-in it shows its stored image again, or "paired" when it has none.
 
 Re-pairing gives a new Kt, and the tag's counter restarts low; the coordinator deletes the old key at the APs first.
 
