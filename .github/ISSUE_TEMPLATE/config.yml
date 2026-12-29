@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A bug in the coordinator or the web UI
+    url: https://github.com/OpenEPaperLink/OEPL2_Coordinator/issues/new/choose
+    about: Report it in OEPL2_Coordinator.
+  - name: A bug in an access point
+    url: https://github.com/OpenEPaperLink/OEPL2_AP_Firmware/issues/new/choose
+    about: Report it in OEPL2_AP_Firmware.
+  - name: A bug in a tag (ZBS243)
+    url: https://github.com/OpenEPaperLink/Tag_FW_ZBS243/issues/new/choose
+    about: Report it in the tag firmware's repository.
+  - name: A bug in a tag (88MZ100)
+    url: https://github.com/OpenEPaperLink/Tag_FW_88MZ100/issues/new/choose
+    about: Report it in the tag firmware's repository.
+  - name: Questions and help
+    url: https://github.com/OpenEPaperLink/OEPL2_Protocol/blob/main/docs/troubleshooting.md
+    about: The troubleshooting guide, and how to report a bug well.

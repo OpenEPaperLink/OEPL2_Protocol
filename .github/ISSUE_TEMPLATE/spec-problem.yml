@@ -1,0 +1,18 @@
+name: Problem in the specification
+description: Something in the spec or the docs is unclear, contradictory or wrong
+labels: [docs]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The file and section, for example spec/05-checkin.md, "TLVs".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or unclear
+      description: If an implementation behaves differently from the text, say which one and which version.
+    validations:
+      required: true

@@ -1,0 +1,128 @@
+# 12. Coordinator <-> AP link
+
+## Transport
+
+A byte stream: the AP's USB serial port, a hardware UART, or TCP through a TCP-to-UART bridge. The stream is
+authenticated end to end, so a bridge can carry it unchanged. Frames are SLIP (C0/DB), each
+`cmd(1) | payload | crc16-CCITT(2, LE)`.
+
+## Plain frames
+
+| cmd | dir | payload |
+|-----|-----|---------|
+| 01 HELLO | c->a | `ver(=2) Nc(16)` |
+| 81 HELLO_AP | a->c | `ver mac(8) Ns(16) fwVer(2)` |
+| 02 CONFIG_SET | c->a, **USB only** | TLVs: `03 psk(16)`, `04 name` |
+| 82 CONFIG_OK | a->c | `mac(8) status` |
+| 03 CONFIG_GET | c->a, USB only | |
+| 83 CONFIG_INFO | a->c | `mac(8) hasPsk 0 0(4) fwVer(2) chip` (chip 6 = ESP32-C6, 2 = ESP32-H2) |
+| 8F ERROR | a->c | |
+| 10 SEALED | both | `ctr(4) ciphertext MIC(8)` |
+
+**Provisioning** (setting the link PSK) is accepted on USB only: someone on a UART or TCP bridge can't take an AP over.
+
+## Secure channel
+
+- **Keys:** `K_c2a = CBC-MAC(PSK, "OEPL2-LINK-C2A" 00 00 | Nc | Ns)`, and `K_a2c` the same with `"OEPL2-LINK-A2C"`.
+  Both are the 48-byte, fixed-length CBC-MAC.
+- **Records:** AES-CCM (M = 8), nonce `dir(1: 1 = c2a, 2 = a2c) | ctr(4) | 00 × 8`, AAD = `10 | ctr`. ctr starts at
+  0 and strictly increases per direction.
+- **Opening a session:** the coordinator's first record must be SESSION; the AP answers AP_READY. A wrong PSK fails the
+  first MIC, and the connection is dropped.
+
+## Messages inside SEALED
+
+Byte 0 is the type.
+
+| type | dir | payload |
+|------|-----|---------|
+| 20 SESSION | c->a | `session(2) netId(8) channel pan(2) txPower` |
+| A0 AP_READY | a->c | `mac(8) fwVer(2) nTags nImages chip channel trial`, then `maxTags(2) chunks(2) freeHeap(4) nTags(2) marker`; trial 1 = new firmware not yet confirmed; marker = `OEPL2-AP/<chip>/<link>/<version>` |
+| 21 TAG_SET | c->a | `tag(8) Ka(16) lastCtr(4)` |
+| 22 TAG_DEL | c->a | `tag(8)` |
+| 23 CMD_SET | c->a | `tag(8) cmdSeq(2) interval(2) flags len cmd...` (flags bit0: once only, dropped once delivered) |
+| 24 IMG_PUT | c->a | `imageId(4) total(4) type flags offset(4) data` (a chunk, up to 1 KB) |
+| 25 IMG_DEL | c->a | `imageId(4)` |
+| 26 JOIN_SET | c->a | `tag(8) mode frame...`; mode 0 wait, 1 accept (frame = the complete JOIN_ACCEPT MAC frame for this AP), 2 ignore |
+| 27 PING | c->a | `t(4)`, answered by A7 PONG `t(4)` |
+| 28 | | retired (Wi-Fi coexistence) |
+| 29 PACE | c->a | `gapQ ack` (FF = the tag's own): an override for benchmarks |
+| 2A RF_ENABLE | c->a | `on`: 0 = no transmissions at all, received frames dropped; 1 = resume. Sent after every session start |
+| 2B JOIN_OPEN | c->a | `open`: the pairing window. 0 = JOIN_REQs from tags without a JOIN_SET entry get no answer and are not forwarded |
+| 2C IMG_INFO | c->a | `imageId(4) total(4) type flags`: an image exists; its chunks come with IMG_PUT |
+| 2D OTA_BEGIN | c->a | `size(4)`: AP firmware update, below |
+| 2E OTA_DATA | c->a | `offset(4) data` (up to 1 KB) |
+| 2F OTA_END | c->a | `reboot` |
+| 30 STATS | c->a | answered by B0 EV_STATS |
+| 31 OEPL1_CFG | c->a | `mode nextCheckIn(2)`: [13. OEPL1 bridge](13-oepl1-bridge.md) |
+| 32 OEPL1_OFFER | c->a | `tag(8) imageId(4) size(4) dataVer(8)` (size 0 = withdraw) |
+| 33 OEPL1_DATA | c->a | `imageId(4) block offset(2) data(<= 1 KB)` |
+| 34 TX_POWER | c->a | `dBm` (int8): the radio clamps it to what it supports and answers B3 |
+| A1 EV_JOIN | a->c | `tag(8) rssi lqi joinReq...` |
+| A2 EV_CHECKIN | a->c | `tag(8) ctr(4) rssi lqi cmdSeqSent(2) body` (the CHECKIN body as received, up to 64 bytes) |
+| A3 EV_BLOCK | a->c | `tag(8) imageId(4) block(2) sent retries noAck` |
+| A4 EV_HEARD | a->c | `tag(8) rssi lqi type dst(8)`: frames for other APs, for roaming |
+| A5 EV_IMG_MISSING | a->c | `tag(8) imageId(4)` |
+| A6 EV_NEED_SESSION | a->c | |
+| A8 EV_LOG | a->c | text |
+| A9 EV_AUTHFAIL | a->c | `tag(8) type ctr(4) reason`: 1 no key, 2 replayed counter, 3 MIC |
+| AA EV_DISCOVER | a->c | `tag(8) rssi lqi answered` |
+| AB EV_ASSOC | a->c | `tag(8) len(2) TLVs` (the complete identify packet) |
+| AC EV_OEPL1 | a->c | `tag(8) type rssi lqi channel payload(<= 24)` |
+| AD EV_OTA | a->c | `status offset(4) text`: 0 acknowledged up to offset, 1 done, 2 refused, 3 wrong image, 4 link type differs |
+| AE EV_BLOCK_NEED | a->c | `imageId(4) chunk(2) count`: send these 1 KB chunks |
+| AF EV_TAG_EVICTED | a->c | `tag(8)`: the tag table was full; this least recently active tag was dropped |
+| B0 EV_STATS | a->c | 10 counters (u32) since the last STATS: block requests, served, deferred, waits, deferred served, chunk requests, chunks in, chunks evicted, tags evicted, key requests; then `tags(2) maxTags(2) chunksUsed(2) freeHeap(4)`, then `linkBad(4)`: link frames the AP had to drop |
+| B1 EV_OEPL1_NEED | a->c | `tag(8) imageId(4) block` |
+| B2 EV_OEPL1_XFER | a->c | `tag(8) kind block parts frames lateMs(2)`: kind 0 block sent, 1 complete, 2 refused |
+| B3 EV_TXPOWER | a->c | `dBm` (int8): what the radio applied |
+
+## AP behaviour
+
+### Without a coordinator
+
+- **Rule:** an AP serves tags (JOIN, DISCOVER, CHECKIN, BLOCK_REQ, OEPL1 frames) only while it has a coordinator
+  session and an authenticated record from the coordinator in the last 30 s. The coordinator pings every 5 s.
+- **Effect:** an AP whose coordinator went down, or that was powered up on its own, stays silent. Its tags miss their
+  check-ins and scan for an AP that is managed.
+- **Recovery:** when the coordinator comes back, the AP gets every tag's key, command and image again, and a new
+  counter session.
+
+### Pairing window
+
+With a live coordinator and pairing closed (JOIN_OPEN 0), a JOIN_REQ from a tag the AP has no entry for gets no answer
+and is not forwarded. Tags the coordinator announced (JOIN_SET) or holds a key for are answered.
+
+### Images at the AP
+
+An AP keeps image descriptors and a **chunk cache** of 1 KB chunks (least recently used out, sized from its memory),
+not whole images.
+1. When a tag's image becomes active, the coordinator sends IMG_INFO and the first chunks to the tag's AP.
+2. A BLOCK_REQ whose chunks are all cached is served at once; then the AP asks for the next block's chunks
+   (EV_BLOCK_NEED, read-ahead), so the tag's next request finds them waiting.
+3. A BLOCK_REQ for a block that isn't cached is deferred: the AP asks for the missing chunks, answers BLOCK_WAIT, and
+   sends the burst as soon as they arrive (within 1.5 s). A chunk asked for but not received is asked for again after
+   100 ms.
+4. An unknown image id: EV_IMG_MISSING; the coordinator answers with IMG_INFO and the first chunks.
+
+Identical firmware for several tags gets one image id, so an AP caches its chunks once. The coordinator deletes an image
+at the APs (IMG_DEL) only when no tag has it queued any more.
+
+### Tag table and keys on demand
+
+- The AP's tag table is sized from its memory. When it is full, the tag quiet longest is dropped (preferring tags with
+  nothing pending), and the AP reports it (EV_TAG_EVICTED).
+- **A tag the AP has no key for** isn't answered; the AP asks the coordinator for the key (EV_AUTHFAIL "no key", at most
+  once per second per tag), and the tag's next attempt goes through.
+- **At connect** the coordinator gives an AP keys up to 3/4 of its table: its own tags first, then tags it has heard,
+  then the most recently seen. Everything else comes on demand; tags with something queued always get their key.
+
+### AP firmware update over the link
+
+- **Flow:** OTA_BEGIN(size), then OTA_DATA one chunk at a time; each is acknowledged with EV_OTA(0, next offset), or
+  answered with where the AP stands, so a lost record is resent. Then OTA_END(reboot).
+- **Checks, in order:** the chip id in the image header; the `OEPL2-AP/...` marker; over a UART session the link type
+  must equal the running one (an AP behind a bridge that boots firmware without that UART would be lost); then the
+  platform's own image verification.
+- **Trial and rollback:** the new image boots on trial and confirms itself when a coordinator session comes up. Without
+  one within 120 s it restarts, and the previous image comes back.

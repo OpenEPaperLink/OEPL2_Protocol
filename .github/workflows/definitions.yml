@@ -1,0 +1,19 @@
+name: definitions
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Generated files are up to date
+        run: python3 definitions/generate.py --check
+      - name: The C header compiles
+        run: gcc -fsyntax-only -Wall -Werror -x c definitions/c/oepl2_defs.h
+      - name: The Python module imports
+        run: python3 -c "import sys; sys.path.insert(0, 'definitions/python'); import oepl2_defs"

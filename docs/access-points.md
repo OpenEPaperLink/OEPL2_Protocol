@@ -1,0 +1,47 @@
+# Access points
+
+An access point (AP) is the radio between the coordinator and the tags. It answers the tags itself, from keys and data
+the coordinator gives it in advance. Firmware and developer documentation:
+[OEPL2_AP_Firmware](https://github.com/OpenEPaperLink/OEPL2_AP_Firmware).
+
+## Hardware
+
+- **ESP32-C6** or **ESP32-H2** development boards with a native USB port (the "USB" connector, not only a USB-UART
+  chip). The C6 has more memory (it caches more image data and holds more tag keys); both work well.
+- An AP is connected to the coordinator by USB. A UART, or TCP through a separate TCP-to-UART bridge, is possible too.
+
+## Adding an AP
+
+*Access points → Add access point*, then one of:
+- **USB (set up):** a board that already runs OEPL2 AP firmware. It gets a new link key and a free channel.
+- **Flash a device:** a blank board, or one with other firmware. The coordinator writes the OEPL2 AP firmware to it
+  (from the firmware library: local builds, release sources or an upload), then sets it up as an AP. Flashing erases
+  the board.
+- **By path:** an AP behind a UART or a TCP bridge (`/dev/ttyUSB0`, `socket://192.168.1.20:4732`), with the link key it
+  got when it was set up on USB.
+
+## Channels and several APs
+
+- **Every AP gets its own channel** (15, 20, 25 or 26), picked automatically: 20 first, then the channel farthest from
+  the ones in use.
+- **Tags choose their AP** by scanning all channels and taking the best signal both ways. They move to another AP when
+  theirs stops answering (in about a minute and a half at a 30 s interval), and check for a better one once a day.
+- **Placement:** spread APs over the area. A tag shows its signal on its page; *Scan for best AP* (expert mode) makes it
+  look again now.
+- **Wi-Fi:** channel 26 overlaps Wi-Fi channel 13, and 25 overlaps 12–13. If a tag on such a channel has trouble, move
+  your Wi-Fi off channels 12–13, or give the AP another channel.
+
+## On the AP's page
+
+- **Radio:** switch an AP's radio off (it stops transmitting at once) and on.
+- **TX power:** the transmit power, in dBm.
+- **Statistics:** tag keys, image cache, free memory, and counters such as dropped link frames (`link_bad`, which should
+  stay 0).
+- **Firmware…:** update the AP over its link, from the firmware library. It takes about 5 s, the new firmware boots on
+  trial, and if it doesn't reach the coordinator within 120 s the AP goes back to its previous firmware by itself.
+
+## Firmware sources
+
+*Settings → Firmware sources*: where the coordinator looks for AP firmware, one per line (https): a GitHub repository
+(its releases), a manifest `.json`, or a `.bin` URL. *Check now* fetches new files into the firmware library. The
+official releases are at [OEPL2_AP_Firmware/releases](https://github.com/OpenEPaperLink/OEPL2_AP_Firmware/releases).

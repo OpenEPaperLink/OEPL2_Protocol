@@ -1,0 +1,27 @@
+# Changelog
+
+Changes to the protocol. Implementations have their own changelogs.
+
+## Protocol 2, revision 3
+
+The first public version. Since revision 3 every change below has been an extension (no version change):
+
+- **Several APs**, each on its own channel; tags choose by scanning (both directions' signal) and fail over.
+- **CHECKIN 0x57**: only the TLVs that are new; an authenticated 8-byte ACK when there is nothing new. The first
+  CHECKIN (0x51) is retired.
+- **Identify packet**: size, layout, colours, formats, transfer limits, OTA type and URL, features, build, EEPROM, NFC,
+  G5 line limit (TLV 0E), refresh modes (TLV 0F), buttons (TLV 10).
+- **Images**: raw 2bpp, G5 and zlib (with the tag's window size), authenticated or encrypted, BLOCK_WAIT while the AP
+  fetches; buffer rotations 0–3.
+- **Commands**: IMAGE, UNPAIR, REBOOT, CHANNEL, USE_AP, IDENTIFY, SCAN, SET_MAC, RF_WAKE, REDRAW (with icons and
+  refresh options), MEASURE.
+- **CHECKIN TLVs** up to 14, including battery under load and power state (08), the refresh that ran (09), and which
+  button woke the tag (05, third byte).
+- **Refresh modes**: tags describe their display refresh modes with flags (clears, flashes, differential, rectangle,
+  weak colours, keeps other inks, experimental, unbalanced, shadows); a tag-side burn-in limit.
+- **Firmware updates** over the air, with image checks per chip (zbs243, 88mz100, nrf52811), a release manifest format
+  and compatibility rules.
+- **NFC content** for tags with an NFC chip.
+- **Coordinator <-> AP link**: SLIP over USB/UART/TCP, a PSK-sealed channel, per-block image fetching with a chunk cache,
+  keys on demand, AP firmware updates over the link with rollback, statistics (including dropped link frames).
+- **OEPL1 bridge**: seeing OEPL1 tags and moving them to OEPL2 over the air.

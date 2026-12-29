@@ -1,0 +1,358 @@
+# OEPL2 protocol numbers: the one source for every implementation.
+#
+# generate.py turns this file into c/oepl2_defs.h and python/oepl2_defs.py (and docs/features.md from
+# ../features.yaml). Edit this file, run `python3 definitions/generate.py`, commit all of it; CI fails when the
+# generated files are out of date.
+#
+# Each group becomes constants named <PREFIX>_<NAME>. "bit" groups give bit numbers (the C header also gets
+# <PREFIX>_<NAME>_BIT and a mask), "mask" groups give mask values, "value" groups plain numbers.
+# The meaning of every entry is in ../spec/.
+#
+# License: MIT (definitions/LICENSE), so that firmware under any license can include the generated files.
+
+protocol:
+  version: 2      # the protocol generation (JOIN_REQ proto field, /api/version "protocol")
+  revision: 3     # rev 3: several APs, each on its own channel
+
+groups:
+  radio:
+    prefix: OEPL2
+    kind: value
+    decimal: true
+    names: false
+    doc: spec/03-radio.md
+    entries:
+      PAN: {value: 0x4F32, doc: "PAN id of every OEPL2 network (0x4F32)"}
+      MIC_LEN: {value: 8, doc: "AES-CCM MIC length (M = 8)"}
+      CODE_LEN: {value: 15, doc: "random letters of a pairing code (a 16th is the check letter)"}
+      KDF_ROUNDS: {value: 1024, doc: "AES rounds of the pairing-code KDF"}
+  channels:
+    prefix: OEPL2_CHANNEL
+    kind: value
+    decimal: true
+    doc: spec/03-radio.md
+    entries:
+      A: {value: 15}
+      B: {value: 20}
+      C: {value: 25}
+      D: {value: 26}
+
+  key_id:
+    prefix: OEPL2_KEYID
+    kind: value
+    doc: spec/02-security.md
+    entries:
+      PAIR: {value: 1, doc: "Kp, JOIN_ACCEPT only"}
+      TAG: {value: 2, doc: "Ka, all tag <-> AP traffic"}
+
+  msg:
+    prefix: OEPL2_MSG
+    kind: value
+    doc: spec/03-radio.md
+    entries:
+      JOIN_REQ: {value: 0x01, doc: "tag -> broadcast, plain"}
+      JOIN_WAIT: {value: 0x02, doc: "AP -> tag, plain"}
+      DISCOVER: {value: 0x03, doc: "tag -> broadcast, plain"}
+      PART_AUTH: {value: 0x05, doc: "AP -> tag, plain, block-MAC authenticated image part"}
+      ACK: {value: 0x06, doc: "AP -> tag, plain, authenticated 'nothing new' token"}
+      BLOCK_WAIT: {value: 0x07, doc: "AP -> tag, plain: the AP is fetching this block"}
+      JOIN_ACCEPT: {value: 0x41, doc: "AP -> tag, sealed under Kp by the coordinator"}
+      AP_HERE: {value: 0x42, doc: "AP -> tag, Ka"}
+      CHECKIN_V1: {value: 0x51, doc: "retired (fixed 16-byte part); APs from 0309 do not answer it"}
+      REPLY: {value: 0x52, doc: "AP -> tag, Ka"}
+      BLOCK_REQ: {value: 0x53, doc: "tag -> AP, Ka"}
+      PART: {value: 0x54, doc: "AP -> tag, Ka, encrypted image part"}
+      ASSOC: {value: 0x55, doc: "tag -> AP, Ka: one part of the identify packet"}
+      ASSOC_ACK: {value: 0x56, doc: "AP -> tag, Ka"}
+      CHECKIN: {value: 0x57, doc: "tag -> AP, Ka: flags + only the TLVs that are new"}
+
+  cmd:
+    prefix: OEPL2_CMD
+    kind: value
+    doc: spec/06-commands.md
+    entries:
+      NONE: {value: 0}
+      IMAGE: {value: 1, doc: "id(4) size(4) type flags [options]"}
+      UNPAIR: {value: 2}
+      REBOOT: {value: 3}
+      CHANNEL: {value: 4, doc: "ch"}
+      USE_AP: {value: 5, doc: "apMac(8) channel"}
+      IDENTIFY: {value: 6}
+      SCAN: {value: 7}
+      SET_MAC: {value: 8, doc: "mac(8)"}
+      RF_WAKE: {value: 9, doc: "on"}
+      REDRAW: {value: 10, doc: "icons [options]"}
+      MEASURE: {value: 11, doc: "battery now, at rest and with the radio on (feature MEASURE)"}
+
+  redraw_icon:
+    prefix: OEPL2_ICON
+    kind: mask
+    doc: spec/06-commands.md
+    entries:
+      NO_SIGNAL: {value: 0x01}
+      LOW_BATTERY: {value: 0x02}
+
+  checkin_flag:
+    prefix: OEPL2_CI
+    kind: mask
+    doc: spec/05-checkin.md
+    entries:
+      BOOT: {value: 0x01}
+      PAIRED: {value: 0x02}
+      XFER_FAIL: {value: 0x04}
+      LOW_BATT: {value: 0x08}
+      OTA_APPLY: {value: 0x10, doc: "firmware accepted and being applied"}
+      OTA_REJECT: {value: 0x20, doc: "firmware refused"}
+      EPD_FAULT: {value: 0x40, doc: "the last display session failed (details in TLV EPD_FAULT)"}
+      EPD_OFF: {value: 0x80, doc: "the display was given up"}
+  checkin_tlv:
+    prefix: OEPL2_CI_TLV
+    kind: value
+    doc: spec/05-checkin.md
+    entries:
+      EPD_FAULT: {value: 0x01, doc: "faults(1)"}
+      INTERVAL: {value: 0x02, doc: "seconds(2)"}
+      BATT_PROBE: {value: 0x03, doc: "test builds only"}
+      CAPS: {value: 0x04, doc: "caps(1)"}
+      WAKE: {value: 0x05, doc: "wake reset [button]"}
+      RENDER_DONE: {value: 0x06, doc: "imageId(4) now on screen"}
+      NFC_RESULT: {value: 0x07, doc: "status bytes(2)"}
+      POWER: {value: 0x08, doc: "loadedMv(2) state"}
+      REFRESH: {value: 0x09, doc: "mode time(2, 0.1 s) sinceClear"}
+      BATTERY: {value: 0x10, doc: "mv(2) temp(int8)"}
+      SIGNAL: {value: 0x11, doc: "rssi(int8) lqi"}
+      IMAGE: {value: 0x12, doc: "imageId(4) stored"}
+      FW: {value: 0x13, doc: "version(2)"}
+      ACK: {value: 0x14, doc: "ackSeq(2): the last command carried out"}
+
+  epd_fault:
+    prefix: OEPL2_EPD_FAULT
+    kind: mask
+    doc: spec/05-checkin.md
+    entries:
+      RESET: {value: 0x01, doc: "no answer to reset"}
+      POWER_ON: {value: 0x02, doc: "power-on did not complete"}
+      REFRESH_START: {value: 0x04, doc: "refresh did not start"}
+      REFRESH_END: {value: 0x08, doc: "refresh did not finish"}
+      UNKNOWN: {value: 0x80}
+
+  cap:
+    prefix: OEPL2_CAP
+    kind: mask
+    doc: spec/05-checkin.md
+    entries:
+      BATT_VOLTAGE: {value: 0x01, doc: "battery voltage from a gauge"}
+      BATT_LOWONLY: {value: 0x02, doc: "battery low/OK only"}
+      RF_WAKE: {value: 0x04, doc: "RF wake supported"}
+      RF_WAKE_ON: {value: 0x08, doc: "RF wake switched on"}
+      NFC: {value: 0x10, doc: "NFC chip found"}
+      RENDER_DONE: {value: 0x20, doc: "sends TLV RENDER_DONE"}
+  wake:
+    prefix: OEPL2_WAKE
+    kind: value
+    doc: spec/05-checkin.md
+    entries:
+      TIMER: {value: 0}
+      RF: {value: 1}
+      GPIO: {value: 2, doc: "a button or another pin; the optional third byte says which button"}
+      NFC: {value: 3}
+      UNKNOWN: {value: 0xFF, doc: "after boot"}
+  reset:
+    prefix: OEPL2_RESET
+    kind: value
+    doc: spec/05-checkin.md
+    entries:
+      POWER_ON: {value: 0, doc: "also a brown-out"}
+      WATCHDOG: {value: 1, doc: "watchdog or software reboot"}
+      SOFTWARE: {value: 2}
+      LOW_BATT_GUARD: {value: 3, doc: "the low-battery guard held the tag back"}
+  max_buttons:
+    prefix: OEPL2
+    kind: value
+    decimal: true
+    names: false
+    doc: spec/05-checkin.md
+    entries:
+      MAX_BUTTONS: {value: 10, doc: "buttons 1..10 as OEPL1 WAKEUP_REASON_BUTTON1..10"}
+
+  power_state:
+    prefix: OEPL2_POWER
+    kind: value
+    doc: spec/05-checkin.md
+    entries:
+      NORMAL: {value: 0}
+      NO_OTA: {value: 1, doc: "too low for firmware updates"}
+      EMPTY: {value: 2, doc: "this is the last check-in; the tag stops using radio, display and flash"}
+  nfc_status:
+    prefix: OEPL2_NFC
+    kind: value
+    doc: spec/11-nfc.md
+    entries:
+      OK: {value: 0, doc: "written and verified"}
+      NO_CHIP: {value: 1}
+      NO_ANSWER: {value: 2}
+      MISMATCH: {value: 3, doc: "read-back differs"}
+      TOO_LARGE: {value: 4, doc: "larger than the NDEF area"}
+      XFER_FAILED: {value: 5}
+
+  ident_tlv:
+    prefix: OEPL2_ID
+    kind: value
+    doc: spec/07-identify.md
+    entries:
+      HW_TYPE: {value: 0x01, doc: "OEPL hw type (1)"}
+      FW: {value: 0x02, doc: "firmware version (2)"}
+      SIZE: {value: 0x03, doc: "width(2) height(2) as the user sees the picture"}
+      LAYOUT: {value: 0x04, doc: "rotation bitOrder planes oneIsInk"}
+      COLORS: {value: 0x05, doc: "n, then RGB per colour in plane-index order"}
+      FORMATS: {value: 0x06, doc: "formats(2) [zlibWbits]"}
+      TRANSFER: {value: 0x07, doc: "maxBlockShift maxPart burst minGapQ rxBuffers"}
+      OTA_TYPE: {value: 0x08, doc: "string oepl2-<chip>-<build>"}
+      OTA_URL: {value: 0x09, doc: "string: where to look for newer firmware"}
+      FEATURES: {value: 0x0A, doc: "features(2)"}
+      BUILD: {value: 0x0B, doc: "build name (string)"}
+      EEPROM: {value: 0x0C, doc: "bytes(4)"}
+      NFC: {value: 0x0D, doc: "addr how [block0(16)]"}
+      G5_MAX_FLIPS: {value: 0x0E, doc: "flips(2): most colour changes per line the G5 decoder takes"}
+      REFRESH: {value: 0x0F, doc: "flags entryLen, then refresh mode entries"}
+      BUTTONS: {value: 0x10, doc: "mask(2): bit i = button i+1"}
+
+  format:
+    prefix: OEPL2_FMT
+    kind: bit
+    doc: spec/07-identify.md
+    entries:
+      RAW1BPP: {value: 0}
+      RAW2BPP: {value: 1}
+      G5: {value: 2}
+      ZLIB: {value: 3}
+
+  feature:
+    prefix: OEPL2_FEAT
+    kind: bit
+    doc: spec/07-identify.md
+    entries:
+      BUTTON: {value: 0}
+      NFC: {value: 1, doc: "NFC chip present (found at boot)"}
+      LED: {value: 2}
+      RF_WAKE: {value: 3}
+      TEMPERATURE: {value: 4}
+      BATTERY: {value: 5, doc: "battery sense"}
+      REDRAW: {value: 6, doc: "the REDRAW command"}
+      NFC_WRITE: {value: 7, doc: "NFC content (data type NFC)"}
+      MEASURE: {value: 8, doc: "the MEASURE command and CHECKIN TLV POWER"}
+  datatype:
+    prefix: OEPL2_DT
+    kind: value
+    doc: spec/08-images.md
+    entries:
+      RAW_2BPP: {value: 0x21, doc: "raw buffer: black plane, then accent plane"}
+      ZLIB: {value: 0x30, doc: "rawLen(4), then an RFC 1950 stream of the RAW_2BPP buffer"}
+      G5: {value: 0x31, doc: "6-byte OEPL header, then both planes as one w x 2h G5 image"}
+      NFC: {value: 0xE1, doc: "NFC content (the NDEF area)"}
+      FW: {value: 0xF1, doc: "tag firmware"}
+  image_flag:
+    prefix: OEPL2_IMG
+    kind: mask
+    doc: spec/08-images.md
+    entries:
+      AUTH_ONLY: {value: 0x01, doc: "parts as PART_AUTH (block MACs), not encrypted"}
+      NO_DRAW: {value: 0x02, doc: "store the image, do not draw it"}
+      FORCE: {value: 0x04, doc: "firmware: accept another build (and, where supported, the same version)"}
+
+  refresh_flag:
+    prefix: OEPL2_RF
+    kind: mask
+    doc: spec/09-refresh-modes.md
+    entries:
+      REDRAW_OPTS: {value: 0x01, doc: "REDRAW takes options too"}
+      SEQUENCE: {value: 0x02, doc: "several modes in one go"}
+  refresh_cap:
+    prefix: OEPL2_RCAP
+    kind: bit
+    doc: spec/09-refresh-modes.md
+    entries:
+      CLEARS: {value: 0, doc: "clears ghosting"}
+      FLASHES: {value: 1, doc: "flashes visibly"}
+      DIFFERENTIAL: {value: 2, doc: "drives only changed pixels; needs the previous picture"}
+      RECT: {value: 3, doc: "can be limited to a rectangle"}
+      WEAK: {value: 4, doc: "colours weaker than with mode 0"}
+      KEEPS_OTHER: {value: 5, doc: "pixels in an ink outside its inks stay as they are"}
+      EXPERIMENTAL: {value: 6, doc: "only when chosen by hand"}
+      UNBALANCED: {value: 7, doc: "leaves a net charge on the pixels (wears the panel)"}
+      SHADOWS: {value: 8, doc: "leaves visible shadows of the picture before"}
+  refresh_opt:
+    prefix: OEPL2_ROPT
+    kind: value
+    doc: spec/09-refresh-modes.md
+    entries:
+      MODES: {value: 0x01, doc: "1 to 4 mode ids, run in order"}
+      RECT: {value: 0x02, doc: "x y w h (2 bytes each); reserved"}
+      CLEAR_LIMIT: {value: 0x03, doc: "a lower burn-in limit for this refresh (0 = the tag's own)"}
+
+  link_plain:
+    prefix: OEPL2_L
+    kind: value
+    doc: spec/12-ap-link.md
+    entries:
+      HELLO: {value: 0x01}
+      CONFIG_SET: {value: 0x02, doc: "USB only"}
+      CONFIG_GET: {value: 0x03, doc: "USB only"}
+      SEALED: {value: 0x10}
+      HELLO_AP: {value: 0x81}
+      CONFIG_OK: {value: 0x82}
+      CONFIG_INFO: {value: 0x83}
+      ERROR: {value: 0x8F}
+
+  link_msg:
+    prefix: OEPL2_M
+    kind: value
+    doc: spec/12-ap-link.md
+    entries:
+      SESSION: {value: 0x20}
+      TAG_SET: {value: 0x21}
+      TAG_DEL: {value: 0x22}
+      CMD_SET: {value: 0x23}
+      IMG_PUT: {value: 0x24}
+      IMG_DEL: {value: 0x25}
+      JOIN_SET: {value: 0x26}
+      PING: {value: 0x27}
+      COEX: {value: 0x28, doc: "retired (Wi-Fi coexistence on the C6); reserved"}
+      PACE: {value: 0x29}
+      RF_ENABLE: {value: 0x2A}
+      JOIN_OPEN: {value: 0x2B}
+      IMG_INFO: {value: 0x2C}
+      OTA_BEGIN: {value: 0x2D}
+      OTA_DATA: {value: 0x2E}
+      OTA_END: {value: 0x2F}
+      STATS: {value: 0x30}
+      OEPL1_CFG: {value: 0x31}
+      OEPL1_OFFER: {value: 0x32}
+      OEPL1_DATA: {value: 0x33}
+      TX_POWER: {value: 0x34}
+
+  link_event:
+    prefix: OEPL2_E
+    kind: value
+    doc: spec/12-ap-link.md
+    entries:
+      AP_READY: {value: 0xA0}
+      JOIN: {value: 0xA1}
+      CHECKIN: {value: 0xA2}
+      BLOCK: {value: 0xA3}
+      HEARD: {value: 0xA4}
+      IMG_MISSING: {value: 0xA5}
+      NEED_SESSION: {value: 0xA6}
+      PONG: {value: 0xA7}
+      LOG: {value: 0xA8}
+      AUTHFAIL: {value: 0xA9}
+      DISCOVER: {value: 0xAA}
+      ASSOC: {value: 0xAB}
+      OEPL1: {value: 0xAC}
+      OTA: {value: 0xAD}
+      BLOCK_NEED: {value: 0xAE}
+      TAG_EVICTED: {value: 0xAF}
+      STATS: {value: 0xB0}
+      OEPL1_NEED: {value: 0xB1}
+      OEPL1_XFER: {value: 0xB2}
+      TXPOWER: {value: 0xB3}

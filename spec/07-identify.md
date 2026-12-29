@@ -1,0 +1,68 @@
+# 7. Identify
+
+A tag describes itself in one TLV list, the **identify packet**. The coordinator converts pictures and decides what
+to offer from it alone: no table of tag types is needed, and a new kind of tag works without a coordinator change.
+
+## Sending it
+
+- **Parts:** the list is split into parts of at most 80 bytes, up to 8 parts. Each goes as its own sealed ASSOC frame
+  (`idx total data`).
+- **Acknowledgement:** after the last part the AP answers ASSOC_ACK with the mask of the parts it has; the tag resends
+  what is missing, up to 3 rounds.
+- **When:** after the tag chooses an AP (at boot, after a scan that changed AP, after USE_AP), and on the IDENTIFY
+  command.
+- **Forwarding:** the AP forwards the complete list to the coordinator (EV_ASSOC).
+
+## TLVs
+
+| type | len | content |
+|------|-----|---------|
+| 01 | 1 | OEPL hardware type (as in OEPL1); only a fallback for the coordinator |
+| 02 | 2 | firmware version |
+| 03 | 4 | `width(2) height(2)`: the picture as the user sees it |
+| 04 | 4 | buffer layout: `rotation bitOrder planes oneIsInk`. rotation: quarter turns from the picture into the buffer (OEPL `rotatebuffer`, see [8. Images](08-images.md#buffer-layout)); bitOrder 0 = MSB first; planes; oneIsInk 1 = a set bit means ink |
+| 05 | 1 + 3n | colours in plane-index order: `n`, then `R G B` per colour. Index 0 is the paper colour |
+| 06 | 2-3 | image formats: bit0 raw 1bpp, bit1 raw 2bpp, bit2 G5, bit3 zlib; optional third byte: the largest zlib window the tag inflates, as wbits (9..15). The coordinator sends zlib only when that byte is present |
+| 07 | 5 | transfer: `maxBlockShift maxPartSize burst minGapQ rxBuffers` ([8](08-images.md)) |
+| 08 | n | OTA image type (string) `oepl2-<chip>-<build>`, e.g. `oepl2-zbs243-M2_ZBS_29_SSDVAR_BWR`. The chip selects the coordinator's firmware checks ([10](10-firmware-update.md)) |
+| 09 | n | OTA URL (string): where to look for newer firmware for this tag ([10](10-firmware-update.md#where-firmware-comes-from)) |
+| 0A | 2 | features, see below |
+| 0B | n | build name (string) |
+| 0C | 4 | external flash (EEPROM) size in bytes |
+| 0D | 2 or 18 | NFC chip: `addr how [block0(16)]`; how 1 hardware I2C, 2 and 3 bit-banged; block 0 holds the serial, lock bytes and the capability container (bytes 12..15) |
+| 0E | 2 | G5: the most colour changes one line may have; the coordinator sends a picture with a busier line in another format |
+| 0F | 2 + 9n | refresh modes ([9](09-refresh-modes.md)); without it, mode 0 only |
+| 10 | 2 | buttons: bit i = the tag has button i+1 (numbering as CHECKIN TLV 05); without it, feature bit 0 is all that is known |
+
+**New TLVs** (free: 11 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
+number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
+
+## Features (TLV 0A)
+
+| bit | feature | what the coordinator does with it |
+|---|---|---|
+| 0 | button | (informational; TLV 10 says which buttons) |
+| 1 | NFC chip present | set only when the chip was found at boot |
+| 2 | LED | (informational) |
+| 3 | RF wake | (informational; CHECKIN TLV 04 has the switch state) |
+| 4 | temperature | |
+| 5 | battery sense | |
+| 6 | REDRAW command | offers *Redraw* |
+| 7 | NFC content | offers NFC writing (also needs CHECKIN cap `10`: the chip was found) |
+| 8 | MEASURE command, CHECKIN TLV 08 | offers *Measure battery* |
+
+**Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
+has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The
+one exception is old ZBS243 firmware from before a feature bit existed, which the coordinator judges by version.
+
+## Chips
+
+TLV 08's `<chip>` selects how the coordinator checks a firmware image before sending it:
+
+| chip | tags |
+|---|---|
+| `zbs243` | Solum ZBS243-based tags (OEPL M2 family); also the default when TLV 08 is missing |
+| `88mz100` | Marvell 88MZ100-based tags (7.5", 4.2") |
+| `nrf52811` | Solum M3 family (Nordic nRF52811) |
+
+A new chip needs one entry in the coordinator's firmware checks; everything else comes from the identify packet.

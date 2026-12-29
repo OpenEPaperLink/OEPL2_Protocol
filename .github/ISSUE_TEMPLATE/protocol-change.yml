@@ -1,0 +1,35 @@
+name: Protocol change
+description: Propose a new message, TLV, command, feature bit or rule
+labels: [protocol]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Most changes can be extensions that older tags, APs and coordinators simply skip (a new TLV type,
+        feature bit or command number). See CONTRIBUTING.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Who needs it, and what can't they do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal, in bytes
+      description: Message or TLV type numbers, field layout, who sends it when. Check definitions/oepl2.yaml for free numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: compat
+    attributes:
+      label: Compatibility
+      description: What happens when an older tag, AP or coordinator meets it? Which implementations need a change?
+    validations:
+      required: true
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Implementations
+      description: Which firmware will implement it first? Can you test it on hardware?

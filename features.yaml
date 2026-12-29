@@ -1,0 +1,148 @@
+# Which tag firmware implements which protocol feature, from which version.
+#
+# Keep this current: a change to what a firmware advertises or handles (a TLV, a command, a feature bit, a refresh
+# mode rule) updates its cell here in the same pull request. definitions/generate.py renders docs/features.md.
+#
+# Optional per feature: notes: {<firmware>: text}. Per firmware: tested: which boards were seen working.
+# Cell values: "<version>" (hex, the first firmware with it), "yes" (has it, version not recorded), "no",
+# "n/a" (the hardware can't), "board" (only on boards that have the part, e.g. an NFC chip), "?" (to be checked).
+# The coordinator never decides on these versions: it goes by what each tag advertises (spec/07-identify.md).
+
+firmwares:
+  zbs243:
+    name: ZBS243
+    repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
+    current: "001E"
+    tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
+  88mz100:
+    name: 88MZ100
+    repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
+    current: "010C"
+    tested: "7.5\" BWR. The 7.5\" BW and 4.2\" BWR/BW builds compile but are untested, and offer no refresh modes"
+
+features:
+  - id: pairing
+    title: Pairing with the code on the screen
+    spec: spec/04-tag-behaviour.md
+    zbs243: "0004"
+    88mz100: "0100"
+  - id: multi_ap
+    title: Several APs, scan and fail-over
+    spec: spec/04-tag-behaviour.md
+    zbs243: "0004"
+    88mz100: "0100"
+  - id: checkin_compact
+    title: CHECKIN 0x57 (only new TLVs)
+    spec: spec/05-checkin.md
+    zbs243: "001B"
+    88mz100: "0100"
+  - id: ack_token
+    title: Authenticated ACK ("nothing new")
+    spec: spec/05-checkin.md
+    zbs243: "000A"
+    88mz100: "0100"
+  - id: identify
+    title: Identify packet
+    spec: spec/07-identify.md
+    zbs243: "0004"
+    88mz100: "0100"
+  - id: fmt_raw2bpp
+    title: Images, raw 2bpp
+    spec: spec/08-images.md
+    zbs243: "0003"
+    88mz100: "0100"
+  - id: fmt_g5
+    title: Images, G5
+    spec: spec/08-images.md
+    zbs243: "0003"
+    88mz100: "no"
+  - id: g5_max_flips
+    title: G5 line limit (identify TLV 0E)
+    spec: spec/07-identify.md
+    zbs243: "001D"
+    88mz100: "n/a"
+  - id: fmt_zlib
+    title: Images, zlib (with window size)
+    spec: spec/08-images.md
+    zbs243: "no"
+    88mz100: "0100"
+  - id: block_wait
+    title: BLOCK_WAIT (keeps listening while the AP fetches)
+    spec: spec/08-images.md
+    zbs243: "0012"
+    88mz100: "0100"
+  - id: ota
+    title: Firmware update over the air
+    spec: spec/10-firmware-update.md
+    zbs243: "0006"
+    88mz100: "0100"
+  - id: ota_force_same
+    title: Forced update to the same version reinstalls
+    spec: spec/10-firmware-update.md
+    zbs243: "no"
+    88mz100: "0108"
+  - id: ota_battery_gate
+    title: Refuses firmware on a low battery
+    spec: spec/10-firmware-update.md
+    zbs243: "001D"
+    88mz100: "0108"
+  - id: battery_voltage
+    title: Battery voltage (CHECKIN TLV 10, cap 01)
+    spec: spec/05-checkin.md
+    zbs243: "0010"
+    88mz100: "0100"
+  - id: measure
+    title: MEASURE command, battery under load (CHECKIN TLV 08)
+    spec: spec/06-commands.md
+    zbs243: "no"
+    88mz100: "0108"
+  - id: redraw
+    title: REDRAW command with status icons
+    spec: spec/06-commands.md
+    zbs243: "0017"
+    88mz100: "0100"
+  - id: refresh_modes
+    title: Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)
+    spec: spec/09-refresh-modes.md
+    zbs243: "no"
+    88mz100: "010C"
+  - id: nfc_write
+    title: NFC content
+    spec: spec/11-nfc.md
+    zbs243: "board"
+    88mz100: "board"
+  - id: rf_wake
+    title: RF wake (RF_WAKE command)
+    spec: spec/06-commands.md
+    zbs243: "0010"
+    88mz100: "no"
+  - id: set_mac
+    title: SET_MAC command
+    spec: spec/06-commands.md
+    zbs243: "0010"
+    88mz100: "0100"
+  - id: buttons
+    title: Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)
+    spec: spec/05-checkin.md
+    zbs243: "no"
+    88mz100: "no"
+  - id: lost_network
+    title: No-signal icon and power-save when the network is gone
+    spec: spec/04-tag-behaviour.md
+    zbs243: "000E"
+    88mz100: "0100"
+    notes:
+      88mz100: "icon after 30 minutes without an AP, long-term sleep after 7 days"
+  - id: low_battery_guard
+    title: Low-battery guard (no radio or flash writes below the limit)
+    spec: spec/04-tag-behaviour.md
+    zbs243: "0010"
+    88mz100: "0108"
+    notes:
+      zbs243: "below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again"
+      88mz100: "below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write"
+  - id: oepl1_migration
+    title: Migration from OEPL1 through the bridge
+    spec: spec/13-oepl1-bridge.md
+    zbs243: "yes"
+    88mz100: "no"
