@@ -35,7 +35,8 @@ The coordinator asks the AP for its address and offers *Set up over the network*
 - **Afterwards** the AP keeps its key; it can't be set up over the network again until it is reflashed (or given a
   new key over USB).
 
-This needs AP firmware that supports it (the EFR32 APs, and ESP32 APs from the release after 030C).
+This needs AP firmware that supports it: ESP32 APs from the release after 030C. EFR32 APs are in development and will
+have it too.
 
 ## Channels and several APs
 
