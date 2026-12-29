@@ -58,7 +58,11 @@ AP's channel is stored for the next boot.
 
 - **After a command** (except IMAGE) the tag checks in again after 5 s, so a queue of commands drains quickly. After
   an IMAGE it checks in as soon as the picture is on screen.
-- **After a wake that is not its timer** (RF wake, a button) it checks in 5 s later, so queued work is picked up.
+- **After a wake that is not its timer** (RF wake, a button, an NFC field) it checks in 5 s later, so queued work is
+  picked up.
+  - **Debounced:** a button counts once it has been steady for a few tens of ms, and a bouncing contact or a phone held
+    to the NFC area gives one wake, not a series. Wakes during those 5 s don't add check-ins: one check-in per burst,
+    reporting the first reason (and button).
 - **Intervals** are capped at 30 minutes.
 
 ## 4. Fail-over
