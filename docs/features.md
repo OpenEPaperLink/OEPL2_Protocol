@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (0020) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0113) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0228) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (0022) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0113) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0228) |
 |---|---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
@@ -42,7 +42,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 
 - **ZBS243:** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD; 2.7" and 4.2" UC
 - **88MZ100:** 7.5" BWR and 4.2" BWR. The 7.5" BW and 4.2" BW builds compile but are untested
-- **nRF52811 (Solum M3):** 4.3" BWR (type 2F) and 2.2" BWR (type 31). One build for all M3 types. 11.6" BWR (type 37, panel BA9B) seen working with 0224, picture 180 degrees off. The others are untested
+- **nRF52811 (Solum M3):** 4.3" BWR (type 2F) and 2.2" BWR (type 31). One build for all M3 types. 11.6" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested
 
 **Notes:**
 

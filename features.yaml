@@ -12,7 +12,7 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "0020"
+    current: "0022"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
@@ -23,7 +23,7 @@ firmwares:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
     current: "0228"
-    tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224, picture 180 degrees off. The others are untested"
+    tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
   - id: pairing

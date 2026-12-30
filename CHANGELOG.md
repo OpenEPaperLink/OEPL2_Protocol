@@ -29,3 +29,5 @@ The first public version. Since revision 3 every change below has been an extens
 - **Coordinator <-> AP link**: SLIP over USB/UART/TCP, a PSK-sealed channel, per-block image fetching with a chunk cache,
   keys on demand, AP firmware updates over the link with rollback, statistics (including dropped link frames).
 - **OEPL1 bridge**: seeing OEPL1 tags and moving them to OEPL2 over the air.
+- **Storage mode** (command 13 STORAGE, feature bit 9): confirm, forget the pairing, blank the screen, sleep until
+  power-off; the coordinator forgets the tag at the confirmation (spec/06).
