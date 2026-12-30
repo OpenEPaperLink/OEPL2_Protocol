@@ -16,7 +16,8 @@ mode:
 - uses a random MAC with a fixed prefix, kept until setup ends (a reboot resumes the same session);
 - sends JOIN_REQ with flags bit 1 (SETUP) and hwType 0;
 - checks in every 3 s once it has joined (power use does not matter during setup);
-- blinks its LED (if it has one) at boot, as a sign of life.
+- if it has an LED: shows the **setup cadence** for as long as it is in setup mode: two short white flashes every
+  5 s (on LED-less tags nothing shows that it is alive; the coordinator's list of setup tags heard does).
 
 ## Pairing
 
@@ -31,6 +32,11 @@ the coordinator answers a setup JOIN_REQ only while all three hold:
 After JOIN_ACCEPT (key id 3) the tag gets an ordinary random Ka; a normal tag never accepts key id 3. Someone who
 records the JOIN_ACCEPT can derive Ka for that session; that is why the infopage is written only on an explicit
 commit, and why the tag pairs again with a random on-screen code when setup ends.
+
+What protects the network is the user-armed window and its rate: the coordinator **accepts at most one new setup tag
+every 5 minutes**, and a setup session it doesn't hear from for 10 minutes is forgotten (TAG_DEL at every AP). So
+forged setup tags can't fill the APs' key tables or the coordinator's tag list; the worst they can do is take the one
+slot the user opened.
 
 ## Command SETUP (16)
 
@@ -69,7 +75,21 @@ key and reboots into normal operation with its real MAC, unpaired, and pairs lik
 
 ## Unknown tag types
 
-New tag types are supported by a newer firmware release, not by the infopage alone. When setup found working settings
-for a type the firmware does not know (or the tag has a valid infopage of an unknown type), the coordinator offers,
-after the user agrees, to open a prefilled issue in the firmware's repository with what was found: the label text, the
-infopage (MAC bytes removed), driver and settings, timings and readbacks. Photos are added by the user.
+A type the firmware doesn't know works with the firmware the tag already has, and gets proper support in a later
+release:
+
+1. **The user enters what they know:** the screen's size (diagonal), resolution if known, aspect ratio, colours.
+2. **The firmware tries plausible controllers:** the coordinator lists the drivers that fit the resolution and the
+   probe results (BUSY polarity and timing, readbacks) and has the tag try them one by one (EPD_TRY, TEST_CARD).
+3. **The user tells what they see:** nothing, part of the screen, or the test card; and if the card shows: flipped,
+   mirrored, rotated, offset, missing colours. Each answer sets one setting (orientation, mirroring, X/Y offset,
+   swapped resolution), until the card is right.
+4. **The settings are stored** in the infopage as a *setup record* (driver, resolution, orientation, mirroring,
+   offsets, colours, with a version and a CRC) that the universal firmware reads when it doesn't know the type, so the
+   tag works from then on.
+5. **Sharing:** after the user agrees, the coordinator opens a prefilled issue in the firmware's repository with what
+   was found: the label text, the infopage (MAC bytes removed), the setup record, timings and readbacks; the user adds
+   photos. A later release then knows the type by itself (and ignores the setup record).
+
+A tag with a valid infopage of an unknown type starts setup the same way, with the infopage's own resolution and
+controller byte as the first guess.
