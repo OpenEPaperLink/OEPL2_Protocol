@@ -8,6 +8,8 @@ the coordinator gives it in advance. Firmware and developer documentation:
 
 - **ESP32-C6** or **ESP32-H2** development boards with a native USB port (the "USB" connector, not only a USB-UART
   chip). The C6 has more memory (it caches more image data and holds more tag keys); both work well.
+- **Experimental:** Silicon Labs EFR32MG24 (Seeed XIAO MG24) and EFR32MG21 (Sonoff ZB-GW03). The ZB-GW03 suits small
+  networks only (about 16 tags, a slow link); see the [AP firmware's EFR32 page](https://github.com/OpenEPaperLink/OEPL2_AP_Firmware/blob/main/platforms/efr32/README.md#experimental).
 - An AP is connected to the coordinator by USB. A UART, or TCP through a separate TCP-to-UART bridge, is possible too.
 
 ## Adding an AP
@@ -35,8 +37,8 @@ The coordinator asks the AP for its address and offers *Set up over the network*
 - **Afterwards** the AP keeps its key; it can't be set up over the network again until it is reflashed (or given a
   new key over USB).
 
-This needs AP firmware that supports it: ESP32 APs from the release after 030C. EFR32 APs are in development and will
-have it too.
+This needs AP firmware that supports it: ESP32 APs from the release after 030C. The EFR32 APs (experimental) have it
+too.
 
 ## Channels and several APs
 
@@ -68,7 +70,7 @@ gateways, border routers), even a microwave oven. A busy channel costs your tags
 - **Only 15, 20, 25 and 26 can be used** for OEPL2; the other channels are shown for context. If another channel is
   clearly quieter, the dialog offers to move the AP there. Its tags find it again by themselves within a minute or
   two. Nothing moves an AP with tags without you; a channel you set stays.
-- This needs AP firmware 030D or later (in development, for the ESP32-C6/H2 and the EFR32 alike).
+- This needs AP firmware 030D or later (ESP32-C6/H2, and the experimental EFR32).
 
 ## On the AP's page
 
