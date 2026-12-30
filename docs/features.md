@@ -22,7 +22,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E |
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
 | [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
-| [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | – | since 0227 |
+| [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | since 0113 | since 0227 |
 | [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E |
 | [Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)](../spec/09-refresh-modes.md) | – | since 010C | – |
 | [NFC content](../spec/11-nfc.md) | with the part | with the part | with the part |
@@ -49,6 +49,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 - **Pairing with the code on the screen, nRF52811 (Solum M3):** 020E is the oldest version matched to a commit: read it as 020E or earlier
 - **Images, raw 2bpp, nRF52811 (Solum M3):** for tags with a third colour; black/white tags announce raw 1bpp (not tried yet)
 - **Its update address (identify TLV 09), so any coordinator finds its releases, ZBS243:** release builds carry it from the next release after 001F
+- **STORAGE command (storage mode), 88MZ100:** 0113 not released yet; tested on the 4.2" BWR
 - **NFC content, nRF52811 (Solum M3):** TNB132M since 0215; the NTAG code never ran on an M3
 - **Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10), nRF52811 (Solum M3):** only tags with buttons
 - **No-signal icon and power-save when the network is gone, 88MZ100:** icon after 30 minutes without an AP, long-term sleep after 7 days

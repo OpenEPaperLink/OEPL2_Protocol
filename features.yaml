@@ -132,8 +132,10 @@ features:
     title: STORAGE command (storage mode)
     spec: spec/06-commands.md
     zbs243: "0022"
-    88mz100: "no"
+    88mz100: "0113"
     nrf52811: "0227"
+    notes:
+      88mz100: "0113 not released yet; tested on the 4.2\" BWR"
   - id: redraw
     title: REDRAW command with status icons
     spec: spec/06-commands.md
