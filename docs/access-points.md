@@ -54,8 +54,12 @@ have it too.
 Other 2.4 GHz equipment shares the air with your APs: Wi-Fi, Bluetooth, Zigbee and Thread devices (smart home
 gateways, border routers), even a microwave oven. A busy channel costs your tags retries and battery.
 
-- **A new AP measures by itself:** at its first connection it listens on every channel for a few seconds and takes
-  the quietest one that no other AP of yours uses.
+- **A new AP measures by itself:** at its first connection it listens on every channel for a few seconds, then on
+  the four usable ones three more times a minute apart, and takes the quietest one that no other AP of yours uses.
+- **Over time, not one snapshot:** traffic comes and goes over minutes, so the advice uses all measurements of the
+  last day and counts the busier moments. A channel that is busy nearly all the time without 802.15.4 frames (a
+  constant signal near that AP) is marked *always busy* and never recommended. When channels are about equally quiet,
+  the AP keeps the one it has: a move costs its tags a search.
 - **Channels…** on an AP's card measures again on request, and shows a bar per channel: how much of the time the
   channel was busy, split into *Zigbee-like* and *Thread-like* 802.15.4 traffic, *other OEPL2 networks* nearby, and
   *something else* (busy without 802.15.4 frames: Wi-Fi, Bluetooth and the like). The kinds of traffic are a guess from
@@ -69,6 +73,10 @@ gateways, border routers), even a microwave oven. A busy channel costs your tags
 ## On the AP's page
 
 - **Radio:** switch an AP's radio off (it stops transmitting at once) and on.
+- **Pause link:** the coordinator closes its connection to the AP and doesn't try again until you resume it, while
+  the AP keeps its key and settings. Use it when another program needs the AP's port, such as a bootloader recovery
+  through a network bridge: the coordinator's reconnect attempts would otherwise land in the middle of it. Its tags
+  move to another AP meanwhile.
 - **TX power:** the transmit power, in dBm.
 - **Statistics:** tag keys, image cache, free memory, and counters such as dropped link frames (`link_bad`, which should
   stay 0).
