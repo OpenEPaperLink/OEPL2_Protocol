@@ -88,9 +88,11 @@ sent when a user asked for it after a warning. A power cut while the first flash
 only a programmer can recover.
 
 On BOOT_UPDATE the tag acknowledges the command first (as for STORAGE), checks its battery (as for a firmware update),
-writes the new bootloader with the first page last, verifies it, and reports the result in TLV 13 of a new identify
-packet (lastResult: 0 done, 1 not needed, 2 battery too low, 3 flash protected, 4 verify failed). A tag without the
-feature does not get the command.
+and writes the new bootloader: first a stub in the first page that starts the firmware directly (so a reset during the
+next steps still boots), then the other pages, then the first page last; every page is verified. It reports the result
+in TLV 13 of a new identify packet (lastResult: 0 done, 1 not needed, 2 battery too low, 3 flash protected, 4 verify
+failed, 5 refused: a bootloader the firmware doesn't know, state 2). A tag without the feature does not get the
+command; the coordinator offers it only in state 1.
 
 ## RF wake
 
