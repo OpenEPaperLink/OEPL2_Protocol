@@ -20,6 +20,7 @@ change.
 | 11 | MEASURE | | measure the battery now, at rest and with the radio on, then check in again about 1 s later with TLV 10, TLV 08 and the ackSeq. Feature MEASURE |
 | 12 | LED | `time(2) flash*n` | an LED pattern, see below. Tags with identify TLV 11 |
 | 13 | STORAGE | | storage mode: confirm, forget the key, blank the screen, sleep until the power is removed. See below. Feature STORAGE |
+| 14 | BOOT_UPDATE | | replace the tag's bootloader with the one its firmware carries. See below. Feature BOOT_UPDATE |
 
 ## Delivery
 
@@ -77,6 +78,19 @@ the network. On STORAGE the tag:
 
 The coordinator forgets the tag (its record, and its key at every AP) when the acknowledgement arrives. A tag without
 the feature does not get the command.
+
+## Bootloader update
+
+Some tags keep a bootloader from their first firmware (for example a Solum M3 migrated from OEPL1). A firmware that
+carries a newer bootloader advertises feature BOOT_UPDATE and reports in identify TLV 13 (`state version(2)
+[lastResult]`) whether an update is possible. The tag never replaces its bootloader by itself: only BOOT_UPDATE does,
+sent when a user asked for it after a warning. A power cut while the first flash page is rewritten leaves a tag that
+only a programmer can recover.
+
+On BOOT_UPDATE the tag acknowledges the command first (as for STORAGE), checks its battery (as for a firmware update),
+writes the new bootloader with the first page last, verifies it, and reports the result in TLV 13 of a new identify
+packet (lastResult: 0 done, 1 not needed, 2 battery too low, 3 flash protected, 4 verify failed). A tag without the
+feature does not get the command.
 
 ## RF wake
 

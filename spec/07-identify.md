@@ -35,6 +35,7 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 10 | 2 | buttons: bit i = the tag has button i+1 (numbering as CHECKIN TLV 05); without it, feature bit 0 is all that is known |
 | 11 | 3 or 8 | LED: `colours maxOn maxFlashes [wake lit red green blue]`; colours bit0 red, 1 green, 2 blue; maxOn the longest flash in ms; maxFlashes the most flashes per pattern. It means "takes the LED command" ([6](06-commands.md#led-patterns)); feature bit 2 stays informational. The optional 5 bytes are the LED's energy model, see below |
 | 12 | 3 | power: `sleep(1) checkin(2)`: the tag's sleep current in 0.1 µA, and the charge of an ordinary check-in in 0.1 µC. Lets the coordinator show what the tag itself uses |
+| 13 | 3-4 | bootloader: `state version(2) [lastResult]`; state 0 current, 1 an update is possible (BOOT_UPDATE), 2 a bootloader the firmware doesn't know; version of the bootloader the firmware carries; lastResult of the last BOOT_UPDATE ([6](06-commands.md#bootloader-update)) |
 
 **New TLVs** (free: 13 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
@@ -53,6 +54,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 | 7 | NFC content | offers NFC writing (also needs CHECKIN cap `10`: the chip was found) |
 | 8 | MEASURE command, CHECKIN TLV 08 | offers *Measure battery* |
 | 9 | STORAGE command | offers *Storage mode* ([6](06-commands.md#storage-mode)) |
+| 10 | BOOT_UPDATE command | offers *Update bootloader* (with a warning) when TLV 13 says an update is possible |
 
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The

@@ -86,6 +86,7 @@ groups:
       MEASURE: {value: 11, doc: "battery now, at rest and with the radio on (feature MEASURE)"}
       LED: {value: 12, doc: "time(2) flash*n: an LED pattern (identify TLV LED)"}
       STORAGE: {value: 13, doc: "storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE)"}
+      BOOT_UPDATE: {value: 14, doc: "replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER)"}
 
   redraw_icon:
     prefix: OEPL2_ICON
@@ -222,6 +223,7 @@ groups:
       BUTTONS: {value: 0x10, doc: "mask(2): bit i = button i+1"}
       LED: {value: 0x11, doc: "colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command"}
       POWER: {value: 0x12, doc: "sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use"}
+      BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE"}
 
   format:
     prefix: OEPL2_FMT
@@ -248,6 +250,7 @@ groups:
       NFC_WRITE: {value: 7, doc: "NFC content (data type NFC)"}
       MEASURE: {value: 8, doc: "the MEASURE command and CHECKIN TLV POWER"}
       STORAGE: {value: 9, doc: "the STORAGE command"}
+      BOOT_UPDATE: {value: 10, doc: "the BOOT_UPDATE command: this firmware carries a bootloader it can install"}
   datatype:
     prefix: OEPL2_DT
     kind: value

@@ -56,6 +56,7 @@
 #define OEPL2_CMD_MEASURE 0x0B  /* battery now, at rest and with the radio on (feature MEASURE) */
 #define OEPL2_CMD_LED 0x0C  /* time(2) flash*n: an LED pattern (identify TLV LED) */
 #define OEPL2_CMD_STORAGE 0x0D  /* storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE) */
+#define OEPL2_CMD_BOOT_UPDATE 0x0E  /* replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER) */
 
 /* redraw_icon (spec/06-commands.md) */
 #define OEPL2_ICON_NO_SIGNAL 1
@@ -151,6 +152,7 @@
 #define OEPL2_ID_BUTTONS 0x10  /* mask(2): bit i = button i+1 */
 #define OEPL2_ID_LED 0x11  /* colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command */
 #define OEPL2_ID_POWER 0x12  /* sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use */
+#define OEPL2_ID_BOOTLOADER 0x13  /* state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE */
 
 /* format (spec/07-identify.md) */
 #define OEPL2_FMT_RAW1BPP_BIT 0
@@ -183,6 +185,8 @@
 #define OEPL2_FEAT_MEASURE (1u << 8)
 #define OEPL2_FEAT_STORAGE_BIT 9  /* the STORAGE command */
 #define OEPL2_FEAT_STORAGE (1u << 9)
+#define OEPL2_FEAT_BOOT_UPDATE_BIT 10  /* the BOOT_UPDATE command: this firmware carries a bootloader it can install */
+#define OEPL2_FEAT_BOOT_UPDATE (1u << 10)
 
 /* datatype (spec/08-images.md) */
 #define OEPL2_DT_RAW_2BPP 0x21  /* raw buffer: black plane, then accent plane */
