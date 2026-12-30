@@ -41,7 +41,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 
 - **ZBS243:** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD; 2.7" and 4.2" UC
 - **88MZ100:** 7.5" BWR. The 7.5" BW and 4.2" BWR/BW builds compile but are untested, and offer no refresh modes
-- **nRF52811 (Solum M3):** 4.3" BWR (type 2F) and 2.2" BWR (type 31). One build for all M3 types; the others are untested
+- **nRF52811 (Solum M3):** 4.3" BWR (type 2F) and 2.2" BWR (type 31). One build for all M3 types. 11.6" BWR (type 37, panel BA9B) seen working with 0224, picture 180 degrees off. The others are untested
 
 **Notes:**
 

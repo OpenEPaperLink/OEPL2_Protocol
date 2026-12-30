@@ -17,8 +17,9 @@ programmer, no opening the tag.
 ## Which tags
 
 - **ZBS243 (OEPL M2 family):** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD, 2.7" and 4.2" UC.
-- **Solum M3 (nRF52811):** the 4.3", 2.2" and 11.6" BWR (OEPL types 2F, 31 and 37), with
-  [Tag_FW_nRF52811](https://github.com/OpenEPaperLink/Tag_FW_nRF52811). Moved over the air so far: a 2.2" and an 11.6".
+- **Solum M3 (nRF52811):** the 4.3" and 2.2" BWR (OEPL types 2F and 31), with
+  [Tag_FW_nRF52811](https://github.com/OpenEPaperLink/Tag_FW_nRF52811). An 11.6" BWR (type 37) works with 0224, but its
+  picture is 180 degrees off. Moved over the air so far: a 2.2" and an 11.6".
 - **Not possible:** tags without an OEPL2 firmware (for example Gicisky/Telink tags). They are listed, so you can see
   them, but have no button.
 
