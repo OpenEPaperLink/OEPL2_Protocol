@@ -17,8 +17,8 @@ firmwares:
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
-    current: "0111"
-    tested: "7.5\" BWR. The 7.5\" BW and 4.2\" BWR/BW builds compile but are untested, and offer no refresh modes"
+    current: "0113"
+    tested: "7.5\" BWR and 4.2\" BWR. The 7.5\" BW and 4.2\" BW builds compile but are untested"
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
@@ -135,7 +135,7 @@ features:
     88mz100: "0113"
     nrf52811: "0227"
     notes:
-      88mz100: "0113 not released yet; tested on the 4.2\" BWR"
+      88mz100: "tested on the 4.2\" BWR"
   - id: redraw
     title: REDRAW command with status icons
     spec: spec/06-commands.md
