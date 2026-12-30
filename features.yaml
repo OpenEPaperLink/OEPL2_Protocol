@@ -131,7 +131,7 @@ features:
   - id: storage
     title: STORAGE command (storage mode)
     spec: spec/06-commands.md
-    zbs243: "no"
+    zbs243: "0022"
     88mz100: "no"
     nrf52811: "0227"
   - id: redraw

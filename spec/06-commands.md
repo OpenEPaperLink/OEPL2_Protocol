@@ -60,13 +60,17 @@ command bytes an AP passes.
 For tags put away without a battery: the screen is left blank so nothing burns in, and the tag no longer belongs to
 the network. On STORAGE the tag:
 
-1. **Confirms first.** It checks in again at once with `ackSeq` = this command, and waits for the REPLY. Without a
-   REPLY it tries again after 1 s, at most 3 times in all. (Once its key is gone it can no longer send an
-   authenticated check-in.) It does the rest also when no REPLY came: it was told to.
-2. **Forgets its pairing:** key, message counters (the epoch store may stay) and the stored image. After the next
-   power-on it is an unpaired tag that shows a pairing code.
+1. **Confirms first.** It checks in again at once with `ackSeq` = this command, and waits for the answer: a REPLY or
+   the authenticated ACK both mean the AP has the check-in. Without an answer it checks in again after 1 s, at most 3
+   check-ins in all (each with its usual frame retries). (Once its key is gone it can no longer send an authenticated
+   check-in.) It does the rest also when no answer came: it was told to. While it does this it carries out no other
+   command.
+2. **Forgets its pairing:** key, pairing code, message counters (the epoch store may stay) and the stored image: its
+   records go, so it is never drawn again (the pixel data itself may stay in flash). After the next power-on it is an
+   unpaired tag that shows a pairing code.
 3. **Blanks the screen** with two full refreshes to white (paper colour on every plane), each with the tag's longest,
-   clearing refresh (the full-refresh mode with the most time, [9](09-refresh-modes.md)).
+   clearing refresh (the full-refresh mode with the most time, [9](09-refresh-modes.md); a tag without refresh modes
+   uses its normal full refresh).
 4. **Sleeps until the power is removed:** radio off, no timer wake, no button or RF wake. Nothing on the screen
    (no "sleeping" text, no icons). A tag that cannot sleep without a wake source sleeps as long as it can and goes
    back to sleep without using the radio.
