@@ -22,7 +22,7 @@ firmwares:
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0224"
+    current: "0228"
     tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224, picture 180 degrees off. The others are untested"
 
 features:
