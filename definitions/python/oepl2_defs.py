@@ -24,7 +24,8 @@ CHANNELS_NAMES = {15: 'a', 20: 'b', 25: 'c', 26: 'd'}
 # key_id (spec/02-security.md)
 KEYID_PAIR = 1
 KEYID_TAG = 2
-KEY_ID_NAMES = {1: 'pair', 2: 'tag'}
+KEYID_SETUP = 3
+KEY_ID_NAMES = {1: 'pair', 2: 'tag', 3: 'setup'}
 
 # msg (spec/03-radio.md)
 MSG_JOIN_REQ = 1
@@ -60,8 +61,9 @@ CMD_MEASURE = 0x0B
 CMD_LED = 0x0C
 CMD_STORAGE = 0x0D
 CMD_DIAG = 0x0F
+CMD_SETUP = 0x10
 CMD_BOOT_UPDATE = 0x0E
-CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led', 0x0D: 'storage', 0x0F: 'diag', 0x0E: 'boot_update'}
+CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led', 0x0D: 'storage', 0x0F: 'diag', 0x10: 'setup', 0x0E: 'boot_update'}
 
 # redraw_icon (spec/06-commands.md)
 ICON_NO_SIGNAL = 1
@@ -90,12 +92,13 @@ CI_TLV_NFC_RESULT = 7
 CI_TLV_POWER = 8
 CI_TLV_REFRESH = 9
 CI_TLV_LED = 0x0A
+CI_TLV_SETUP = 0x0B
 CI_TLV_BATTERY = 0x10
 CI_TLV_SIGNAL = 0x11
 CI_TLV_IMAGE = 0x12
 CI_TLV_FW = 0x13
 CI_TLV_ACK = 0x14
-CHECKIN_TLV_NAMES = {1: 'epd_fault', 2: 'interval', 3: 'batt_probe', 4: 'caps', 5: 'wake', 6: 'render_done', 7: 'nfc_result', 8: 'power', 9: 'refresh', 0x0A: 'led', 0x10: 'battery', 0x11: 'signal', 0x12: 'image', 0x13: 'fw', 0x14: 'ack'}
+CHECKIN_TLV_NAMES = {1: 'epd_fault', 2: 'interval', 3: 'batt_probe', 4: 'caps', 5: 'wake', 6: 'render_done', 7: 'nfc_result', 8: 'power', 9: 'refresh', 0x0A: 'led', 0x0B: 'setup', 0x10: 'battery', 0x11: 'signal', 0x12: 'image', 0x13: 'fw', 0x14: 'ack'}
 
 # epd_fault (spec/05-checkin.md)
 EPD_FAULT_RESET = 1
@@ -166,8 +169,9 @@ ID_REFRESH = 0x0F
 ID_BUTTONS = 0x10
 ID_LED = 0x11
 ID_POWER = 0x12
+ID_SETUP_REPORT = 0x14
 ID_BOOTLOADER = 0x13
-IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led', 0x12: 'power', 0x13: 'bootloader'}
+IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led', 0x12: 'power', 0x14: 'setup_report', 0x13: 'bootloader'}
 
 # format (spec/07-identify.md)
 FMT_RAW1BPP_BIT = 0

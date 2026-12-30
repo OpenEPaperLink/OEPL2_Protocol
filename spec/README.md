@@ -17,6 +17,7 @@ Protocol version 2, revision 3 (several access points, each on its own channel).
 | [11. NFC content](11-nfc.md) | writing NDEF content to a tag's NFC chip |
 | [12. Coordinator <-> AP link](12-ap-link.md) | transport, secure channel, messages, AP behaviour |
 | [13. OEPL1 bridge](13-oepl1-bridge.md) | seeing OEPL1 tags and moving them to OEPL2 |
+| [14. Setup mode](14-setup.md) | draft: setting up a tag without a working infopage (M3 wizard) |
 
 All numbers are also in machine-readable form in [../definitions/oepl2.yaml](../definitions/oepl2.yaml), with a
 generated C header and Python module. Which tag firmware implements what: [../docs/features.md](../docs/features.md).

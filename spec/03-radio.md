@@ -19,7 +19,7 @@
 
 | type | name | direction, protection | body |
 |------|------|-----|------|
-| 01 | JOIN_REQ | tag -> broadcast, plain | `proto(=2) hwType fwVer(2) width(2) height(2) colors flags rejects` |
+| 01 | JOIN_REQ | tag -> broadcast, plain | `proto(=2) hwType fwVer(2) width(2) height(2) colors flags rejects`; flags bit 1 SETUP: the tag is in setup mode and expects a JOIN_ACCEPT under key id 3 ([14](14-setup.md)) |
 | 02 | JOIN_WAIT | AP -> tag, plain | `channel poll_s` |
 | 41 | JOIN_ACCEPT | AP -> tag, Kp (key id 1), sealed by the coordinator | `Kt(16) netId(8) channel interval(2) rsv` |
 | 03 | DISCOVER | tag -> broadcast, plain | `ctr(4) flags` |

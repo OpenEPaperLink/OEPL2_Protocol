@@ -23,6 +23,7 @@
 /* key_id (spec/02-security.md) */
 #define OEPL2_KEYID_PAIR 1  /* Kp, JOIN_ACCEPT only */
 #define OEPL2_KEYID_TAG 2  /* Ka, all tag <-> AP traffic */
+#define OEPL2_KEYID_SETUP 3  /* Ks (fixed, public setup code), JOIN_ACCEPT of a tag in setup mode only (spec/14) */
 
 /* msg (spec/03-radio.md) */
 #define OEPL2_MSG_JOIN_REQ 1  /* tag -> broadcast, plain */
@@ -57,6 +58,7 @@
 #define OEPL2_CMD_LED 0x0C  /* time(2) flash*n: an LED pattern (identify TLV LED) */
 #define OEPL2_CMD_STORAGE 0x0D  /* storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE) */
 #define OEPL2_CMD_DIAG 0x0F  /* show the diagnostics screen (feature DIAG): [seconds(2)], 0 or absent: about a minute */
+#define OEPL2_CMD_SETUP 0x10  /* setup wizard step: op args (spec/14); only to a tag that joined in setup mode */
 #define OEPL2_CMD_BOOT_UPDATE 0x0E  /* replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER) */
 
 /* redraw_icon (spec/06-commands.md) */
@@ -84,6 +86,7 @@
 #define OEPL2_CI_TLV_POWER 8  /* loadedMv(2) state */
 #define OEPL2_CI_TLV_REFRESH 9  /* mode time(2, 0.1 s) sinceClear */
 #define OEPL2_CI_TLV_LED 0x0A  /* state: the LED pattern's state */
+#define OEPL2_CI_TLV_SETUP 0x0B  /* op seq state progress err: the setup step's state (spec/14) */
 #define OEPL2_CI_TLV_BATTERY 0x10  /* mv(2) temp(int8) */
 #define OEPL2_CI_TLV_SIGNAL 0x11  /* rssi(int8) lqi */
 #define OEPL2_CI_TLV_IMAGE 0x12  /* imageId(4) stored */
@@ -153,6 +156,7 @@
 #define OEPL2_ID_BUTTONS 0x10  /* mask(2): bit i = button i+1 */
 #define OEPL2_ID_LED 0x11  /* colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command */
 #define OEPL2_ID_POWER 0x12  /* sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use */
+#define OEPL2_ID_SETUP_REPORT 0x14  /* sub-TLVs: what a tag in setup mode measured (spec/14) */
 #define OEPL2_ID_BOOTLOADER 0x13  /* state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE */
 
 /* format (spec/07-identify.md) */

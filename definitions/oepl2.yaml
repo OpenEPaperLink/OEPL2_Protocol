@@ -45,6 +45,7 @@ groups:
     entries:
       PAIR: {value: 1, doc: "Kp, JOIN_ACCEPT only"}
       TAG: {value: 2, doc: "Ka, all tag <-> AP traffic"}
+      SETUP: {value: 3, doc: "Ks (fixed, public setup code), JOIN_ACCEPT of a tag in setup mode only (spec/14)"}
 
   msg:
     prefix: OEPL2_MSG
@@ -87,6 +88,7 @@ groups:
       LED: {value: 12, doc: "time(2) flash*n: an LED pattern (identify TLV LED)"}
       STORAGE: {value: 13, doc: "storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE)"}
       DIAG: {value: 15, doc: "show the diagnostics screen (feature DIAG): [seconds(2)], 0 or absent: about a minute"}
+      SETUP: {value: 16, doc: "setup wizard step: op args (spec/14); only to a tag that joined in setup mode"}
       BOOT_UPDATE: {value: 14, doc: "replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER)"}
 
   redraw_icon:
@@ -125,6 +127,7 @@ groups:
       POWER: {value: 0x08, doc: "loadedMv(2) state"}
       REFRESH: {value: 0x09, doc: "mode time(2, 0.1 s) sinceClear"}
       LED: {value: 0x0A, doc: "state: the LED pattern's state"}
+      SETUP: {value: 0x0B, doc: "op seq state progress err: the setup step's state (spec/14)"}
       BATTERY: {value: 0x10, doc: "mv(2) temp(int8)"}
       SIGNAL: {value: 0x11, doc: "rssi(int8) lqi"}
       IMAGE: {value: 0x12, doc: "imageId(4) stored"}
@@ -224,6 +227,7 @@ groups:
       BUTTONS: {value: 0x10, doc: "mask(2): bit i = button i+1"}
       LED: {value: 0x11, doc: "colours maxOn(ms) maxFlashes [wake lit red green blue]: an LED that takes the LED command"}
       POWER: {value: 0x12, doc: "sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use"}
+      SETUP_REPORT: {value: 0x14, doc: "sub-TLVs: what a tag in setup mode measured (spec/14)"}
       BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE"}
 
   format:
