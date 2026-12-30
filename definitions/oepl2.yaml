@@ -85,6 +85,7 @@ groups:
       REDRAW: {value: 10, doc: "icons [options]"}
       MEASURE: {value: 11, doc: "battery now, at rest and with the radio on (feature MEASURE)"}
       LED: {value: 12, doc: "time(2) flash*n: an LED pattern (identify TLV LED)"}
+      STORAGE: {value: 13, doc: "storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE)"}
 
   redraw_icon:
     prefix: OEPL2_ICON
@@ -246,6 +247,7 @@ groups:
       REDRAW: {value: 6, doc: "the REDRAW command"}
       NFC_WRITE: {value: 7, doc: "NFC content (data type NFC)"}
       MEASURE: {value: 8, doc: "the MEASURE command and CHECKIN TLV POWER"}
+      STORAGE: {value: 9, doc: "the STORAGE command"}
   datatype:
     prefix: OEPL2_DT
     kind: value

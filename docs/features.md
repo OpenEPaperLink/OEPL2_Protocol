@@ -22,6 +22,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E |
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
 | [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
+| [STORAGE command (storage mode)](../spec/06-commands.md) | – | – | – |
 | [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E |
 | [Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)](../spec/09-refresh-modes.md) | – | since 010C | – |
 | [NFC content](../spec/11-nfc.md) | with the part | with the part | with the part |

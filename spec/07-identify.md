@@ -52,6 +52,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 | 6 | REDRAW command | offers *Redraw* |
 | 7 | NFC content | offers NFC writing (also needs CHECKIN cap `10`: the chip was found) |
 | 8 | MEASURE command, CHECKIN TLV 08 | offers *Measure battery* |
+| 9 | STORAGE command | offers *Storage mode* ([6](06-commands.md#storage-mode)) |
 
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The

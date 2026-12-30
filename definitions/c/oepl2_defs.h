@@ -55,6 +55,7 @@
 #define OEPL2_CMD_REDRAW 0x0A  /* icons [options] */
 #define OEPL2_CMD_MEASURE 0x0B  /* battery now, at rest and with the radio on (feature MEASURE) */
 #define OEPL2_CMD_LED 0x0C  /* time(2) flash*n: an LED pattern (identify TLV LED) */
+#define OEPL2_CMD_STORAGE 0x0D  /* storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE) */
 
 /* redraw_icon (spec/06-commands.md) */
 #define OEPL2_ICON_NO_SIGNAL 1
@@ -180,6 +181,8 @@
 #define OEPL2_FEAT_NFC_WRITE (1u << 7)
 #define OEPL2_FEAT_MEASURE_BIT 8  /* the MEASURE command and CHECKIN TLV POWER */
 #define OEPL2_FEAT_MEASURE (1u << 8)
+#define OEPL2_FEAT_STORAGE_BIT 9  /* the STORAGE command */
+#define OEPL2_FEAT_STORAGE (1u << 9)
 
 /* datatype (spec/08-images.md) */
 #define OEPL2_DT_RAW_2BPP 0x21  /* raw buffer: black plane, then accent plane */

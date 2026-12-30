@@ -128,6 +128,12 @@ features:
     zbs243: "no"
     88mz100: "0108"
     nrf52811: "020E"
+  - id: storage
+    title: STORAGE command (storage mode)
+    spec: spec/06-commands.md
+    zbs243: "no"
+    88mz100: "no"
+    nrf52811: "no"
   - id: redraw
     title: REDRAW command with status icons
     spec: spec/06-commands.md

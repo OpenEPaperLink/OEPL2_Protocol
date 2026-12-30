@@ -19,6 +19,7 @@ change.
 | 10 | REDRAW | `icons [options]` | draw the stored image again, with icons added: `01` no-signal, `02` low battery (on top of those the tag shows anyway). `0` = as normal, which also clears a test redraw. Refresh options when the tag's refresh modes have flags bit0 ([9](09-refresh-modes.md)). Feature REDRAW |
 | 11 | MEASURE | | measure the battery now, at rest and with the radio on, then check in again about 1 s later with TLV 10, TLV 08 and the ackSeq. Feature MEASURE |
 | 12 | LED | `time(2) flash*n` | an LED pattern, see below. Tags with identify TLV 11 |
+| 13 | STORAGE | | storage mode: confirm, forget the key, blank the screen, sleep until the power is removed. See below. Feature STORAGE |
 
 ## Delivery
 
@@ -29,6 +30,8 @@ change.
 - **Once only:** a tag MUST NOT carry out the same `cmdSeq` twice (except IMAGE, which is idempotent: an image already
   on screen is just acknowledged).
 - **REBOOT, UNPAIR and SET_MAC** can't be acknowledged across the tag's reset, so the AP drops them once sent.
+- **STORAGE** is acknowledged before the tag acts on it (see below): the coordinator forgets the tag at that
+  acknowledgement.
 - **IMAGE** stays until the tag reports the new image id (TLV 06 or 12), or for firmware until it acknowledges or
   reports the new version.
 - **One at a time:** the coordinator keeps a queue per tag and gives the APs only its head.
@@ -51,6 +54,25 @@ command bytes an AP passes.
   or stops a pattern.
 - **State:** CHECKIN TLV 0A, when it changed ([5](05-checkin.md)). The pattern is kept in RAM only: after a reboot the
   LED is off (and no TLV 0A is sent for that); the coordinator may send the pattern again while it should still run.
+
+## Storage mode
+
+For tags put away without a battery: the screen is left blank so nothing burns in, and the tag no longer belongs to
+the network. On STORAGE the tag:
+
+1. **Confirms first.** It checks in again at once with `ackSeq` = this command, and waits for the REPLY. Without a
+   REPLY it tries again after 1 s, at most 3 times in all. (Once its key is gone it can no longer send an
+   authenticated check-in.) It does the rest also when no REPLY came: it was told to.
+2. **Forgets its pairing:** key, message counters (the epoch store may stay) and the stored image. After the next
+   power-on it is an unpaired tag that shows a pairing code.
+3. **Blanks the screen** with two full refreshes to white (paper colour on every plane), each with the tag's longest,
+   clearing refresh (the full-refresh mode with the most time, [9](09-refresh-modes.md)).
+4. **Sleeps until the power is removed:** radio off, no timer wake, no button or RF wake. Nothing on the screen
+   (no "sleeping" text, no icons). A tag that cannot sleep without a wake source sleeps as long as it can and goes
+   back to sleep without using the radio.
+
+The coordinator forgets the tag (its record, and its key at every AP) when the acknowledgement arrives. A tag without
+the feature does not get the command.
 
 ## RF wake
 

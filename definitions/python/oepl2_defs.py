@@ -58,7 +58,8 @@ CMD_RF_WAKE = 9
 CMD_REDRAW = 0x0A
 CMD_MEASURE = 0x0B
 CMD_LED = 0x0C
-CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led'}
+CMD_STORAGE = 0x0D
+CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led', 0x0D: 'storage'}
 
 # redraw_icon (spec/06-commands.md)
 ICON_NO_SIGNAL = 1
@@ -195,7 +196,9 @@ FEAT_NFC_WRITE_BIT = 7
 FEAT_NFC_WRITE = 1 << 7
 FEAT_MEASURE_BIT = 8
 FEAT_MEASURE = 1 << 8
-FEATURE_NAMES = {0: 'button', 1: 'nfc', 2: 'led', 3: 'rf_wake', 4: 'temperature', 5: 'battery', 6: 'redraw', 7: 'nfc_write', 8: 'measure'}
+FEAT_STORAGE_BIT = 9
+FEAT_STORAGE = 1 << 9
+FEATURE_NAMES = {0: 'button', 1: 'nfc', 2: 'led', 3: 'rf_wake', 4: 'temperature', 5: 'battery', 6: 'redraw', 7: 'nfc_write', 8: 'measure', 9: 'storage'}
 
 # datatype (spec/08-images.md)
 DT_RAW_2BPP = 0x21
