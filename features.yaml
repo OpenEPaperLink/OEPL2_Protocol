@@ -22,7 +22,7 @@ firmwares:
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0228"
+    current: "022F"
     tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
@@ -133,7 +133,7 @@ features:
     spec: spec/06-commands.md
     zbs243: "n/a"
     88mz100: "no"
-    nrf52811: "no"
+    nrf52811: "022F"
   - id: storage
     title: STORAGE command (storage mode)
     spec: spec/06-commands.md

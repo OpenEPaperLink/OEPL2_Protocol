@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (0022) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0113) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0228) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (0022) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0113) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (022F) |
 |---|---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
@@ -22,7 +22,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E |
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
 | [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
-| [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | – |
+| [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | since 022F |
 | [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | since 0113 | since 0227 |
 | [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E |
 | [Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)](../spec/09-refresh-modes.md) | – | since 010C | – |
