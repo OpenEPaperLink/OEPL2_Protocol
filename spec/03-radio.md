@@ -9,6 +9,9 @@
 - **Every AP has its own channel**, assigned by the coordinator when the AP is added: 20 first, then the free channel
   farthest from the used ones. With more than four APs the least used channel is shared.
 - **Tags check the channel before sending** (CCA, at most about 5 ms of backoff).
+- **ACKs follow 802.15.4 timing:** an ACK starts 192 µs (12 symbols) after the frame it answers. An AP may need up to
+  100 µs to listen again after sending, so an ACK that starts earlier is lost (the EFR32 needed 182 µs until AP 030F,
+  and missed most 88MZ100 ACKs). A tag doesn't depend on ACKs for image parts: it asks for a missing part again.
 - **The payload** starts with the message type (byte 0). Types below 0x40 are plain; 0x40 and up are sealed
   ([2. Security](02-security.md)): `type | ctr(4) | AES-CCM ciphertext | MIC(8)`.
 
