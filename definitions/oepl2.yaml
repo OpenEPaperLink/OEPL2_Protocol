@@ -231,7 +231,7 @@ groups:
       POWER: {value: 0x12, doc: "sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use"}
       SETUP_REPORT: {value: 0x14, doc: "sub-TLVs: what a tag in setup mode measured (spec/14)"}
       MODEL: {value: 0x15, doc: "the label's model code, 0, a short type name (ASCII; spec/14)"}
-      NAME: {value: 0x16, doc: "the tag's own name (1-20 printable ASCII, spec/06); absent: none"}
+      NAME: {value: 0x16, doc: "max name(0-max): the tag's own name and the most characters it keeps (spec/06)"}
       BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE"}
 
   format:

@@ -160,7 +160,7 @@
 #define OEPL2_ID_POWER 0x12  /* sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use */
 #define OEPL2_ID_SETUP_REPORT 0x14  /* sub-TLVs: what a tag in setup mode measured (spec/14) */
 #define OEPL2_ID_MODEL 0x15  /* the label's model code, 0, a short type name (ASCII; spec/14) */
-#define OEPL2_ID_NAME 0x16  /* the tag's own name (1-20 printable ASCII, spec/06); absent: none */
+#define OEPL2_ID_NAME 0x16  /* max name(0-max): the tag's own name and the most characters it keeps (spec/06) */
 #define OEPL2_ID_BOOTLOADER 0x13  /* state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE */
 
 /* format (spec/07-identify.md) */

@@ -38,7 +38,7 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 13 | 3-4 | bootloader: `state version(2) [lastResult]`; state 0 current, 1 an update is possible (BOOT_UPDATE), 2 a bootloader the firmware doesn't know; version of the bootloader the firmware carries; lastResult of the last BOOT_UPDATE ([6](06-commands.md#bootloader-update)) |
 | 14 | n | setup report, in setup mode only: sub-TLVs STOCK and USED ([14](14-setup.md)) |
 | 15 | n | label: `model 00 typeName` from the infopage's label block, ASCII ([14](14-setup.md)) |
-| 16 | 1-20 | the tag's own name, printable ASCII ([6](06-commands.md#the-tags-name)); absent: it has none |
+| 16 | 1-21 | `max name`: the most characters of a name the tag keeps (16 to 20), then its name, printable ASCII, empty when it has none ([6](06-commands.md#the-tags-name)). Sent by every tag with feature NAME |
 
 **New TLVs** (free: 17 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.

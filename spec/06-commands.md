@@ -97,19 +97,20 @@ too. The command is acknowledged like any other; the screen is drawn after the c
 
 ## The tag's name
 
-A tag with feature NAME keeps a name of its own: 1 to 20 printable ASCII characters (0x20 to 0x7E), stored with its
-settings, not with the factory data. It shows it on its status screens (at least "AP found" and diagnostics, where
-there is room), so a tag can be told apart without a coordinator; it reports it in identify TLV 16.
+A tag with feature NAME keeps a name of its own: printable ASCII characters (0x20 to 0x7E), at most `max` of them, where
+`max` is 16 to 20 as the tag reports it (a tag with little room for settings keeps fewer), stored with its settings,
+not with the factory data. It shows it on its status screens (at least "AP found" and diagnostics, where there is
+room), so a tag can be told apart without a coordinator. It reports `max` and its name in identify TLV 16.
 
-- **NAME** (18) `name(n)`, n 0 to 20: the new name; n = 0 clears it. A tag ignores the command when n > 20 or a byte is
-  outside 0x20 to 0x7E. A tag showing a status screen draws it again with the new name.
+- **NAME** (18) `name(n)`, n 0 to `max`: the new name; n = 0 clears it. A tag ignores the command when n > `max` or a
+  byte is outside 0x20 to 0x7E. A tag showing a status screen draws it again with the new name.
 - **Never in the clear:** the name travels only in the command and in identify, both encrypted with the tag's key
   ([2](02-security.md)). It is not in the JOIN_REQ, not on the pairing screen, and not in setup mode.
 - **Kept:** across UNPAIR and pairing with another coordinator. **Cleared:** by STORAGE (storage mode), and where a
   tag has a factory reset, by that.
 
-What a coordinator does with it (recommended): a rename it makes is sent to the tag (as NAME, the first 20 characters,
-other characters as `?`); a tag it pairs that has a name while the coordinator has none for it gives it that name; when
+What a coordinator does with it (recommended): a rename it makes is sent to the tag (as NAME, the first `max`
+characters, other characters as `?`); a tag it pairs that has a name while the coordinator has none for it gives it that name; when
 the two differ after pairing, the coordinator's name wins and is sent.
 
 ## Bootloader update
