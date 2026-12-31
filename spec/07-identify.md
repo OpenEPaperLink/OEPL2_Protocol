@@ -39,8 +39,10 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 14 | n | setup report, in setup mode only: sub-TLVs STOCK and USED ([14](14-setup.md)) |
 | 15 | n | label: `model 00 typeName` from the infopage's label block, ASCII ([14](14-setup.md)) |
 | 16 | 1-21 | `max name`: the most characters of a name the tag keeps (16 to 20), then its name, printable ASCII, empty when it has none ([6](06-commands.md#the-tags-name)). Sent by every tag with feature NAME |
+| 17 | n | segmented display: `version(=1) digits icons groups`, then per group `first count kind dotIcon dotAfter oneIcon` (kind 0 large, 1 small, 2 smallest; dotIcon the icon that is the group's decimal point, after digit dotAfter of the group; oneIcon a "1" in front of the group; FF none), then the icon names, ASCII, comma-separated. Icon `bg` is the background: set, the background is black and clear segments show white. A tag with TLV 17 and no TLV 03 has no pixels: the coordinator offers no pictures |
+| 18 | 4 | FW_MAX: the largest firmware image (bytes) the tag takes. Sent by tags whose limit is below the chip's usual one (the segmented tag stages a new image in its own internal flash: 0x7C00). A coordinator sends no bigger image, and sends firmware to a tag without external flash only when it reports FW_MAX ([10](10-firmware-update.md)) |
 
-**New TLVs** (free: 17 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
+**New TLVs** (free: 0x19 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 
 ## Features (TLV 0A)
@@ -61,6 +63,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 | 11 | DIAG command | offers *Show diagnostics* ([6](06-commands.md#diagnostics-screen)) |
 | 12 | LABEL command | offers *Add label info…* while the tag reports no label ([14](14-setup.md)) |
 | 13 | NAME command, TLV 16 | sends renames to the tag, takes the tag's name when it has none ([6](06-commands.md#the-tags-name)) |
+| 14 | SEGMENTS command, TLV 17 | offers segment content instead of pictures |
 
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The

@@ -61,6 +61,7 @@
 #define OEPL2_CMD_SETUP 0x10  /* setup wizard step: op step args (spec/14); only to a tag that joined in setup mode */
 #define OEPL2_CMD_LABEL 0x11  /* op step args: stage and write the infopage's label block (feature LABEL, spec/14) */
 #define OEPL2_CMD_NAME 0x12  /* name(0-20): the tag's own name, printable ASCII; empty clears it (feature NAME) */
+#define OEPL2_CMD_SEGMENTS 0x13  /* id(4) digits(n) icons(2): what a segmented display shows (feature SEGMENTS, identify TLV SEGMENTS) */
 #define OEPL2_CMD_BOOT_UPDATE 0x0E  /* replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER) */
 
 /* redraw_icon (spec/06-commands.md) */
@@ -161,6 +162,8 @@
 #define OEPL2_ID_SETUP_REPORT 0x14  /* sub-TLVs: what a tag in setup mode measured (spec/14) */
 #define OEPL2_ID_MODEL 0x15  /* the label's model code, 0, a short type name (ASCII; spec/14) */
 #define OEPL2_ID_NAME 0x16  /* max name(0-max): the tag's own name and the most characters it keeps (spec/06) */
+#define OEPL2_ID_SEGMENTS 0x17  /* a segmented display: version digits icons groups, the groups, the icon names (spec/07) */
+#define OEPL2_ID_FW_MAX 0x18  /* size(4): the largest firmware image the tag takes (spec/10) */
 #define OEPL2_ID_BOOTLOADER 0x13  /* state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader, 3 update unfinished (the stub, no firmware updates); lastResult of the last BOOT_UPDATE */
 
 /* format (spec/07-identify.md) */
@@ -202,6 +205,8 @@
 #define OEPL2_FEAT_LABEL (1u << 12)
 #define OEPL2_FEAT_NAME_BIT 13  /* the NAME command and identify TLV NAME: a name of its own, on its status screens */
 #define OEPL2_FEAT_NAME (1u << 13)
+#define OEPL2_FEAT_SEGMENTS_BIT 14  /* the SEGMENTS command and identify TLV SEGMENTS: a segment display instead of pixels */
+#define OEPL2_FEAT_SEGMENTS (1u << 14)
 
 /* datatype (spec/08-images.md) */
 #define OEPL2_DT_RAW_2BPP 0x21  /* raw buffer: black plane, then accent plane */

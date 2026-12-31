@@ -25,6 +25,7 @@ change.
 | 16 | SETUP | `op step args` | a setup wizard step, only to a tag in setup mode ([14](14-setup.md)) |
 | 17 | LABEL | `op step args` | write the infopage's label block, write-once ([14](14-setup.md#command-label-17)). Feature LABEL |
 | 18 | NAME | `name(0-20)` | the tag's own name, see below. Feature NAME |
+| 19 | SEGMENTS | `id(4) digits(n) icons(2)` | what a segmented display shows: n = the digits in identify TLV 17; a digit's bit 0..6 = segments a..g (a top, b upper right, c lower right, d bottom, e lower left, f upper left, g middle); icon bit i = the i-th icon of TLV 17. A set bit is black. `id` is reported as on screen (CHECKIN TLV 06, then TLV 12). The tag may keep the content in RAM only: after a boot the coordinator sends it again. Feature SEGMENTS |
 
 ## Delivery
 

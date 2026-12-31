@@ -12,8 +12,8 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "002B"
-    tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
+    current: "002C"
+    tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC; the segmented SLT-EM007 (UK)"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
@@ -145,6 +145,14 @@ features:
     notes:
       zbs243: "19 characters (the room in its settings record); not in the builds with the UART log"
       nrf52811: "0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)"
+  - id: segments
+    title: Segmented display (command SEGMENTS, identify TLVs 17 and 18)
+    spec: spec/06-commands.md
+    zbs243: "002C"
+    88mz100: "n/a"
+    nrf52811: "n/a"
+    notes:
+      zbs243: "build SEG_UK, the Solum SLT-EM007 (UK): 10 digits, 14 icons, a 16-digit pairing code on two pages; keys in the infopage; firmware updates staged in internal flash (FW_MAX 0x7C00); no pictures, no NFC"
   - id: setup_mode
     title: Setup mode and the setup wizard (erased or unknown infopage, display block)
     spec: spec/14-setup.md

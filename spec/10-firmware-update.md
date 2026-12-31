@@ -32,6 +32,11 @@ A firmware image travels as an ordinary IMAGE command ([8](08-images.md)): data 
 
 The APs carry images up to 1 MB; their chunk cache refills on demand, so an image needn't fit in it.
 
+**Tags without external flash** (the segmented ZBS243 tag) stage the new image in internal flash behind the running
+one, check it completely (every block, CRC, start vector, build name, battery), then copy it over with a resumable
+copier: a power loss during the copy restarts it, except during the two writes of the first page. They report the
+largest image they take in identify TLV 18 FW_MAX (0x7C00 on the segmented tag), and get no bigger one.
+
 ## Versions
 
 - **Tag firmware:** 2 bytes, written as 4 hex digits (`001E`, `010C`). Each chip has its own range by convention

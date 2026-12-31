@@ -24,6 +24,11 @@ Consequences:
   `B = tagMac(8) | "OEPL2KDF"`, then `K = AES(K, B) xor K`, 1024 times. The stretching adds about 10 bits of work.
 - **The check letter** only catches typing errors before anything is sent. Older tags showed 15 letters without one;
   those codes are accepted as they are.
+- **Tags that show digits only** (segmented displays) use 15 random digits and a Luhn check digit (mod 10),
+  `dddd-dddd-dddd-dddd`: about 49.8 bits. The KDF is the same, over the 15 ASCII digits. A coordinator tells the two
+  kinds apart by what is typed: letters only, or digits only. A tag with fewer than 16 places on its display shows the
+  code on pages that alternate, each marked with its number. With the stretching, guessing such a code from a
+  recorded join takes one GPU about two years; the prize is that one tag's key.
 - **The code is the tag's own**, made at random when it is unpaired; it never travels over the air. Typing it into the
   coordinator is the user's proof of having the tag in hand.
 

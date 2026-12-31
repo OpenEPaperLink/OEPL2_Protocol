@@ -31,6 +31,9 @@ The first public version. Since revision 3 every change below has been an extens
 - **OEPL1 bridge**: seeing OEPL1 tags and moving them to OEPL2 over the air.
 - **The tag's own name** (spec/06): command 18 NAME, identify TLV 16 `max name`, feature bit 13; kept on the tag,
   shown on its status screens, never sent unencrypted.
+- **Segmented displays** (spec/06, /07, /02, /10): command 19 SEGMENTS, identify TLV 17 (the display's digits, groups
+  and icons) and feature bit 14; pairing codes of 16 digits (15 and a Luhn check digit) for tags that show digits
+  only; identify TLV 18 FW_MAX for tags that stage firmware in internal flash.
 - **Setup mode** (spec/14, draft): key id 3, the setup code and MAC prefix, command 16 SETUP with its ops, CHECKIN TLV
   0B, identify TLV 14 SETUP_REPORT (STOCK, USED), JOIN_REQ flag SETUP; the OEPL2 *display block* (infopage 0x50) for
   types the firmware doesn't know.
