@@ -55,6 +55,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 | 8 | MEASURE command, CHECKIN TLV 08 | offers *Measure battery* |
 | 9 | STORAGE command | offers *Storage mode* ([6](06-commands.md#storage-mode)) |
 | 10 | BOOT_UPDATE command | offers *Update bootloader* (with a warning) when TLV 13 says an update is possible |
+| 11 | DIAG command | offers *Show diagnostics* ([6](06-commands.md#diagnostics-screen)) |
 
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The

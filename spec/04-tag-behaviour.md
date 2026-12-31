@@ -81,7 +81,7 @@ AP's channel is stored for the next boot.
 
 - **Searching before power-save:** after 3 failed rounds a scan, then a scan every 1 min (5 times), every 5 min
   (5 times), then every 10 min.
-- **Power-save:** once a week the tag shows that it is sleeping and how to wake it (a reboot, by removing power).
+- **Power-save:** once a day the tag shows that it is sleeping and how to wake it (a reboot, by removing power).
   The text moves at every refresh, against burn-in. Only a reboot ends it.
 
 ## 6. Battery

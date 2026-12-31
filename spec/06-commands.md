@@ -20,6 +20,7 @@ change.
 | 11 | MEASURE | | measure the battery now, at rest and with the radio on, then check in again about 1 s later with TLV 10, TLV 08 and the ackSeq. Feature MEASURE |
 | 12 | LED | `time(2) flash*n` | an LED pattern, see below. Tags with identify TLV 11 |
 | 13 | STORAGE | | storage mode: confirm, forget the key, blank the screen, sleep until the power is removed. See below. Feature STORAGE |
+| 15 | DIAG | [seconds(2)] | show the diagnostics screen, see below. Feature DIAG |
 | 14 | BOOT_UPDATE | | replace the tag's bootloader with the one its firmware carries. See below. Feature BOOT_UPDATE |
 
 ## Delivery
@@ -78,6 +79,17 @@ the network. On STORAGE the tag:
 
 The coordinator forgets the tag (its record, and its key at every AP) when the acknowledgement arrives. A tag without
 the feature does not get the command.
+
+## Diagnostics screen
+
+A tag with feature DIAG has a diagnostics screen: what is on it is the tag's choice (for example its MAC, firmware,
+battery, signal both ways, AP and channel, last reset reason). It shows it:
+
+- on command DIAG (15), `[seconds(2)]`: for that many seconds, about a minute when 0 or absent;
+- on tags that wake on NFC: when a phone touches the tag **three times within a minute**.
+
+Then the tag draws its picture again (or its status screen when it has none). A new image ends the diagnostics screen
+too. The command is acknowledged like any other; the screen is drawn after the check-in.
 
 ## Bootloader update
 

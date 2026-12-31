@@ -56,6 +56,7 @@
 #define OEPL2_CMD_MEASURE 0x0B  /* battery now, at rest and with the radio on (feature MEASURE) */
 #define OEPL2_CMD_LED 0x0C  /* time(2) flash*n: an LED pattern (identify TLV LED) */
 #define OEPL2_CMD_STORAGE 0x0D  /* storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE) */
+#define OEPL2_CMD_DIAG 0x0F  /* show the diagnostics screen (feature DIAG): [seconds(2)], 0 or absent: about a minute */
 #define OEPL2_CMD_BOOT_UPDATE 0x0E  /* replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER) */
 
 /* redraw_icon (spec/06-commands.md) */
@@ -187,6 +188,8 @@
 #define OEPL2_FEAT_STORAGE (1u << 9)
 #define OEPL2_FEAT_BOOT_UPDATE_BIT 10  /* the BOOT_UPDATE command: this firmware carries a bootloader it can install */
 #define OEPL2_FEAT_BOOT_UPDATE (1u << 10)
+#define OEPL2_FEAT_DIAG_BIT 11  /* the DIAG command: a diagnostics screen */
+#define OEPL2_FEAT_DIAG (1u << 11)
 
 /* datatype (spec/08-images.md) */
 #define OEPL2_DT_RAW_2BPP 0x21  /* raw buffer: black plane, then accent plane */

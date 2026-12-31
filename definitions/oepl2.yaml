@@ -86,6 +86,7 @@ groups:
       MEASURE: {value: 11, doc: "battery now, at rest and with the radio on (feature MEASURE)"}
       LED: {value: 12, doc: "time(2) flash*n: an LED pattern (identify TLV LED)"}
       STORAGE: {value: 13, doc: "storage mode: confirm, forget the key, blank the screen, sleep until power-off (feature STORAGE)"}
+      DIAG: {value: 15, doc: "show the diagnostics screen (feature DIAG): [seconds(2)], 0 or absent: about a minute"}
       BOOT_UPDATE: {value: 14, doc: "replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER)"}
 
   redraw_icon:
@@ -251,6 +252,7 @@ groups:
       MEASURE: {value: 8, doc: "the MEASURE command and CHECKIN TLV POWER"}
       STORAGE: {value: 9, doc: "the STORAGE command"}
       BOOT_UPDATE: {value: 10, doc: "the BOOT_UPDATE command: this firmware carries a bootloader it can install"}
+      DIAG: {value: 11, doc: "the DIAG command: a diagnostics screen"}
   datatype:
     prefix: OEPL2_DT
     kind: value
