@@ -12,17 +12,17 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "0022"
+    current: "0027"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
-    current: "0113"
+    current: "0115"
     tested: "7.5\" BWR and 4.2\" BWR. The 7.5\" BW and 4.2\" BW builds compile but are untested"
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "022F"
+    current: "0230"
     tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
@@ -131,9 +131,11 @@ features:
   - id: diag
     title: Diagnostics screen (command DIAG, three NFC taps)
     spec: spec/06-commands.md
-    zbs243: "no"
-    88mz100: "no"
-    nrf52811: "no"
+    zbs243: "0027"
+    88mz100: "0115"
+    nrf52811: "0230"
+    notes:
+      zbs243: "the command only (no NFC trigger); release builds only (QUIET=1)"
   - id: boot_update
     title: BOOT_UPDATE command, bootloader state (identify TLV 13)
     spec: spec/06-commands.md
