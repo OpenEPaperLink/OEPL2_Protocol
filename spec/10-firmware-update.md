@@ -24,6 +24,12 @@ A firmware image travels as an ordinary IMAGE command ([8](08-images.md)): data 
 
 ## Image checks per chip (coordinator)
 
+**Every image**, whatever the chip: the `OEPL2-FW/<build>/<version>` marker, the build matching the tag's (identify
+TLV 08 `oepl2-<chip>-<build>`), and at most the tag's FW_MAX (identify TLV 18). That is all a coordinator needs for
+a chip it doesn't know: a new tag type needs nothing new in the coordinator. The tag checks the image itself before
+it applies it (CRC, its own start vector). For the chips below a coordinator checks more, and uses these limits for
+tags that send no FW_MAX (firmware older than the TLV):
+
 | chip | size | image |
 |---|---|---|
 | `zbs243` | 256 .. 0xFC00 bytes | 8051 code; starts with LJMP (`02`) |

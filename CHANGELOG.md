@@ -34,6 +34,9 @@ The first public version. Since revision 3 every change below has been an extens
 - **Segmented displays** (spec/06, /07, /02, /10): command 19 SEGMENTS, identify TLV 17 (the display's digits, groups
   and icons) and feature bit 14; pairing codes of 16 digits (15 and a Luhn check digit) for tags that show digits
   only; identify TLV 18 FW_MAX for tags that stage firmware in internal flash.
+- **A new tag type needs nothing new in the coordinator** (spec/07, /10): every tag that takes firmware should send
+  FW_MAX (one of a chip a coordinator doesn't know must); a coordinator checks any chip's image by its marker, its
+  build and FW_MAX, and only adds its own checks for the chips it knows.
 - **Setup mode** (spec/14, draft): key id 3, the setup code and MAC prefix, command 16 SETUP with its ops, CHECKIN TLV
   0B, identify TLV 14 SETUP_REPORT (STOCK, USED), JOIN_REQ flag SETUP; the OEPL2 *display block* (infopage 0x50) for
   types the firmware doesn't know.
