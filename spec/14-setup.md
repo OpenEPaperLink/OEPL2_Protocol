@@ -46,6 +46,18 @@ changes, and its measurements in identify TLV 14 (a list of sub-TLVs, sent again
 (drawing, writing) runs after the check-in that brought it; a step that reboots (INFO_SELFTEST, ABORT) waits for one
 more answered check-in first, which acknowledges the command.
 
+Identify TLV 14 SETUP_REPORT, in every identify of a tag in setup mode, holds sub-TLVs (`type len value`):
+
+| sub | name | value |
+|---|---|---|
+| 01 | STOCK | the infopage's first 32 bytes as they are (not as staged): the factory part, or erased |
+| 02 | USED | 1 byte: bit n set = the 16 bytes at n×16 are not all erased |
+
+A tag with a factory infopage of a type its firmware doesn't know keeps that part: the coordinator stages it as it
+is (the commit leaves equal words alone) and only adds the display block, and the label block where it is erased. It
+can also take resolution, colours, buttons and the controller byte from it as the first guesses, and check that the
+MAC the user typed from the label has the same id bytes.
+
 Errors: 1 bad arguments, 2 the infopage is not blank and differs, 3 CRC mismatch, 4 the write did not verify, 5 the
 display did not refresh, 6 nothing staged, 7 unknown op, 8 the infopage does not describe a known display.
 
