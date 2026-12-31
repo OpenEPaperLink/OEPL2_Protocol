@@ -2,8 +2,7 @@
 
 Status: **draft.** Implemented in the nRF52811 firmware 0240 and coordinator 2.4.0: known types with an erased
 infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. PROBE, BLINK and
-WATCH_PINS are in the nRF52811 firmware 0245; the coordinator's use of them and sharing what was found are built, not
-released yet. Not built: EPD_TRY and BUSY_TIMING. Details may still change.
+WATCH_PINS are in the nRF52811 firmware 0245, and the coordinator uses them, and shares what was found, from 2.6.0. Not built: EPD_TRY and BUSY_TIMING. Details may still change.
 
 Some tags can't describe themselves: a Solum M3 (nRF52811) whose infopage (UICR `CUSTOMER`, 128 bytes) was erased
 by a full chip erase, or a tag type the firmware does not know yet. Such a tag has no working screen, so it can't show
@@ -146,11 +145,11 @@ A type the firmware doesn't know works with the firmware the tag already has. As
 5. **The display block is written** (INFO_COMMIT) with the label block where given, and checked after a restart on it
    (INFO_SELFTEST), as for a known type.
 
-**Measuring** (built, not released yet): when the manual flow starts, the coordinator sends PROBE and puts the
+**Measuring** (coordinator 2.6.0, nRF52811 0245; tested on an SSD and a UC panel): when the manual flow starts, the coordinator sends PROBE and puts the
 drivers of the kind it measured first (SSD16xx-style or UC-style; a floating BUSY line is reported as "nothing
 answers"). In the describe step the user can let the tag watch its button pins (WATCH_PINS) and flash its LED (BLINK).
 
-**Sharing** (built, not released yet): at the self-test, the coordinator offers a link to a prefilled issue in the
+**Sharing** (coordinator 2.6.0): at the self-test, the coordinator offers a link to a prefilled issue in the
 firmware's repository with what was found: the model code, the type digits, the settings and the tries, the factory
 infopage without its MAC bytes (00 to 03), the display block without the MAC suffix's low digit, PROBE's reading and
 the flash and NFC chips. The user opens it in a browser, adds photos and sends it; the coordinator sends nothing
