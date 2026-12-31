@@ -32,6 +32,25 @@ programmer, no opening the tag.
 - **Check the address against the label before you migrate or pair.** Some OEPL1 firmware builds for the 88MZ100
   7.5" were made with a fixed address, so several of those tags can share one. A shared address can't be told apart on
   air; give such a tag its own address (its label's) first.
-- **Solum M3 tags keep their OEPL1 bootloader** after moving over the air (a new bootloader, which checks its copy,
-  only comes with a wired installation). Give them a fresh battery before moving them, and before their later updates.
+- **Solum M3 tags keep their OEPL1 bootloader** after moving over the air. From nRF52811 firmware 022F the tag drawer
+  offers **Update bootloader…** (behind a warning) to replace it with the new one, which checks what it copies. Give
+  the tag a fresh battery first.
+- **Some M3 tags get a new address:** OEPL2 can use another type suffix than the OEPL1 firmware did (the 11.6": the
+  last digits change, for example `…BA97` becomes `…BAA7`). The coordinator expects both, and the tag's OEPL1 entry
+  goes once it shows up on OEPL2.
 - **It is a firmware update:** don't remove the battery while the tag is fetching or applying it.
+
+## If something goes wrong
+
+The OEPL1 list shows how each migration is doing:
+
+| shown | what happened | what to do |
+|---|---|---|
+| offered / receiving OEPL2 | waiting for the tag, or fetching | nothing: a tag that stopped halfway (battery) fetches again at its next OEPL1 check-in |
+| applying OEPL2, then it asks to join | transferred; the tag applies it and reboots | nothing: the entry goes when the tag shows up on OEPL2 |
+| the update did not take | the tag checked in on OEPL1 again after its transfer: it didn't apply it (power lost while applying, for example) | **Migrate** again |
+| not heard since the update | a day without a sign on OEPL1 or OEPL2 | insert a fresh battery; a tag that doesn't come back needs a programmer. **Remove** takes it off the list |
+| refused the image | the board check failed: a board variant without an OEPL2 build | none over the air |
+
+An OEPL1 tag that isn't heard for a week leaves the list by itself (one being migrated stays). An AP that restarts
+during a migration is told again to expect the tag.
