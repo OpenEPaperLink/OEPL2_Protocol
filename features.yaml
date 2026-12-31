@@ -12,17 +12,17 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "0028"
+    current: "002B"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
-    current: "0115"
+    current: "0119"
     tested: "7.5\" BWR and 4.2\" BWR. The 7.5\" BW and 4.2\" BW builds compile but are untested"
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0240"
+    current: "0243"
     tested: "4.3\" BWR (type 2F), 2.2\" BWR (type 31) and 7.5\" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
@@ -136,6 +136,14 @@ features:
     nrf52811: "0230"
     notes:
       zbs243: "the command only (no NFC trigger); release builds only (QUIET=1)"
+  - id: name
+    title: The tag's own name (command NAME, identify TLV 16)
+    spec: spec/06-commands.md
+    zbs243: "002B"
+    88mz100: "0119"
+    nrf52811: "0243"
+    notes:
+      zbs243: "19 characters (the room in its settings record); not in the builds with the UART log"
   - id: setup_mode
     title: Setup mode and the setup wizard (erased or unknown infopage, display block)
     spec: spec/14-setup.md
