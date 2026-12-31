@@ -77,6 +77,31 @@ list, and never touches debug, reset or clock pins.
   check digit (XOR of the other nibbles); the three digits before it are the stock tag type, and the coordinator uses
   them as the first hint for the tag type (a newer revision of a tag may use another number).
 
+## The OEPL2 blocks in the infopage (nRF52811)
+
+Two blocks in UICR `CUSTOMER`, in bytes that are erased on every stock M3, each write-once on its own:
+
+| at | bytes | content |
+|---|---|---|
+| 0x50 | 16 | **display block**: `'O' 'D' 01 crc8` then controller byte, driver (low 4 bits; 0 = by the controller byte) and colours (high 4 bits: 0 BW, 1 BWR, 2 BWY, 3 BWRY), xres(2), yres(2), hwType, geometry (bit 0 draw direction right, bit 1 mirror V, bit 2 mirror H, bits 4-5 quarter turns from picture to display memory), x offset, y offset, MAC suffix(2) |
+| 0x60 | 32 | **label block**: `'O' 'L' 01 crc8` then the model code printed on the label (10 ASCII, e.g. `EL075H3BRA`), a short type name (16 ASCII, e.g. `M3 Lite 6.8`), FF FF |
+
+crc8: polynomial 0x07, initial value 0, over the bytes after the header. A valid display block describes the
+display in place of the stock fields: that is how a type the firmware does not know works with the firmware the tag
+already has. hwType 0xEF means "no OEPL type of its own": coordinators draw from what the identify packet says.
+
+The tag reports the label block in identify TLV 15 MODEL (`model 00 typeName`), and while it looks for a coordinator
+in its JOIN_REQ: flags bit 2 MODEL, then the 10 bytes of the model code. That is a hardware fact, sent in the clear;
+anything the user named the tag never is.
+
+## Command LABEL (17)
+
+Feature bit 12. In normal operation, `op step args` with the ops INFO_STAGE (an offset in the label block) and
+INFO_COMMIT (CRC-32 of the 128 staged bytes): the tag writes the label block only (erased words, or words that
+already hold the value; refused on a low battery) and sends a new identify. Results as for SETUP, in CHECKIN TLV 0B.
+A coordinator lets a user add the model code from the label to a tag that recognised itself from its stock
+infopage, for instance while pairing it.
+
 ## Ending setup
 
 After a successful self-test the coordinator forgets the setup session (TAG_DEL at every AP), the tag drops its setup
