@@ -71,6 +71,8 @@ list, and never touches debug, reset or clock pins.
   written only where the infopage is erased, or must already hold the value; an infopage that differs is refused
   (the user erases it with a programmer). The templates (known infopages of each type) cover the first 32 bytes.
 - Debug access is left unlocked (APPROTECT disabled where the chip revision needs it written).
+- The reset pin is set as on a stock tag (nRF52811: PSELRESET = P0.21), where it is erased. Infopage bytes beyond what
+  the templates know (0x20-0x33 are 00 on real M3s) are not written: nothing reads them yet.
 - The MAC comes from the label on the tag: 12 hex digits, shown by OEPL with `0000` in front. The last digit is a
   check digit (XOR of the other nibbles); the three digits before it are the stock tag type, and the coordinator uses
   them as the first hint for the tag type (a newer revision of a tag may use another number).
