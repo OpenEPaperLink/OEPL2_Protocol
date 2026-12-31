@@ -22,7 +22,7 @@ firmwares:
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0243"
+    current: "0245"
     tested: "4.3\" BWR (type 2F), 2.2\" BWR (type 31) and 7.5\" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
@@ -141,9 +141,10 @@ features:
     spec: spec/06-commands.md
     zbs243: "002B"
     88mz100: "0119"
-    nrf52811: "0243"
+    nrf52811: "0245"
     notes:
       zbs243: "19 characters (the room in its settings record); not in the builds with the UART log"
+      nrf52811: "0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)"
   - id: setup_mode
     title: Setup mode and the setup wizard (erased or unknown infopage, display block)
     spec: spec/14-setup.md

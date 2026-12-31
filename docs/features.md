@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002B) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0243) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002B) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0245) |
 |---|---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
@@ -23,7 +23,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
 | [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
 | [Diagnostics screen (command DIAG, three NFC taps)](../spec/06-commands.md) | since 0027 | since 0115 | since 0230 |
-| [The tag's own name (command NAME, identify TLV 16)](../spec/06-commands.md) | since 002B | since 0119 | since 0243 |
+| [The tag's own name (command NAME, identify TLV 16)](../spec/06-commands.md) | since 002B | since 0119 | since 0245 |
 | [Setup mode and the setup wizard (erased or unknown infopage, display block)](../spec/14-setup.md) | – | – | since 0240 |
 | [Label block (model code and type name, command LABEL, identify TLV MODEL)](../spec/14-setup.md) | – | – | since 0240 |
 | [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | since 022F |
@@ -56,6 +56,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 - **Its update address (identify TLV 09), so any coordinator finds its releases, ZBS243:** release builds carry it from the next release after 001F
 - **Diagnostics screen (command DIAG, three NFC taps), ZBS243:** the command only (no NFC trigger); release builds only (QUIET=1)
 - **The tag's own name (command NAME, identify TLV 16), ZBS243:** 19 characters (the room in its settings record); not in the builds with the UART log
+- **The tag's own name (command NAME, identify TLV 16), nRF52811 (Solum M3):** 0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)
 - **Setup mode and the setup wizard (erased or unknown infopage, display block), nRF52811 (Solum M3):** draft spec; the measuring ops (PROBE, EPD_TRY, ...) are not built
 - **STORAGE command (storage mode), 88MZ100:** tested on the 4.2" BWR
 - **NFC content, nRF52811 (Solum M3):** TNB132M since 0215; the NTAG code never ran on an M3

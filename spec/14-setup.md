@@ -1,9 +1,9 @@
 # 14. Setup mode (draft)
 
 Status: **draft.** Implemented in the nRF52811 firmware 0240 and coordinator 2.4.0: known types with an erased
-infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. Built since, not
-released yet: PROBE, BLINK and WATCH_PINS, and sharing what was found. Not built: EPD_TRY and BUSY_TIMING. Details may
-still change.
+infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. PROBE, BLINK and
+WATCH_PINS are in the nRF52811 firmware 0245; the coordinator's use of them and sharing what was found are built, not
+released yet. Not built: EPD_TRY and BUSY_TIMING. Details may still change.
 
 Some tags can't describe themselves: a Solum M3 (nRF52811) whose infopage (UICR `CUSTOMER`, 128 bytes) was erased
 by a full chip erase, or a tag type the firmware does not know yet. Such a tag has no working screen, so it can't show
