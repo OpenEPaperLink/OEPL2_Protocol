@@ -1,8 +1,9 @@
 # 14. Setup mode (draft)
 
 Status: **draft.** Implemented in the nRF52811 firmware 0240 and coordinator 2.4.0: known types with an erased
-infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. Not built yet: the
-measuring ops (PROBE, EPD_TRY, BLINK, BUSY_TIMING, WATCH_PINS) and sharing what was found. Details may still change.
+infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. Built since, not
+released yet: PROBE, BLINK and WATCH_PINS, and sharing what was found. Not built: EPD_TRY and BUSY_TIMING. Details may
+still change.
 
 Some tags can't describe themselves: a Solum M3 (nRF52811) whose infopage (UICR `CUSTOMER`, 128 bytes) was erased
 by a full chip erase, or a tag type the firmware does not know yet. Such a tag has no working screen, so it can't show
@@ -54,6 +55,9 @@ Identify TLV 14 SETUP_REPORT, in every identify of a tag in setup mode, holds su
 |---|---|---|
 | 01 | STOCK | the infopage's first 32 bytes as they are (not as staged): the factory part, or erased |
 | 02 | USED | 1 byte: bit n set = the 16 bytes at n×16 are not all erased |
+| 03 | BUSY | after PROBE: `pulls first settled ms(2)`: pulls bit0 the level with the pull-up, bit1 with the pull-down; then after a reset pulse the level BUSY starts at, the level it settles at, and when it last changed. A line that follows both pulls floats (no panel answers); SSD16xx-style controllers settle low, UC-style ones high |
+| 04 | HW | `flashId(3) flashKB(2) nfc`: the external flash's JEDEC id and size, the NFC chip's I2C address (0: none) |
+| 05 | PINS | after WATCH_PINS: `mask(4)`, bit n = pin n changed while the user pressed the buttons |
 
 A tag with a factory infopage of a type its firmware doesn't know keeps that part: the coordinator stages it as it
 is (the commit leaves equal words alone) and only adds the display block, and the label block where it is erased. It
@@ -65,12 +69,12 @@ display did not refresh, 6 nothing staged, 7 unknown op, 8 the infopage does not
 
 | op | name | args | what the tag does |
 |---|---|---|---|
-| 01 | PROBE | mask | measure: pin levels with pull-up and pull-down, BUSY behaviour, flash ID, NFC chip, chip revision |
+| 01 | PROBE | | measure the display's BUSY line (sub-TLV 03); the coordinator orders the drivers by it |
 | 02 | EPD_TRY | driver-specific | drive the display with the given driver and settings |
 | 03 | TEST_CARD | pattern | draw a test card (numbered corners, border, arrow up, colour bars, resolution) |
-| 04 | BLINK | pin colours ms count | flash an LED, for the user to confirm |
+| 04 | BLINK | `colours ms count` | flash the LED (colours bit0 red, 1 green, 2 blue; on for ms × 4; count times), for the user to confirm |
 | 05 | BUSY_TIMING | sequence | time the display's BUSY line over a reset, power-on or refresh |
-| 06 | WATCH_PINS | mask seconds | report pins that change while the user presses the buttons |
+| 06 | WATCH_PINS | `seconds` | watch the tag's button pins (with pull-ups) that long; the pins that changed in sub-TLV 05 |
 | 07 | INFO_STAGE | offset data | stage infopage bytes in RAM (the staged copy starts erased: FF) |
 | 08 | INFO_COMMIT | crc32 | write the staged infopage (CRC-32 of its 128 bytes, little endian) |
 | 09 | INFO_SELFTEST | | reboot, read the real infopage, draw the test card |
@@ -142,7 +146,12 @@ A type the firmware doesn't know works with the firmware the tag already has. As
 5. **The display block is written** (INFO_COMMIT) with the label block where given, and checked after a restart on it
    (INFO_SELFTEST), as for a known type.
 
-Planned, not built: the measuring ops for the guesses (BUSY polarity and timing, readbacks), and **sharing**: after
-the user agrees, the coordinator opens a prefilled issue in the firmware's repository with what was found (the label
-text, the infopage without the MAC bytes, the display block, timings); the user adds photos. A later release then
-knows the type by itself.
+**Measuring** (built, not released yet): when the manual flow starts, the coordinator sends PROBE and puts the
+drivers of the kind it measured first (SSD16xx-style or UC-style; a floating BUSY line is reported as "nothing
+answers"). In the describe step the user can let the tag watch its button pins (WATCH_PINS) and flash its LED (BLINK).
+
+**Sharing** (built, not released yet): at the self-test, the coordinator offers a link to a prefilled issue in the
+firmware's repository with what was found: the model code, the type digits, the settings and the tries, the factory
+infopage without its MAC bytes (00 to 03), the display block without the MAC suffix's low digit, PROBE's reading and
+the flash and NFC chips. The user opens it in a browser, adds photos and sends it; the coordinator sends nothing
+itself. A later release then knows the type by itself.
