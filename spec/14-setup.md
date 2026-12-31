@@ -1,6 +1,8 @@
 # 14. Setup mode (draft)
 
-Status: **draft.** Milestone 1 (known tag types with an erased infopage) is implemented in the nRF52811 firmware and the coordinator, not released; details may still change.
+Status: **draft.** Implemented in the nRF52811 firmware 0240 and coordinator 2.4.0: known types with an erased
+infopage, types nobody knows set up by hand (the display block), the label block, and SETUP_REPORT. Not built yet: the
+measuring ops (PROBE, EPD_TRY, BLINK, BUSY_TIMING, WATCH_PINS) and sharing what was found. Details may still change.
 
 Some tags can't describe themselves: a Solum M3 (nRF52811) whose infopage (UICR `CUSTOMER`, 128 bytes) was erased
 by a full chip erase, or a tag type the firmware does not know yet. Such a tag has no working screen, so it can't show
@@ -121,21 +123,26 @@ key and reboots into normal operation with its real MAC, unpaired, and pairs lik
 
 ## Unknown tag types
 
-A type the firmware doesn't know works with the firmware the tag already has, and gets proper support in a later
-release:
+A type the firmware doesn't know works with the firmware the tag already has. As built (coordinator 2.4.0):
 
-1. **The user enters what they know:** the screen's size (diagonal), resolution if known, aspect ratio, colours.
-2. **The firmware tries plausible controllers:** the coordinator lists the drivers that fit the resolution and the
-   probe results (BUSY polarity and timing, readbacks) and has the tag try them one by one (EPD_TRY, TEST_CARD).
-3. **The user tells what they see:** nothing, part of the screen, or the test card; and if the card shows: flipped,
-   mirrored, rotated, offset, missing colours. Each answer sets one setting (orientation, mirroring, X/Y offset,
-   swapped resolution), until the card is right.
-4. **The settings are stored** in the infopage as a *setup record* (driver, resolution, orientation, mirroring,
-   offsets, colours, with a version and a CRC) that the universal firmware reads when it doesn't know the type, so the
-   tag works from then on.
-5. **Sharing:** after the user agrees, the coordinator opens a prefilled issue in the firmware's repository with what
-   was found: the label text, the infopage (MAC bytes removed), the setup record, timings and readbacks; the user adds
-   photos. A later release then knows the type by itself (and ignores the setup record).
+1. **The user enters what they know:** colours, and the resolution or the visible size in mm (the coordinator then
+   ranks the known panel resolutions with that aspect ratio at 90 to 200 dpi), buttons, LED, and optionally the model
+   code from the label and a type name (the label block). A tag with a factory infopage (SETUP_REPORT) fills these in
+   itself, and its controller byte puts the matching driver first.
+2. **The tag tries a driver and a size** (INFO_STAGE of a display block, then TEST_CARD) and the user says what it
+   shows: nothing, noise, stripes or repeated parts, half the screen, or the test card in any shape. Noise or stripes
+   first try the other drawing direction (a panel drawn sideways never shows a turned card), then stripes the next
+   size and noise the next driver; half the screen the two-controller driver. A driver that can't refresh the panel
+   at all (error 5) moves on by itself.
+3. **The ruler card** (TEST_CARD pattern 1: a tick every 10 px, numbered every 100, along the top and down the left)
+   gives the size that shows and the offsets; where its corner 1 shows and whether its text is mirrored set the
+   mirroring and the drawing direction. The test card again confirms it.
+4. **A picture from the coordinator** (IDENTIFY with the staged display, then an image): where its coloured corner
+   shows sets the quarter turns the tag reports in its identify layout.
+5. **The display block is written** (INFO_COMMIT) with the label block where given, and checked after a restart on it
+   (INFO_SELFTEST), as for a known type.
 
-A tag with a valid infopage of an unknown type starts setup the same way, with the infopage's own resolution and
-controller byte as the first guess.
+Planned, not built: the measuring ops for the guesses (BUSY polarity and timing, readbacks), and **sharing**: after
+the user agrees, the coordinator opens a prefilled issue in the firmware's repository with what was found (the label
+text, the infopage without the MAC bytes, the display block, timings); the user adds photos. A later release then
+knows the type by itself.

@@ -22,8 +22,8 @@ firmwares:
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0230"
-    tested: "4.3\" BWR (type 2F) and 2.2\" BWR (type 31). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
+    current: "0240"
+    tested: "4.3\" BWR (type 2F), 2.2\" BWR (type 31) and 7.5\" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
 
 features:
   - id: pairing
@@ -136,6 +136,20 @@ features:
     nrf52811: "0230"
     notes:
       zbs243: "the command only (no NFC trigger); release builds only (QUIET=1)"
+  - id: setup_mode
+    title: Setup mode and the setup wizard (erased or unknown infopage, display block)
+    spec: spec/14-setup.md
+    zbs243: "no"
+    88mz100: "no"
+    nrf52811: "0240"
+    notes:
+      nrf52811: "draft spec; the measuring ops (PROBE, EPD_TRY, ...) are not built"
+  - id: label
+    title: Label block (model code and type name, command LABEL, identify TLV MODEL)
+    spec: spec/14-setup.md
+    zbs243: "no"
+    88mz100: "no"
+    nrf52811: "0240"
   - id: boot_update
     title: BOOT_UPDATE command, bootloader state (identify TLV 13)
     spec: spec/06-commands.md

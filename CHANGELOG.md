@@ -29,5 +29,10 @@ The first public version. Since revision 3 every change below has been an extens
 - **Coordinator <-> AP link**: SLIP over USB/UART/TCP, a PSK-sealed channel, per-block image fetching with a chunk cache,
   keys on demand, AP firmware updates over the link with rollback, statistics (including dropped link frames).
 - **OEPL1 bridge**: seeing OEPL1 tags and moving them to OEPL2 over the air.
+- **Setup mode** (spec/14, draft): key id 3, the setup code and MAC prefix, command 16 SETUP with its ops, CHECKIN TLV
+  0B, identify TLV 14 SETUP_REPORT (STOCK, USED), JOIN_REQ flag SETUP; the OEPL2 *display block* (infopage 0x50) for
+  types the firmware doesn't know.
+- **Label block** (infopage 0x60, write-once): the label's model code and a short type name; command 17 LABEL,
+  identify TLV 15 MODEL, feature bit 12, JOIN_REQ flag MODEL (an AP forwards 32 bytes of a JOIN_REQ since AP 0310).
 - **Storage mode** (command 13 STORAGE, feature bit 9): confirm, forget the pairing, blank the screen, sleep until
   power-off; the coordinator forgets the tag at the confirmation (spec/06).
