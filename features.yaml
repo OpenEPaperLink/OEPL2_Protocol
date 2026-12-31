@@ -12,7 +12,7 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "0027"
+    current: "0028"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC"
   88mz100:
     name: 88MZ100
