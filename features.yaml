@@ -132,7 +132,7 @@ features:
     title: Diagnostics screen (command DIAG, three NFC taps)
     spec: spec/06-commands.md
     zbs243: "no"
-    88mz100: "no"
+    88mz100: "0115"
     nrf52811: "no"
   - id: boot_update
     title: BOOT_UPDATE command, bootloader state (identify TLV 13)

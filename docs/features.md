@@ -22,7 +22,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E |
 | [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
 | [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
-| [Diagnostics screen (command DIAG, three NFC taps)](../spec/06-commands.md) | – | – | – |
+| [Diagnostics screen (command DIAG, three NFC taps)](../spec/06-commands.md) | – | since 0115 | – |
 | [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | since 022F |
 | [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | since 0113 | since 0227 |
 | [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E |
