@@ -36,8 +36,11 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 11 | 3 or 8 | LED: `colours maxOn maxFlashes [wake lit red green blue]`; colours bit0 red, 1 green, 2 blue; maxOn the longest flash in ms; maxFlashes the most flashes per pattern. It means "takes the LED command" ([6](06-commands.md#led-patterns)); feature bit 2 stays informational. The optional 5 bytes are the LED's energy model, see below |
 | 12 | 3 | power: `sleep(1) checkin(2)`: the tag's sleep current in 0.1 µA, and the charge of an ordinary check-in in 0.1 µC. Lets the coordinator show what the tag itself uses |
 | 13 | 3-4 | bootloader: `state version(2) [lastResult]`; state 0 current, 1 an update is possible (BOOT_UPDATE), 2 a bootloader the firmware doesn't know; version of the bootloader the firmware carries; lastResult of the last BOOT_UPDATE ([6](06-commands.md#bootloader-update)) |
+| 14 | n | setup report, in setup mode only: sub-TLVs STOCK and USED ([14](14-setup.md)) |
+| 15 | n | label: `model 00 typeName` from the infopage's label block, ASCII ([14](14-setup.md)) |
+| 16 | 1-20 | the tag's own name, printable ASCII ([6](06-commands.md#the-tags-name)); absent: it has none |
 
-**New TLVs** (free: 13 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
+**New TLVs** (free: 17 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 
 ## Features (TLV 0A)
@@ -56,6 +59,8 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 | 9 | STORAGE command | offers *Storage mode* ([6](06-commands.md#storage-mode)) |
 | 10 | BOOT_UPDATE command | offers *Update bootloader* (with a warning) when TLV 13 says an update is possible |
 | 11 | DIAG command | offers *Show diagnostics* ([6](06-commands.md#diagnostics-screen)) |
+| 12 | LABEL command | offers *Add label info…* while the tag reports no label ([14](14-setup.md)) |
+| 13 | NAME command, TLV 16 | sends renames to the tag, takes the tag's name when it has none ([6](06-commands.md#the-tags-name)) |
 
 **Features are advertised, never inferred.** The coordinator offers a command or a data type only when the tag says it
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The

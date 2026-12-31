@@ -90,6 +90,7 @@ groups:
       DIAG: {value: 15, doc: "show the diagnostics screen (feature DIAG): [seconds(2)], 0 or absent: about a minute"}
       SETUP: {value: 16, doc: "setup wizard step: op step args (spec/14); only to a tag that joined in setup mode"}
       LABEL: {value: 17, doc: "op step args: stage and write the infopage's label block (feature LABEL, spec/14)"}
+      NAME: {value: 18, doc: "name(0-20): the tag's own name, printable ASCII; empty clears it (feature NAME)"}
       BOOT_UPDATE: {value: 14, doc: "replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER)"}
 
   redraw_icon:
@@ -230,6 +231,7 @@ groups:
       POWER: {value: 0x12, doc: "sleep(0.1 uA) checkin(2, 0.1 uC): the tag's own energy use"}
       SETUP_REPORT: {value: 0x14, doc: "sub-TLVs: what a tag in setup mode measured (spec/14)"}
       MODEL: {value: 0x15, doc: "the label's model code, 0, a short type name (ASCII; spec/14)"}
+      NAME: {value: 0x16, doc: "the tag's own name (1-20 printable ASCII, spec/06); absent: none"}
       BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE"}
 
   format:
@@ -260,6 +262,7 @@ groups:
       BOOT_UPDATE: {value: 10, doc: "the BOOT_UPDATE command: this firmware carries a bootloader it can install"}
       DIAG: {value: 11, doc: "the DIAG command: a diagnostics screen"}
       LABEL: {value: 12, doc: "the LABEL command: model code and type name kept in the infopage (spec/14)"}
+      NAME: {value: 13, doc: "the NAME command and identify TLV NAME: a name of its own, on its status screens"}
   datatype:
     prefix: OEPL2_DT
     kind: value
