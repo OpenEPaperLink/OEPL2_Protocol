@@ -1,6 +1,6 @@
 # 14. Setup mode (draft)
 
-Status: **draft, not implemented.** Numbers are reserved in `definitions/oepl2.yaml`; details may still change.
+Status: **draft.** Milestone 1 (known tag types with an erased infopage) is implemented in the nRF52811 firmware and the coordinator, not released; details may still change.
 
 Some tags can't describe themselves: a Solum M3 (nRF52811) whose infopage (UICR `CUSTOMER`, 128 bytes) was erased
 by a full chip erase, or a tag type the firmware does not know yet. Such a tag has no working screen, so it can't show
@@ -13,7 +13,7 @@ The universal firmware enters setup mode, instead of normal operation, when its 
 but of a type it does not recognize. It leaves setup mode only by rebooting with a recognized infopage. A tag in setup
 mode:
 
-- uses a random MAC with a fixed prefix, kept until setup ends (a reboot resumes the same session);
+- uses a random MAC `0000 5354 xxxx xxxx` (shown order; `SETUP_MAC_PREFIX`), kept until setup ends (a reboot resumes the same session);
 - sends JOIN_REQ with flags bit 1 (SETUP) and hwType 0;
 - checks in every 3 s once it has joined (power use does not matter during setup);
 - if it has an LED: shows the **setup cadence** for as long as it is in setup mode: two short white flashes every
@@ -21,7 +21,7 @@ mode:
 
 ## Pairing
 
-A tag in setup mode has no code to show, so it pairs with a **fixed, public** setup code: `Ks = KDF(setupCode,
+A tag in setup mode has no code to show, so it pairs with a **fixed, public** setup code, `setupsetupsetup`: `Ks = KDF(setupCode,
 tagMac)`, with the KDF of [2](02-security.md) and key id 3. The code is not a secret; what protects the network is that
 the coordinator answers a setup JOIN_REQ only while all three hold:
 
@@ -40,8 +40,14 @@ slot the user opened.
 
 ## Command SETUP (16)
 
-`op args`, one step at a time; the tag reports its progress in CHECKIN TLV 0B (`op seq state progress err`; state
-0 busy, 1 done, 2 failed) and its measurements in identify TLV 14 (a list of sub-TLVs, sent again after each step).
+`op step args`, one step at a time; `step` is a counter the coordinator chooses, echoed in the report. The tag reports
+its progress in CHECKIN TLV 0B (`op step state progress err`; state 0 busy, 1 done, 2 failed; err below) when it
+changes, and its measurements in identify TLV 14 (a list of sub-TLVs, sent again after each step). The work of a step
+(drawing, writing) runs after the check-in that brought it; a step that reboots (INFO_SELFTEST, ABORT) waits for one
+more answered check-in first, which acknowledges the command.
+
+Errors: 1 bad arguments, 2 the infopage is not blank and differs, 3 CRC mismatch, 4 the write did not verify, 5 the
+display did not refresh, 6 nothing staged, 7 unknown op, 8 the infopage does not describe a known display.
 
 | op | name | args | what the tag does |
 |---|---|---|---|
@@ -51,18 +57,19 @@ slot the user opened.
 | 04 | BLINK | pin colours ms count | flash an LED, for the user to confirm |
 | 05 | BUSY_TIMING | sequence | time the display's BUSY line over a reset, power-on or refresh |
 | 06 | WATCH_PINS | mask seconds | report pins that change while the user presses the buttons |
-| 07 | INFO_STAGE | offset data | stage infopage bytes in RAM |
-| 08 | INFO_COMMIT | crc32 | write the staged infopage (only words that are erased, or already hold the value) |
+| 07 | INFO_STAGE | offset data | stage infopage bytes in RAM (the staged copy starts erased: FF) |
+| 08 | INFO_COMMIT | crc32 | write the staged infopage (CRC-32 of its 128 bytes, little endian) |
 | 09 | INFO_SELFTEST | | reboot, read the real infopage, draw the test card |
-| 0A | ABORT | | leave setup mode without writing |
+| 0A | ABORT | | leave setup mode (writes nothing more): the session key goes, a normal start follows |
 
 The tag only measures and acts; the coordinator decides. The tag never drives a pin that is not on its board's known
 list, and never touches debug, reset or clock pins.
 
 ## Writing the infopage
 
-- Only erased words (`FFFFFFFF`) or words that already hold the right value are written; a non-blank infopage that
-  differs is refused (the user erases it with a programmer).
+- A word staged as erased (`FFFFFFFF`) is one the template does not know: it stays as it is. Every other word is
+  written only where the infopage is erased, or must already hold the value; an infopage that differs is refused
+  (the user erases it with a programmer). The templates (known infopages of each type) cover the first 32 bytes.
 - Debug access is left unlocked (APPROTECT disabled where the chip revision needs it written).
 - The MAC comes from the label on the tag: 12 hex digits, shown by OEPL with `0000` in front. The last digit is a
   check digit (XOR of the other nibbles); the three digits before it are the stock tag type, and the coordinator uses
