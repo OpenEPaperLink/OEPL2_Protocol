@@ -21,7 +21,7 @@ change.
 | 12 | LED | `time(2) flash*n` | an LED pattern, see below. Tags with identify TLV 11 |
 | 13 | STORAGE | | storage mode: confirm, forget the key, blank the screen, sleep until the power is removed. See below. Feature STORAGE |
 | 15 | DIAG | [seconds(2)] | show the diagnostics screen, see below. Feature DIAG |
-| 14 | BOOT_UPDATE | | replace the tag's bootloader with the one its firmware carries. See below. Feature BOOT_UPDATE |
+| 14 | BOOT_UPDATE | [testHalt] | replace the tag's bootloader with the one its firmware carries. See below. Feature BOOT_UPDATE |
 | 16 | SETUP | `op step args` | a setup wizard step, only to a tag in setup mode ([14](14-setup.md)) |
 | 17 | LABEL | `op step args` | write the infopage's label block, write-once ([14](14-setup.md#command-label-17)). Feature LABEL |
 | 18 | NAME | `name(0-20)` | the tag's own name, see below. Feature NAME |
@@ -126,7 +126,17 @@ and writes the new bootloader: first a stub in the first page that starts the fi
 next steps still boots), then the other pages, then the first page last; every page is verified. It reports the result
 in TLV 13 of a new identify packet (lastResult: 0 done, 1 not needed, 2 battery too low, 3 flash protected, 4 verify
 failed, 5 refused: a bootloader the firmware doesn't know, state 2). A tag without the feature does not get the
-command; the coordinator offers it only in state 1.
+command; the coordinator offers it in state 1, and in state 3.
+
+**A power loss during the update.** While the stub is in the first page (between the first and the last step), the tag
+starts its firmware directly, and reports state 3, "update unfinished". It has no bootloader then, so it can't
+install a firmware update: it refuses one (the coordinator sends none), and another BOOT_UPDATE finishes the job,
+writing only the pages that still differ. Only a power loss while the first page itself is erased or written (twice
+at most, about 85 ms each) leaves a tag that needs a programmer. The firmware must not take its interrupts from the
+first page (on the nRF52811: it sets its own vector table at start), since what's there changes during the update.
+
+`testHalt` (optional, test firmware only: nRF52811 builds with BOOT_TEST): stop the update and wait for the power to be
+cut, at 1 after the stub, 2 after the second page, 3 with the first page erased. Other firmware ignores it.
 
 ## RF wake
 

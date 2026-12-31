@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002B) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0245) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002B) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0246) |
 |---|---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
@@ -58,6 +58,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 - **The tag's own name (command NAME, identify TLV 16), ZBS243:** 19 characters (the room in its settings record); not in the builds with the UART log
 - **The tag's own name (command NAME, identify TLV 16), nRF52811 (Solum M3):** 0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)
 - **Setup mode and the setup wizard (erased or unknown infopage, display block), nRF52811 (Solum M3):** draft spec; the measuring ops (PROBE, EPD_TRY, ...) are not built
+- **BOOT_UPDATE command, bootloader state (identify TLV 13), nRF52811 (Solum M3):** state 3 (update unfinished) and no hang after the update from 0246; power-cut tested 31 Dec 2026
 - **STORAGE command (storage mode), 88MZ100:** tested on the 4.2" BWR
 - **NFC content, nRF52811 (Solum M3):** TNB132M since 0215; the NTAG code never ran on an M3
 - **Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10), nRF52811 (Solum M3):** only tags with buttons

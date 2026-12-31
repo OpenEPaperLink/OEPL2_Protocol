@@ -232,7 +232,7 @@ groups:
       SETUP_REPORT: {value: 0x14, doc: "sub-TLVs: what a tag in setup mode measured (spec/14)"}
       MODEL: {value: 0x15, doc: "the label's model code, 0, a short type name (ASCII; spec/14)"}
       NAME: {value: 0x16, doc: "max name(0-max): the tag's own name and the most characters it keeps (spec/06)"}
-      BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader; lastResult of the last BOOT_UPDATE"}
+      BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader, 3 update unfinished (the stub, no firmware updates); lastResult of the last BOOT_UPDATE"}
 
   format:
     prefix: OEPL2_FMT
