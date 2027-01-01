@@ -4,57 +4,62 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002C) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0246) |
-|---|---|---|---|
-| [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
-| [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E |
-| [CHECKIN 0x57 (only new TLVs)](../spec/05-checkin.md) | since 001B | since 0100 | since 020E |
-| [Authenticated ACK ("nothing new")](../spec/05-checkin.md) | since 000A | since 0100 | since 020E |
-| [Identify packet](../spec/07-identify.md) | since 0004 | since 0100 | since 020E |
-| [Images, raw 2bpp](../spec/08-images.md) | since 0003 | since 0100 | since 020E |
-| [Images, G5](../spec/08-images.md) | since 0003 | – | – |
-| [G5 line limit (identify TLV 0E)](../spec/07-identify.md) | since 001D | n/a | n/a |
-| [Images, zlib (with window size)](../spec/08-images.md) | – | since 0100 | since 020E |
-| [BLOCK_WAIT (keeps listening while the AP fetches)](../spec/08-images.md) | since 0012 | since 0100 | since 020E |
-| [Firmware update over the air](../spec/10-firmware-update.md) | since 0006 | since 0100 | since 020E |
-| [Its update address (identify TLV 09), so any coordinator finds its releases](../spec/10-firmware-update.md) | – | since 010F | – |
-| [Forced update to the same version reinstalls](../spec/10-firmware-update.md) | – | since 0108 | since 020E |
-| [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E |
-| [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E |
-| [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E |
-| [Diagnostics screen (command DIAG, three NFC taps)](../spec/06-commands.md) | since 0027 | since 0115 | since 0230 |
-| [The tag's own name (command NAME, identify TLV 16)](../spec/06-commands.md) | since 002B | since 0119 | since 0245 |
-| [Segmented display (command SEGMENTS, identify TLVs 17 and 18)](../spec/06-commands.md) | since 002C | n/a | n/a |
-| [Setup mode and the setup wizard (erased or unknown infopage, display block)](../spec/14-setup.md) | – | – | since 0240 |
-| [Label block (model code and type name, command LABEL, identify TLV MODEL)](../spec/14-setup.md) | – | – | since 0240 |
-| [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | since 022F |
-| [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | since 0113 | since 0227 |
-| [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E |
-| [Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)](../spec/09-refresh-modes.md) | – | since 010C | – |
-| [NFC content](../spec/11-nfc.md) | with the part | with the part | with the part |
-| [RF wake (RF_WAKE command)](../spec/06-commands.md) | since 0010 | – | – |
-| [SET_MAC command](../spec/06-commands.md) | since 0010 | since 0100 | since 020E |
-| [Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)](../spec/05-checkin.md) | – | – | since 0211 |
-| [No-signal icon and power-save when the network is gone](../spec/04-tag-behaviour.md) | since 000E | since 0100 | since 020E |
-| [Low-battery guard (no radio or flash writes below the limit)](../spec/04-tag-behaviour.md) | since 0010 | since 0108 | since 020E |
-| [LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)](../spec/06-commands.md) | – | – | since 0216 |
-| [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)](../spec/07-identify.md) | – | – | since 021E |
-| [Tag counter rules (epoch stored before use, a used-up epoch drops the key)](../spec/02-security.md) | since 001F | since 010D | since 0220 |
-| [After pairing, the first check-in before the screen refresh](../spec/04-tag-behaviour.md) | since 0020 | since 0110 | since 0223 |
-| [No stale screens after a restart (power cut, firmware update, power-save)](../spec/04-tag-behaviour.md) | since 0020 | since 0111 | since 0224 |
-| [Migration from OEPL1 through the bridge](../spec/13-oepl1-bridge.md) | yes | – | yes |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002C) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0246) | [EFR32xG22 (branch oepl2)](https://github.com/OpenEPaperLink/Tag_FW_EFR32xG22/tree/oepl2) (0402) |
+|---|---|---|---|---|
+| [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E | since 0400 |
+| [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E | since 0400 |
+| [CHECKIN 0x57 (only new TLVs)](../spec/05-checkin.md) | since 001B | since 0100 | since 020E | since 0400 |
+| [Authenticated ACK ("nothing new")](../spec/05-checkin.md) | since 000A | since 0100 | since 020E | since 0400 |
+| [Identify packet](../spec/07-identify.md) | since 0004 | since 0100 | since 020E | since 0400 |
+| [Images, raw 2bpp](../spec/08-images.md) | since 0003 | since 0100 | since 020E | since 0400 |
+| [Images, G5](../spec/08-images.md) | since 0003 | – | – | – |
+| [G5 line limit (identify TLV 0E)](../spec/07-identify.md) | since 001D | n/a | n/a | n/a |
+| [Images, zlib (with window size)](../spec/08-images.md) | – | since 0100 | since 020E | since 0401 |
+| [BLOCK_WAIT (keeps listening while the AP fetches)](../spec/08-images.md) | since 0012 | since 0100 | since 020E | since 0400 |
+| [Firmware update over the air](../spec/10-firmware-update.md) | since 0006 | since 0100 | since 020E | since 0400 |
+| [Its update address (identify TLV 09), so any coordinator finds its releases](../spec/10-firmware-update.md) | – | since 010F | – | since 0400 |
+| [Forced update to the same version reinstalls](../spec/10-firmware-update.md) | – | since 0108 | since 020E | since 0400 |
+| [Refuses firmware on a low battery](../spec/10-firmware-update.md) | since 001D | since 0108 | since 020E | since 0400 |
+| [Battery voltage (CHECKIN TLV 10, cap 01)](../spec/05-checkin.md) | since 0010 | since 0100 | since 020E | since 0400 |
+| [MEASURE command, battery under load (CHECKIN TLV 08)](../spec/06-commands.md) | – | since 0108 | since 020E | – |
+| [Diagnostics screen (command DIAG, three NFC taps)](../spec/06-commands.md) | since 0027 | since 0115 | since 0230 | – |
+| [The tag's own name (command NAME, identify TLV 16)](../spec/06-commands.md) | since 002B | since 0119 | since 0245 | – |
+| [Segmented display (command SEGMENTS, identify TLVs 17 and 18)](../spec/06-commands.md) | since 002C | n/a | n/a | n/a |
+| [Setup mode and the setup wizard (erased or unknown infopage, display block)](../spec/14-setup.md) | – | – | since 0240 | – |
+| [Label block (model code and type name, command LABEL, identify TLV MODEL)](../spec/14-setup.md) | – | – | since 0240 | – |
+| [BOOT_UPDATE command, bootloader state (identify TLV 13)](../spec/06-commands.md) | n/a | – | since 022F | – |
+| [STORAGE command (storage mode)](../spec/06-commands.md) | since 0022 | since 0113 | since 0227 | – |
+| [REDRAW command with status icons](../spec/06-commands.md) | since 0017 | since 0100 | since 020E | – |
+| [Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)](../spec/09-refresh-modes.md) | – | since 010C | – | – |
+| [NFC content](../spec/11-nfc.md) | with the part | with the part | with the part | – |
+| [RF wake (RF_WAKE command)](../spec/06-commands.md) | since 0010 | – | – | – |
+| [SET_MAC command](../spec/06-commands.md) | since 0010 | since 0100 | since 020E | – |
+| [Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)](../spec/05-checkin.md) | – | – | since 0211 | since 0400 |
+| [No-signal icon and power-save when the network is gone](../spec/04-tag-behaviour.md) | since 000E | since 0100 | since 020E | since 0400 |
+| [Low-battery guard (no radio or flash writes below the limit)](../spec/04-tag-behaviour.md) | since 0010 | since 0108 | since 020E | since 0402 |
+| [LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)](../spec/06-commands.md) | – | – | since 0216 | since 0400 |
+| [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)](../spec/07-identify.md) | – | – | since 021E | – |
+| [Tag counter rules (epoch stored before use, a used-up epoch drops the key)](../spec/02-security.md) | since 001F | since 010D | since 0220 | since 0400 |
+| [After pairing, the first check-in before the screen refresh](../spec/04-tag-behaviour.md) | since 0020 | since 0110 | since 0223 | since 0400 |
+| [No stale screens after a restart (power cut, firmware update, power-save)](../spec/04-tag-behaviour.md) | since 0020 | since 0111 | since 0224 | since 0400 |
+| [Migration from OEPL1 through the bridge](../spec/13-oepl1-bridge.md) | yes | – | yes | – |
 
 **Tested on:**
 
 - **ZBS243:** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD; 2.7" and 4.2" UC; the segmented SLT-EM007 (UK)
 - **88MZ100:** 7.5" BWR and 4.2" BWR. The 7.5" BW and 4.2" BW builds compile but are untested
 - **nRF52811 (Solum M3):** 4.3" BWR (type 2F), 2.2" BWR (type 31) and 7.5" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested
+- **EFR32xG22 (branch oepl2):** 2.9" BWR (Solum, SSD panel). The other boards of this firmware, and BWRY panels, are untested
 
 **Notes:**
 
 - **Pairing with the code on the screen, nRF52811 (Solum M3):** 020E is the oldest version matched to a commit: read it as 020E or earlier
+- **Several APs, scan and fail-over, EFR32xG22 (branch oepl2):** fail-over measured: 90 s at a 30 s interval
 - **Images, raw 2bpp, nRF52811 (Solum M3):** for tags with a third colour; black/white tags announce raw 1bpp (not tried yet)
+- **Images, zlib (with window size), EFR32xG22 (branch oepl2):** two-plane panels, a 4 KB window (the heap: two inflate streams while drawing)
+- **Firmware update over the air, EFR32xG22 (branch oepl2):** through the Gecko bootloader (a GBL file, the marker in its metadata); power cuts during the transfer and during the install recover
 - **Its update address (identify TLV 09), so any coordinator finds its releases, ZBS243:** release builds carry it from the next release after 001F
+- **MEASURE command, battery under load (CHECKIN TLV 08), EFR32xG22 (branch oepl2):** CHECKIN TLV 08 comes from the low-battery guard (0402); there is no MEASURE command
 - **Diagnostics screen (command DIAG, three NFC taps), ZBS243:** the command only (no NFC trigger); release builds only (QUIET=1)
 - **The tag's own name (command NAME, identify TLV 16), ZBS243:** 19 characters (the room in its settings record); not in the builds with the UART log
 - **The tag's own name (command NAME, identify TLV 16), nRF52811 (Solum M3):** 0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)
@@ -64,10 +69,14 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 - **STORAGE command (storage mode), 88MZ100:** tested on the 4.2" BWR
 - **NFC content, nRF52811 (Solum M3):** TNB132M since 0215; the NTAG code never ran on an M3
 - **Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10), nRF52811 (Solum M3):** only tags with buttons
+- **Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10), EFR32xG22 (branch oepl2):** since 0402 a press within 5 s of the last one adds no check-in
 - **No-signal icon and power-save when the network is gone, 88MZ100:** icon after 30 minutes without an AP, long-term sleep after 7 days
+- **No-signal icon and power-save when the network is gone, EFR32xG22 (branch oepl2):** in the code, not yet seen working
 - **Low-battery guard (no radio or flash writes below the limit), ZBS243:** below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again
 - **Low-battery guard (no radio or flash writes below the limit), 88MZ100:** below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write
+- **Low-battery guard (no radio or flash writes below the limit), EFR32xG22 (branch oepl2):** empty at 2100 mV with the radio on: the 2.9" panel stops refreshing below about 1.95 V
 - **LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A), nRF52811 (Solum M3):** only tags with an LED
+- **LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A), EFR32xG22 (branch oepl2):** since 0402 a pattern refused on a low battery reports state 3
 - **Migration from OEPL1 through the bridge, nRF52811 (Solum M3):** done once, a 2.2 inch tag from OEPL1 0028
 
 *with the part*: only on boards that have it (for example an NFC chip). *?*: not yet checked.

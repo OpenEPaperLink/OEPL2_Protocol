@@ -24,6 +24,11 @@ firmwares:
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
     current: "0246"
     tested: "4.3\" BWR (type 2F), 2.2\" BWR (type 31) and 7.5\" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
+  efr32xg22:
+    name: EFR32xG22 (branch oepl2)
+    repo: https://github.com/OpenEPaperLink/Tag_FW_EFR32xG22/tree/oepl2
+    current: "0402"
+    tested: "2.9\" BWR (Solum, SSD panel). The other boards of this firmware, and BWRY panels, are untested"
 
 features:
   - id: pairing
@@ -32,6 +37,7 @@ features:
     zbs243: "0004"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
     notes:
       nrf52811: "020E is the oldest version matched to a commit: read it as 020E or earlier"
   - id: multi_ap
@@ -40,30 +46,37 @@ features:
     zbs243: "0004"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
+    notes:
+      efr32xg22: "fail-over measured: 90 s at a 30 s interval"
   - id: checkin_compact
     title: CHECKIN 0x57 (only new TLVs)
     spec: spec/05-checkin.md
     zbs243: "001B"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: ack_token
     title: Authenticated ACK ("nothing new")
     spec: spec/05-checkin.md
     zbs243: "000A"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: identify
     title: Identify packet
     spec: spec/07-identify.md
     zbs243: "0004"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: fmt_raw2bpp
     title: Images, raw 2bpp
     spec: spec/08-images.md
     zbs243: "0003"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
     notes:
       nrf52811: "for tags with a third colour; black/white tags announce raw 1bpp (not tried yet)"
   - id: fmt_g5
@@ -72,36 +85,46 @@ features:
     zbs243: "0003"
     88mz100: "no"
     nrf52811: "no"
+    efr32xg22: "no"
   - id: g5_max_flips
     title: G5 line limit (identify TLV 0E)
     spec: spec/07-identify.md
     zbs243: "001D"
     88mz100: "n/a"
     nrf52811: "n/a"
+    efr32xg22: "n/a"
   - id: fmt_zlib
     title: Images, zlib (with window size)
     spec: spec/08-images.md
     zbs243: "no"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0401"
+    notes:
+      efr32xg22: "two-plane panels, a 4 KB window (the heap: two inflate streams while drawing)"
   - id: block_wait
     title: BLOCK_WAIT (keeps listening while the AP fetches)
     spec: spec/08-images.md
     zbs243: "0012"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: ota
     title: Firmware update over the air
     spec: spec/10-firmware-update.md
     zbs243: "0006"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
+    notes:
+      efr32xg22: "through the Gecko bootloader (a GBL file, the marker in its metadata); power cuts during the transfer and during the install recover"
   - id: ota_url
     title: Its update address (identify TLV 09), so any coordinator finds its releases
     spec: spec/10-firmware-update.md
     zbs243: "no"
     88mz100: "010F"
     nrf52811: "no"
+    efr32xg22: "0400"
     notes:
       zbs243: "release builds carry it from the next release after 001F"
   - id: ota_force_same
@@ -110,30 +133,37 @@ features:
     zbs243: "no"
     88mz100: "0108"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: ota_battery_gate
     title: Refuses firmware on a low battery
     spec: spec/10-firmware-update.md
     zbs243: "001D"
     88mz100: "0108"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: battery_voltage
     title: Battery voltage (CHECKIN TLV 10, cap 01)
     spec: spec/05-checkin.md
     zbs243: "0010"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
   - id: measure
     title: MEASURE command, battery under load (CHECKIN TLV 08)
     spec: spec/06-commands.md
     zbs243: "no"
     88mz100: "0108"
     nrf52811: "020E"
+    efr32xg22: "no"
+    notes:
+      efr32xg22: "CHECKIN TLV 08 comes from the low-battery guard (0402); there is no MEASURE command"
   - id: diag
     title: Diagnostics screen (command DIAG, three NFC taps)
     spec: spec/06-commands.md
     zbs243: "0027"
     88mz100: "0115"
     nrf52811: "0230"
+    efr32xg22: "no"
     notes:
       zbs243: "the command only (no NFC trigger); release builds only (QUIET=1)"
   - id: name
@@ -142,6 +172,7 @@ features:
     zbs243: "002B"
     88mz100: "0119"
     nrf52811: "0245"
+    efr32xg22: "no"
     notes:
       zbs243: "19 characters (the room in its settings record); not in the builds with the UART log"
       nrf52811: "0243 kept the name in image slot 1's record: use 0245 (coordinators send no names to 0241-0244)"
@@ -151,6 +182,7 @@ features:
     zbs243: "002C"
     88mz100: "n/a"
     nrf52811: "n/a"
+    efr32xg22: "n/a"
     notes:
       zbs243: "build SEG_UK, the Solum SLT-EM007 (UK): 10 digits, 14 icons, a 16-digit pairing code on two pages; keys in the infopage; firmware updates staged in internal flash (FW_MAX 0x7C00); no pictures, no NFC"
   - id: setup_mode
@@ -159,6 +191,7 @@ features:
     zbs243: "no"
     88mz100: "no"
     nrf52811: "0240"
+    efr32xg22: "no"
     notes:
       nrf52811: "draft spec; the measuring ops (PROBE, EPD_TRY, ...) are not built"
   - id: label
@@ -167,12 +200,14 @@ features:
     zbs243: "no"
     88mz100: "no"
     nrf52811: "0240"
+    efr32xg22: "no"
   - id: boot_update
     title: BOOT_UPDATE command, bootloader state (identify TLV 13)
     spec: spec/06-commands.md
     zbs243: "n/a"
     88mz100: "no"
     nrf52811: "022F"
+    efr32xg22: "no"
     notes:
       nrf52811: "state 3 (update unfinished) and no hang after the update from 0246; power-cut tested 31 Dec 2026"
   - id: storage
@@ -181,6 +216,7 @@ features:
     zbs243: "0022"
     88mz100: "0113"
     nrf52811: "0227"
+    efr32xg22: "no"
     notes:
       88mz100: "tested on the 4.2\" BWR"
   - id: redraw
@@ -189,18 +225,21 @@ features:
     zbs243: "0017"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "no"
   - id: refresh_modes
     title: Refresh modes (identify TLV 0F, CHECKIN TLV 09, options)
     spec: spec/09-refresh-modes.md
     zbs243: "no"
     88mz100: "010C"
     nrf52811: "no"
+    efr32xg22: "no"
   - id: nfc_write
     title: NFC content
     spec: spec/11-nfc.md
     zbs243: "board"
     88mz100: "board"
     nrf52811: "board"
+    efr32xg22: "no"
     notes:
       nrf52811: "TNB132M since 0215; the NTAG code never ran on an M3"
   - id: rf_wake
@@ -209,19 +248,23 @@ features:
     zbs243: "0010"
     88mz100: "no"
     nrf52811: "no"
+    efr32xg22: "no"
   - id: set_mac
     title: SET_MAC command
     spec: spec/06-commands.md
     zbs243: "0010"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "no"
   - id: buttons
     title: Which button woke the tag (CHECKIN TLV 05 byte 3, identify TLV 10)
     spec: spec/05-checkin.md
     zbs243: "no"
     88mz100: "no"
     nrf52811: "0211"
+    efr32xg22: "0400"
     notes:
+      efr32xg22: "since 0402 a press within 5 s of the last one adds no check-in"
       nrf52811: "only tags with buttons"
   - id: lost_network
     title: No-signal icon and power-save when the network is gone
@@ -229,7 +272,9 @@ features:
     zbs243: "000E"
     88mz100: "0100"
     nrf52811: "020E"
+    efr32xg22: "0400"
     notes:
+      efr32xg22: "in the code, not yet seen working"
       88mz100: "icon after 30 minutes without an AP, long-term sleep after 7 days"
   - id: low_battery_guard
     title: Low-battery guard (no radio or flash writes below the limit)
@@ -237,7 +282,9 @@ features:
     zbs243: "0010"
     88mz100: "0108"
     nrf52811: "020E"
+    efr32xg22: "0402"
     notes:
+      efr32xg22: "empty at 2100 mV with the radio on: the 2.9\" panel stops refreshing below about 1.95 V"
       zbs243: "below 2350 mV: no radio and no flash writes; sleeps 1 h and measures again"
       88mz100: "below 2.0 V under load; when it happens in use the tag sends one last check-in saying why (CHECKIN TLV 08 state 2), then sleeps and ignores commands. After a cold start it sleeps before any radio use or flash write"
   - id: led
@@ -246,7 +293,9 @@ features:
     zbs243: "no"
     88mz100: "no"
     nrf52811: "0216"
+    efr32xg22: "0400"
     notes:
+      efr32xg22: "since 0402 a pattern refused on a low battery reports state 3"
       nrf52811: "only tags with an LED"
   - id: energy_model
     title: Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)
@@ -254,29 +303,34 @@ features:
     zbs243: "no"
     88mz100: "no"
     nrf52811: "021E"
+    efr32xg22: "no"
   - id: epoch_rules
     title: Tag counter rules (epoch stored before use, a used-up epoch drops the key)
     spec: spec/02-security.md
     zbs243: "001F"
     88mz100: "010D"
     nrf52811: "0220"
+    efr32xg22: "0400"
   - id: paired_checkin_first
     title: After pairing, the first check-in before the screen refresh
     spec: spec/04-tag-behaviour.md
     zbs243: "0020"
     88mz100: "0110"
     nrf52811: "0223"
+    efr32xg22: "0400"
   - id: no_stale_screens
     title: No stale screens after a restart (power cut, firmware update, power-save)
     spec: spec/04-tag-behaviour.md
     zbs243: "0020"
     88mz100: "0111"
     nrf52811: "0224"
+    efr32xg22: "0400"
   - id: oepl1_migration
     title: Migration from OEPL1 through the bridge
     spec: spec/13-oepl1-bridge.md
     zbs243: "yes"
     88mz100: "no"
     nrf52811: "yes"
+    efr32xg22: "no"
     notes:
       nrf52811: "done once, a 2.2 inch tag from OEPL1 0028"
