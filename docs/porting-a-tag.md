@@ -32,13 +32,37 @@ everything else follows from that description. This page is the checklist for a 
 
 ## Your chip and your releases
 
-- **A new chip** needs one entry in the coordinator's firmware checks (size, reset vector or vector table rules). Open an
-  issue in [OEPL2_Coordinator](https://github.com/OpenEPaperLink/OEPL2_Coordinator) with your image layout.
-- **Versions:** pick a range for your chip (the existing ones use `00xx`, `01xx`, `02xx`); versions are only compared
-  within one chip and build.
+- **A new chip** needs nothing in the coordinator (2.7.1 and later): send FW_MAX (identify TLV 18), the largest image
+  your tag takes. The coordinator checks any chip's image by its marker, its build and that size
+  ([spec/10](../spec/10-firmware-update.md)); it only adds checks of its own for the chips it knows.
+- **Versions:** pick a range for your chip (the existing ones use `00xx`, `01xx`, `02xx`, `04xx`); versions are only
+  compared within one chip and build.
 - **Releases:** publish a `manifest.json` next to your files ([spec/10](../spec/10-firmware-update.md#release-manifest)),
   and put its URL (or your repository's) in identify TLV 09. Coordinators then find your updates without knowing
   about your tag in advance.
+
+## Lessons from the ports
+
+What the existing ports found. Each of these was a real bug on a real tag.
+
+- **Find your panel's lowest voltage** (a bench supply or a PPK2, a new picture per step). Set the low-battery guard's
+  empty limit above it, with room for the refresh current. The guard measures with the radio on, and a refresh draws
+  more. The EFR32xG22 2.9" panel refreshes normally at 1.99 V. At 1.93 V its black turns grey, its red pale, and BUSY
+  never clears. Its SoC and flash kept working lower.
+- **Give every busy wait a real limit.** A panel that never clears BUSY (a low supply, a loose flex) must not hang the
+  tag: give up, reset or switch off the panel, and carry on. A controller left stuck can need a power cut of many
+  seconds to recover.
+- **Sleep in every wait**, the guard's wait for a new battery included, also outside your main loop step. Check what
+  your power manager's "may I sleep?" hook says there. Check with a current meter, or by sampling the PC (a Cortex-M
+  DWT PCSR read doesn't halt the core): an empty tag should be in WFI, not spinning.
+- **Ignore extra wakes by sleeping on.** A button bounces, its release is another edge, and a phone's NFC field
+  switches on and off. If each edge ends the sleep, each one sets off a check-in.
+- **Free the display's working memory before a transfer.** Drawing a zlib picture needs a window per stream. If the
+  display code keeps its items until the next draw, the next block buffer may not fit.
+- **Report what you refuse.** An acknowledged command that the tag doesn't carry out (a LED pattern on a low battery)
+  needs its state in the same check-in (TLV 0A state 3). Otherwise the coordinator shows it as running.
+- **Make power-cut tests real.** Capacitors keep a tag running for seconds after "power off", and some debug probes
+  don't cut power at all when not connected. Check that the supply reaches 0 V before calling the test done.
 
 ## Testing
 

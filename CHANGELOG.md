@@ -37,6 +37,8 @@ The first public version. Since revision 3 every change below has been an extens
 - **A new tag type needs nothing new in the coordinator** (spec/07, /10): every tag that takes firmware should send
   FW_MAX (one of a chip a coordinator doesn't know must); a coordinator checks any chip's image by its marker, its
   build and FW_MAX, and only adds its own checks for the chips it knows.
+- **docs/porting-a-tag.md:** a new chip needs nothing in the coordinator (FW_MAX); lessons from the ports (low
+  voltage, busy waits, sleeping while waiting, wake edges, memory before transfers, refusals, power-cut tests).
 - **CHECKIN TLV 08** (spec/05) also comes from tags without feature MEASURE that have the low-battery guard
   (EFR32xG22).
 - **Data type 20, raw 1bpp** (spec/08): the black plane only, for tags that report format bit 0. It was in use
