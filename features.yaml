@@ -12,17 +12,17 @@ firmwares:
   zbs243:
     name: ZBS243
     repo: https://github.com/OpenEPaperLink/Tag_FW_ZBS243
-    current: "002C"
+    current: "002E"
     tested: "1.54\", 2.2\", 2.6\", 2.9\" and 4.2\" SSD; 2.7\" and 4.2\" UC; the segmented SLT-EM007 (UK)"
   88mz100:
     name: 88MZ100
     repo: https://github.com/OpenEPaperLink/Tag_FW_88MZ100
-    current: "0119"
-    tested: "7.5\" BWR and 4.2\" BWR. The 7.5\" BW and 4.2\" BW builds compile but are untested"
+    current: "0122"
+    tested: "7.5\" BWR, 7.5\" BW and 4.2\" BWR. The 4.2\" BW build compiles but is untested"
   nrf52811:
     name: nRF52811 (Solum M3)
     repo: https://github.com/OpenEPaperLink/Tag_FW_nRF52811
-    current: "0246"
+    current: "0249"
     tested: "4.3\" BWR (type 2F), 2.2\" BWR (type 31) and 7.5\" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6\" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested"
   efr32xg22:
     name: EFR32xG22 (branch oepl2)
@@ -298,12 +298,27 @@ features:
       efr32xg22: "since 0402 a pattern refused on a low battery reports state 3"
       nrf52811: "only tags with an LED"
   - id: energy_model
-    title: Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)
+    title: Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A)
     spec: spec/07-identify.md
-    zbs243: "no"
-    88mz100: "no"
+    zbs243: "002E"
+    88mz100: "0122"
     nrf52811: "021E"
     efr32xg22: "no"
+    notes:
+      zbs243: "the segmented tag only (TLV 12 and 1A); the M2 boards are not measured on a current build"
+      88mz100: "the 7.5\" BWR only, TLV 12 (no TLV 1A: not measured per KB)"
+      nrf52811: "TLV 1A since 0249, with the refresh for the 2.2\" BWR only (the one measured)"
+      efr32xg22: "0403 (TLV 12 and 1A, the refresh for the 2.9\" BWR): built and tested, not on the branch yet"
+  - id: battery_type
+    title: Battery type (command BATTERY 20, identify TLV 19)
+    spec: spec/06-commands.md
+    zbs243: "002E"
+    88mz100: "0122"
+    nrf52811: "0249"
+    efr32xg22: "no"
+    notes:
+      zbs243: "NiMH: the icon below 2400 mV; updates (2400) and the guard (2350) stay, close to two NiMH cells' voltage"
+      efr32xg22: "0403: built and tested, not on the branch yet"
   - id: epoch_rules
     title: Tag counter rules (epoch stored before use, a used-up epoch drops the key)
     spec: spec/02-security.md

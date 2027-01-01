@@ -91,7 +91,8 @@ releases), manifest `.json` URLs or `.bin` URLs, https only. A new installation 
 
 ## Expert mode
 
-The web UI hides diagnostic tag commands (identify, scan, reboot, redraw, change MAC, RF wake) and raw data unless you
+The web UI hides diagnostic tag commands (identify, scan, reboot, redraw, change MAC, RF wake), the battery type and
+raw data unless you
 tick *expert* on a tag's page or in *Settings*. It is a setting of your browser, not of the account; the API offers
 everything either way.
 

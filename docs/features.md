@@ -4,7 +4,7 @@
 
 Which tag firmware implements which protocol feature, and from which firmware version. The coordinator never decides on these versions: it goes by what each tag advertises in its identify packet. This table is for people: to see what a tag can do, and to keep the firmwares level.
 
-| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002C) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0119) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0246) | [EFR32xG22 (branch oepl2)](https://github.com/OpenEPaperLink/Tag_FW_EFR32xG22/tree/oepl2) (0402) |
+| feature | [ZBS243](https://github.com/OpenEPaperLink/Tag_FW_ZBS243) (002E) | [88MZ100](https://github.com/OpenEPaperLink/Tag_FW_88MZ100) (0122) | [nRF52811 (Solum M3)](https://github.com/OpenEPaperLink/Tag_FW_nRF52811) (0249) | [EFR32xG22 (branch oepl2)](https://github.com/OpenEPaperLink/Tag_FW_EFR32xG22/tree/oepl2) (0402) |
 |---|---|---|---|---|
 | [Pairing with the code on the screen](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E | since 0400 |
 | [Several APs, scan and fail-over](../spec/04-tag-behaviour.md) | since 0004 | since 0100 | since 020E | since 0400 |
@@ -38,7 +38,8 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 | [No-signal icon and power-save when the network is gone](../spec/04-tag-behaviour.md) | since 000E | since 0100 | since 020E | since 0400 |
 | [Low-battery guard (no radio or flash writes below the limit)](../spec/04-tag-behaviour.md) | since 0010 | since 0108 | since 020E | since 0402 |
 | [LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A)](../spec/06-commands.md) | – | – | since 0216 | since 0400 |
-| [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12)](../spec/07-identify.md) | – | – | since 021E | – |
+| [Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A)](../spec/07-identify.md) | since 002E | since 0122 | since 021E | – |
+| [Battery type (command BATTERY 20, identify TLV 19)](../spec/06-commands.md) | since 002E | since 0122 | since 0249 | – |
 | [Tag counter rules (epoch stored before use, a used-up epoch drops the key)](../spec/02-security.md) | since 001F | since 010D | since 0220 | since 0400 |
 | [After pairing, the first check-in before the screen refresh](../spec/04-tag-behaviour.md) | since 0020 | since 0110 | since 0223 | since 0400 |
 | [No stale screens after a restart (power cut, firmware update, power-save)](../spec/04-tag-behaviour.md) | since 0020 | since 0111 | since 0224 | since 0400 |
@@ -47,7 +48,7 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 **Tested on:**
 
 - **ZBS243:** 1.54", 2.2", 2.6", 2.9" and 4.2" SSD; 2.7" and 4.2" UC; the segmented SLT-EM007 (UK)
-- **88MZ100:** 7.5" BWR and 4.2" BWR. The 7.5" BW and 4.2" BW builds compile but are untested
+- **88MZ100:** 7.5" BWR, 7.5" BW and 4.2" BWR. The 4.2" BW build compiles but is untested
 - **nRF52811 (Solum M3):** 4.3" BWR (type 2F), 2.2" BWR (type 31) and 7.5" BWR (type 4C, 0234 and later). One build for all M3 types. 11.6" BWR (type 37, panel BA9B) seen working with 0224 (its picture rotation fixed in 0226). The others are untested
 - **EFR32xG22 (branch oepl2):** 2.9" BWR (Solum, SSD panel). The other boards of this firmware, and BWRY panels, are untested
 
@@ -77,6 +78,12 @@ Which tag firmware implements which protocol feature, and from which firmware ve
 - **Low-battery guard (no radio or flash writes below the limit), EFR32xG22 (branch oepl2):** empty at 2100 mV with the radio on: the 2.9" panel stops refreshing below about 1.95 V
 - **LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A), nRF52811 (Solum M3):** only tags with an LED
 - **LED patterns (command 12, identify TLV 11, CHECKIN TLV 0A), EFR32xG22 (branch oepl2):** since 0402 a pattern refused on a low battery reports state 3
+- **Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A), ZBS243:** the segmented tag only (TLV 12 and 1A); the M2 boards are not measured on a current build
+- **Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A), 88MZ100:** the 7.5" BWR only, TLV 12 (no TLV 1A: not measured per KB)
+- **Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A), nRF52811 (Solum M3):** TLV 1A since 0249, with the refresh for the 2.2" BWR only (the one measured)
+- **Energy model for estimates (identify TLV 11 bytes 3..7, TLV 12, TLV 1A), EFR32xG22 (branch oepl2):** 0403 (TLV 12 and 1A, the refresh for the 2.9" BWR): built and tested, not on the branch yet
+- **Battery type (command BATTERY 20, identify TLV 19), ZBS243:** NiMH: the icon below 2400 mV; updates (2400) and the guard (2350) stay, close to two NiMH cells' voltage
+- **Battery type (command BATTERY 20, identify TLV 19), EFR32xG22 (branch oepl2):** 0403: built and tested, not on the branch yet
 - **Migration from OEPL1 through the bridge, nRF52811 (Solum M3):** done once, a 2.2 inch tag from OEPL1 0028
 
 *with the part*: only on boards that have it (for example an NFC chip). *?*: not yet checked.

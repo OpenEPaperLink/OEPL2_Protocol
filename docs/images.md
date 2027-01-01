@@ -42,6 +42,14 @@ setting, and the upload dialog can override it per picture:
   long it runs and whether a button press stops it. The battery hint shows how often the tag wakes for it; short pauses
   "until stopped" cost battery.
 - **NFC content…** (tags with an NFC chip): a URL, text, contact card, Wi-Fi network and more, for a phone to read.
+- **Battery life** (tags that report what they use): the tag's average current and how many mAh it uses in a year,
+  from its check-ins and the pictures of the last two weeks; with a capacity (expert mode, below) how long a battery
+  lasts. An estimate from the maker's measurement at room temperature: cold weather and coin cells under the refresh's
+  current peaks give less, and LED patterns are not counted.
+- **Battery** (expert mode; tags with firmware that knows battery types): primary cells (alkaline, lithium, coin cells,
+  the default) or NiMH. Any tag can be fitted with NiMH cells; choosing NiMH gives it lower thresholds for its
+  low-battery icon, since two NiMH cells give about 2.4 V for most of their charge. Choose what is really in the tag.
+  The tag keeps the setting itself, also when it is paired again. *Capacity* is only for the battery-life estimate.
 - **Check in every …**: the tag's interval. Quiet hours (*Settings*) make every tag check in less often at night;
   pictures and commands queued then wait for the next check-in.
 
