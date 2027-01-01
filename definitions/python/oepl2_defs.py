@@ -225,12 +225,13 @@ FEAT_SEGMENTS = 1 << 14
 FEATURE_NAMES = {0: 'button', 1: 'nfc', 2: 'led', 3: 'rf_wake', 4: 'temperature', 5: 'battery', 6: 'redraw', 7: 'nfc_write', 8: 'measure', 9: 'storage', 0x0A: 'boot_update', 0x0B: 'diag', 0x0C: 'label', 0x0D: 'name', 0x0E: 'segments'}
 
 # datatype (spec/08-images.md)
+DT_RAW_1BPP = 0x20
 DT_RAW_2BPP = 0x21
 DT_ZLIB = 0x30
 DT_G5 = 0x31
 DT_NFC = 0xE1
 DT_FW = 0xF1
-DATATYPE_NAMES = {0x21: 'raw_2bpp', 0x30: 'zlib', 0x31: 'g5', 0xE1: 'nfc', 0xF1: 'fw'}
+DATATYPE_NAMES = {0x20: 'raw_1bpp', 0x21: 'raw_2bpp', 0x30: 'zlib', 0x31: 'g5', 0xE1: 'nfc', 0xF1: 'fw'}
 
 # image_flag (spec/08-images.md)
 IMG_AUTH_ONLY = 1

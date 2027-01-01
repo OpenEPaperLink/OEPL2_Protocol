@@ -55,6 +55,7 @@ instead of asking again at once.
 
 | type | content |
 |---|---|
+| 20 | raw 1bpp: the first (black) plane only, in the buffer layout below; for a tag that reports format bit 0 (identify TLV 06). The coordinator may send 21 instead |
 | 21 | raw 2bpp: the first (black) plane, then the second (accent) plane, each in the buffer layout below |
 | 30 | zlib: `rawLen(4)`, then an RFC 1950 stream that inflates to exactly the type-21 buffer, made with a window no larger than the tag reported (identify TLV 06) |
 | 31 | G5: a 6-byte OEPL header (`6 width(2) height(2) 2`, see below), then both planes as one `w × 2h` CCITT G4-style image |

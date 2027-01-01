@@ -272,6 +272,7 @@ groups:
     kind: value
     doc: spec/08-images.md
     entries:
+      RAW_1BPP: {value: 0x20, doc: "raw buffer: the black plane only"}
       RAW_2BPP: {value: 0x21, doc: "raw buffer: black plane, then accent plane"}
       ZLIB: {value: 0x30, doc: "rawLen(4), then an RFC 1950 stream of the RAW_2BPP buffer"}
       G5: {value: 0x31, doc: "6-byte OEPL header, then both planes as one w x 2h G5 image"}

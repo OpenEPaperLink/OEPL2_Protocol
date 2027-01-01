@@ -37,6 +37,8 @@ The first public version. Since revision 3 every change below has been an extens
 - **A new tag type needs nothing new in the coordinator** (spec/07, /10): every tag that takes firmware should send
   FW_MAX (one of a chip a coordinator doesn't know must); a coordinator checks any chip's image by its marker, its
   build and FW_MAX, and only adds its own checks for the chips it knows.
+- **Data type 20, raw 1bpp** (spec/08): the black plane only, for tags that report format bit 0. It was in use
+  (ZBS243, EFR32xG22) but missing from the table.
 - **Setup mode** (spec/14, draft): key id 3, the setup code and MAC prefix, command 16 SETUP with its ops, CHECKIN TLV
   0B, identify TLV 14 SETUP_REPORT (STOCK, USED), JOIN_REQ flag SETUP; the OEPL2 *display block* (infopage 0x50) for
   types the firmware doesn't know.
