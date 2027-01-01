@@ -20,7 +20,38 @@ Then open `http://<computer>:8470`. The first visit offers **Create the first ac
 
 - **USB access:** the user running the coordinator needs access to the APs' USB serial ports (on most distributions:
   member of the `dialout` group; log out and in again after adding yourself).
-- **Options:** `--port 8470`, `--host 0.0.0.0`, `--data DIR` (where keys and pictures are kept; default `data/`).
+- **Options:** `--port 8470`, `--host 0.0.0.0`, `--data DIR` (where keys and pictures are kept; default `data/`),
+  `--public-url http://192.168.1.10:8470` (how other devices reach it, only needed behind NAT or a port mapping). Each
+  can also be set in the environment: `OEPL2_PORT`, `OEPL2_HOST`, `OEPL2_DATA`, `OEPL2_PUBLIC_URL`.
+
+## Installing with Docker
+
+The coordinator also comes as a container image, `ghcr.io/openepaperlink/oepl2-coordinator`, for 64-bit PCs and
+64-bit Raspberry Pis (4 and 5, with a 64-bit OS). You need Docker with its Compose plugin
+([docs.docker.com](https://docs.docker.com/engine/install/)).
+
+1. Make a folder, for example `oepl2`, and put the project's
+   [docker-compose.yml](https://github.com/OpenEPaperLink/OEPL2_Coordinator/blob/main/docker-compose.yml) in it.
+2. Set your time zone in it (`TZ`, for example `Europe/Amsterdam`): quiet hours follow it.
+3. Start it, in that folder: `docker compose up -d`
+4. Open `http://<computer>:8470` and create the first account.
+
+What to know:
+
+- **Your data** (tag keys, users, pictures, firmware) is in the Docker volume `oepl2-data`. Without it the tags have
+  to be paired again, so back it up. One way: `docker compose stop`, then
+  `docker run --rm -v oepl2-data:/data -v "$PWD":/backup busybox tar czf /backup/oepl2-data.tgz -C /data .`, then
+  `docker compose start`.
+- **Access points over the network** (an OEPL1 access point moved to OEPL2, a Zigbee gateway with the OEPL2 AP
+  firmware) work as they are.
+- **Access points on USB** work on a Linux computer only (Docker Desktop on Windows and macOS can't pass USB devices
+  through). Uncomment the USB lines in `docker-compose.yml`: they give the container `/dev` and the right to open USB
+  serial devices. That way an AP keeps working when it comes back as a new device after a firmware update. The
+  coordinator knows its APs by their serial number, so the port they are in doesn't matter.
+- **Host networking** (the default in the file) gives the coordinator your computer's own address. Without it, map
+  the port and set `OEPL2_PUBLIC_URL` to the address the rest of the network uses for this computer (the file
+  shows how): an OEPL1 access point that you move to OEPL2 downloads its firmware from there.
+- **Updating:** `docker compose pull`, then `docker compose up -d`. Your data stays in the volume.
 
 ## Running it as a service
 
