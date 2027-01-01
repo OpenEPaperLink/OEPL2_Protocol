@@ -65,8 +65,9 @@ CMD_SETUP = 0x10
 CMD_LABEL = 0x11
 CMD_NAME = 0x12
 CMD_SEGMENTS = 0x13
+CMD_BATTERY = 0x14
 CMD_BOOT_UPDATE = 0x0E
-CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led', 0x0D: 'storage', 0x0F: 'diag', 0x10: 'setup', 0x11: 'label', 0x12: 'name', 0x13: 'segments', 0x0E: 'boot_update'}
+CMD_NAMES = {0: 'none', 1: 'image', 2: 'unpair', 3: 'reboot', 4: 'channel', 5: 'use_ap', 6: 'identify', 7: 'scan', 8: 'set_mac', 9: 'rf_wake', 0x0A: 'redraw', 0x0B: 'measure', 0x0C: 'led', 0x0D: 'storage', 0x0F: 'diag', 0x10: 'setup', 0x11: 'label', 0x12: 'name', 0x13: 'segments', 0x14: 'battery', 0x0E: 'boot_update'}
 
 # redraw_icon (spec/06-commands.md)
 ICON_NO_SIGNAL = 1
@@ -177,8 +178,15 @@ ID_MODEL = 0x15
 ID_NAME = 0x16
 ID_SEGMENTS = 0x17
 ID_FW_MAX = 0x18
+ID_BATTERY = 0x19
+ID_ENERGY = 0x1A
 ID_BOOTLOADER = 0x13
-IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led', 0x12: 'power', 0x14: 'setup_report', 0x15: 'model', 0x16: 'name', 0x17: 'segments', 0x18: 'fw_max', 0x13: 'bootloader'}
+IDENT_TLV_NAMES = {1: 'hw_type', 2: 'fw', 3: 'size', 4: 'layout', 5: 'colors', 6: 'formats', 7: 'transfer', 8: 'ota_type', 9: 'ota_url', 0x0A: 'features', 0x0B: 'build', 0x0C: 'eeprom', 0x0D: 'nfc', 0x0E: 'g5_max_flips', 0x0F: 'refresh', 0x10: 'buttons', 0x11: 'led', 0x12: 'power', 0x14: 'setup_report', 0x15: 'model', 0x16: 'name', 0x17: 'segments', 0x18: 'fw_max', 0x19: 'battery', 0x1A: 'energy', 0x13: 'bootloader'}
+
+# battery_type (spec/06-commands.md)
+BATT_PRIMARY = 0
+BATT_NIMH = 1
+BATTERY_TYPE_NAMES = {0: 'primary', 1: 'nimh'}
 
 # format (spec/07-identify.md)
 FMT_RAW1BPP_BIT = 0

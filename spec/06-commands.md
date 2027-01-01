@@ -26,6 +26,7 @@ change.
 | 17 | LABEL | `op step args` | write the infopage's label block, write-once ([14](14-setup.md#command-label-17)). Feature LABEL |
 | 18 | NAME | `name(0-20)` | the tag's own name, see below. Feature NAME |
 | 19 | SEGMENTS | `id(4) digits(n) icons(2)` | what a segmented display shows: n = the digits in identify TLV 17; a digit's bit 0..6 = segments a..g (a top, b upper right, c lower right, d bottom, e lower left, f upper left, g middle); icon bit i = the i-th icon of TLV 17. A set bit is black. `id` is reported as on screen (CHECKIN TLV 06, then TLV 12). The tag may keep the content in RAM only: after a boot the coordinator sends it again. Feature SEGMENTS |
+| 20 | BATTERY | `type` | the kind of battery the tag runs on, see below. Tags with identify TLV 19 |
 
 ## Delivery
 
@@ -113,6 +114,28 @@ room), so a tag can be told apart without a coordinator. It reports `max` and it
 What a coordinator does with it (recommended): a rename it makes is sent to the tag (as NAME, the first `max`
 characters, other characters as `?`); a tag it pairs that has a name while the coordinator has none for it gives it that name; when
 the two differ after pairing, the coordinator's name wins and is sent.
+
+## Battery type
+
+A tag that runs on cells of more than one kind says which it knows in identify TLV 19 ([7](07-identify.md)), each with
+its own thresholds, and which one it uses now. The kinds:
+
+| type | | |
+|---|---|---|
+| 0 | PRIMARY | cells that are not recharged: alkaline, lithium, coin cells. The default |
+| 1 | NIMH | NiMH cells (rechargeable AA/AAA, 1.2 V each) |
+
+Two NiMH cells give about 2.4 V for most of their charge, where two alkaline cells are nearly empty: with the
+thresholds for type 0 such a tag would show its low-battery icon for most of the charge.
+
+- **BATTERY** (20) `type`: use the thresholds of this type from now on: stored with the tag's settings, in use at
+  once (the next battery check, the icon). A tag ignores a type it doesn't list in TLV 19. Its next identify shows
+  the new type; a coordinator that wants to see it at once sends IDENTIFY after the ack.
+- **Kept:** across UNPAIR and pairing with another coordinator: the tag announces it in identify, and a coordinator
+  takes the tag's type as the setting. **Cleared** (back to type 0): by STORAGE, and where a tag has a factory reset,
+  by that.
+- A tag only changes its thresholds: how it measures stays the same. Which thresholds it has per type is the tag's
+  own business (they depend on its display and flash chip), TLV 19 only reports them.
 
 ## Bootloader update
 

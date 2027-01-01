@@ -41,6 +41,8 @@ to offer from it alone: no table of tag types is needed, and a new kind of tag w
 | 16 | 1-21 | `max name`: the most characters of a name the tag keeps (16 to 20), then its name, printable ASCII, empty when it has none ([6](06-commands.md#the-tags-name)). Sent by every tag with feature NAME |
 | 17 | n | segmented display: `version(=1) digits icons groups`, then per group `first count kind dotIcon dotAfter oneIcon` (kind 0 large, 1 small, 2 smallest; dotIcon the icon that is the group's decimal point, after digit dotAfter of the group; oneIcon a "1" in front of the group; FF none), then the icon names, ASCII, comma-separated. Icon `bg` is the background: set, the background is black and clear segments show white. A tag with TLV 17 and no TLV 03 has no pixels: the coordinator offers no pictures |
 | 18 | 4 | FW_MAX: the largest firmware image (bytes) the tag takes. Every tag that takes firmware updates should send it; a tag of a chip a coordinator doesn't know must, or it gets no firmware (the coordinator has no other way to know its limit). A coordinator sends no bigger image, and sends firmware to a tag without external flash only when it reports FW_MAX (the segmented tag: 0x7C00) ([10](10-firmware-update.md)) |
+| 19 | 2 + 9n | battery: `current entryLen`, then per type the tag takes (type 0 first) `type capacity(2) low(2) noUpdate(2) empty(2)`: capacity in mAh (0 unknown), the thresholds in mV as the tag measures them (at rest or with the radio on: the tag's choice): low (the low-battery icon), noUpdate (no firmware updates), empty (it stops using the radio). entryLen is 9 now; receivers skip extra bytes. It means "takes the BATTERY command" ([6](06-commands.md#battery-type)) |
+| 1A | 5 + 3n | energy: `perKB(2) image(2) n`, then n × `mode refresh(2)`: the charge of receiving a picture per KB on air, in µC; of an image besides its bytes and its refresh (decoding, storing), in µC; of a refresh in mode `mode` (as in TLV 0F; 0 for a tag without TLV 0F), in 0.1 mC. A mode it doesn't list is not known. See below |
 
 **New TLVs** (free: 0x19 and up) need no protocol change: the coordinator keeps unknown types as they are. Register the
 number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
@@ -69,7 +71,7 @@ number in [../definitions/oepl2.yaml](../definitions/oepl2.yaml) first.
 has it (formats in TLV 06, feature bits, CHECKIN caps, refresh modes). Version numbers mean nothing across chips. The
 one exception is old ZBS243 firmware from before a feature bit existed, which the coordinator judges by version.
 
-## Energy estimates (TLV 11 bytes 3..7, TLV 12)
+## Energy estimates (TLV 11 bytes 3..7, TLV 12, TLV 1A)
 
 A tag can say what its LED and its own operation cost, measured by its maker, so the coordinator can estimate the
 battery cost of an LED pattern without knowing the tag:
@@ -87,6 +89,19 @@ baseline_uA (TLV 12) = sleep × 0.1 + checkin × 0.1 / interval_s
 ```
 
 These are estimates: the reference measurement fitted 34 flashes within 6 % on one tag at 3.0 V.
+
+With TLV 1A the coordinator can also say what pictures cost, and with a capacity from TLV 19 how long a battery
+lasts:
+
+```
+picture_uC = image + perKB × KB_on_air + refresh(mode) × 100
+average_uA = baseline_uA + pictures_per_day × picture_uC / 86400 + LED patterns
+days       = capacity_mAh × 1000 / average_uA / 24
+```
+
+All of it is measured by the tag's maker at room temperature on a lab supply. Real cells give less: coin cells
+sag under the refresh's current pulses and in the cold, and self-discharge adds up over years. A coordinator shows
+the result as an estimate, in months rather than days.
 
 ## Chips
 

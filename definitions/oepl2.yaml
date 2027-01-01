@@ -92,6 +92,7 @@ groups:
       LABEL: {value: 17, doc: "op step args: stage and write the infopage's label block (feature LABEL, spec/14)"}
       NAME: {value: 18, doc: "name(0-20): the tag's own name, printable ASCII; empty clears it (feature NAME)"}
       SEGMENTS: {value: 19, doc: "id(4) digits(n) icons(2): what a segmented display shows (feature SEGMENTS, identify TLV SEGMENTS)"}
+      BATTERY: {value: 20, doc: "type: the kind of battery (OEPL2_BATT_*), kept by the tag; tags with identify TLV BATTERY"}
       BOOT_UPDATE: {value: 14, doc: "replace the bootloader with the one this firmware carries (feature BOOT_UPDATE; identify TLV BOOTLOADER)"}
 
   redraw_icon:
@@ -235,7 +236,17 @@ groups:
       NAME: {value: 0x16, doc: "max name(0-max): the tag's own name and the most characters it keeps (spec/06)"}
       SEGMENTS: {value: 0x17, doc: "a segmented display: version digits icons groups, the groups, the icon names (spec/07)"}
       FW_MAX: {value: 0x18, doc: "size(4): the largest firmware image the tag takes (spec/10)"}
+      BATTERY: {value: 0x19, doc: "current entryLen, then per battery type the tag takes: type capacity(2, mAh) low(2) noUpdate(2) empty(2), mV as the tag measures them (spec/07)"}
+      ENERGY: {value: 0x1A, doc: "perKB(2, uC) image(2, uC) n, then n x mode(1) refresh(2, 0.1 mC): what pictures cost (spec/07)"}
       BOOTLOADER: {value: 0x13, doc: "state version(2) [lastResult]: state 0 current, 1 an update is possible, 2 unknown bootloader, 3 update unfinished (the stub, no firmware updates); lastResult of the last BOOT_UPDATE"}
+
+  battery_type:
+    prefix: OEPL2_BATT
+    kind: value
+    doc: spec/06-commands.md
+    entries:
+      PRIMARY: {value: 0, doc: "cells that are not recharged: alkaline, lithium, coin cells (the default)"}
+      NIMH: {value: 1, doc: "NiMH cells, 1.2 V each (rechargeable AA/AAA)"}
 
   format:
     prefix: OEPL2_FMT
