@@ -24,6 +24,33 @@ Then open `http://<computer>:8470`. The first visit offers **Create the first ac
   `--public-url http://192.168.1.10:8470` (how other devices reach it, only needed behind NAT or a port mapping). Each
   can also be set in the environment: `OEPL2_PORT`, `OEPL2_HOST`, `OEPL2_DATA`, `OEPL2_PUBLIC_URL`.
 
+## Installing on Windows
+
+For Windows 10 and 11 (64-bit) there is an installer: `OEPL2-Coordinator-Setup-<version>.exe` on the coordinator's
+[releases page](https://github.com/OpenEPaperLink/OEPL2_Coordinator/releases). It brings its own Python, so nothing
+else is needed.
+
+1. Download the installer and run it. It isn't signed yet, so Windows shows *Windows protected your PC*: click *More
+   info*, then *Run anyway*. It asks for administrator rights (it installs a service).
+2. Leave *Let other computers on the network open the web UI* ticked if you want to use the coordinator from your
+   phone or another computer (it adds a Windows Firewall rule for port 8470).
+3. At the end it opens `http://localhost:8470`: create the first account. Later: Start menu, *OEPL2 Coordinator*.
+
+What to know:
+
+- **It runs as a Windows service**, "OEPL2 Coordinator": it starts with Windows, also when nobody is logged in, and
+  starts again if it stops. *Services* (services.msc) can stop or restart it.
+- **Your data** (tag keys, users, pictures, firmware) is in `C:\ProgramData\OEPL2 Coordinator\data`, readable only by
+  administrators (Windows asks for permission the first time you open it; the Start menu has a shortcut). Back it up:
+  without it every tag has to be paired again. The logs are in `C:\ProgramData\OEPL2 Coordinator\logs`.
+- **Updating:** run the installer of the new version. It stops the service, replaces the program and starts it again;
+  your data stays.
+- **Uninstalling** (Settings, Apps) asks whether to delete the data too; the default is to keep it.
+- **Access points on USB** show up as COM ports; Windows 10 and 11 need no driver for the ESP32-C6 and -H2. The
+  coordinator knows them by their serial number, so the USB port doesn't matter.
+- **Another port:** edit `OEPL2_PORT` in `C:\Program Files\OEPL2 Coordinator\oepl2-service.xml` (as administrator),
+  then restart the service. An update replaces this file, so note your change.
+
 ## Installing with Docker
 
 The coordinator also comes as a container image, `ghcr.io/openepaperlink/oepl2-coordinator`, for 64-bit PCs and
