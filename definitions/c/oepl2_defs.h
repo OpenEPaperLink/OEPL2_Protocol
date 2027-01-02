@@ -319,6 +319,7 @@
 #define OEPL2_M_OEPL1_DATA 0x33
 #define OEPL2_M_TX_POWER 0x34
 #define OEPL2_M_SCAN 0x35  /* mask(4) perChannel(2) slice gap(2): measure channels (AP fw 030D+) */
+#define OEPL2_M_RELEASE 0x36  /* "OEPL2-RELEASE": erase the link PSK and restart claimable (AP fw 0312, spec/12 Release) */
 
 /* link_event (spec/12-ap-link.md) */
 #define OEPL2_E_AP_READY 0xA0
@@ -342,5 +343,6 @@
 #define OEPL2_E_OEPL1_XFER 0xB2
 #define OEPL2_E_TXPOWER 0xB3
 #define OEPL2_E_SCAN 0xB4  /* 40 bytes per measured channel (spec/12 Channel measurement) */
+#define OEPL2_E_RELEASED 0xB5  /* status: 0 released (the AP restarts), 1 refused, 2 not stored */
 
 #endif /* OEPL2_DEFS_H */

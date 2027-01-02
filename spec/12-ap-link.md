@@ -37,12 +37,27 @@ An AP needs a link PSK before it can open a session.
   4. The AP keeps the PSK **pending** in RAM. It stores it only when a session opened with it succeeds (HELLO, then a
      SESSION whose MIC verifies under the pending PSK). A lost CLAIM_OK therefore leaves the AP unclaimed. A new CLAIM
      replaces a pending PSK, and a power cycle forgets it.
-  5. Then the AP has a PSK like any other: further CLAIMs get status 1. Only a reflash that erases the key, or a
-     CONFIG_SET over USB, sets a new one.
+  5. Then the AP has a PSK like any other: further CLAIMs get status 1. Only a reflash that erases the key, a
+     CONFIG_SET over USB, or a release by its coordinator (below) makes way for a new one.
 - **What it protects against:** a passive listener on the network learns nothing about the PSK. Someone who can
   intercept and change traffic during the claim (a man in the middle), or who claims the AP first, can take it over.
   That is why the window is short, why the coordinator warns before claiming, and why USB is the safer way where there
   is one. The coordinator shows the AP's MAC (from CONFIG_INFO) so it can be checked against the AP's label.
+
+### Release
+
+An AP stays with the coordinator that holds its PSK: it takes a new one only over USB or by a claim, and a claim only
+while it has none. To move an AP to another coordinator without a USB link or a reflash, its coordinator releases it:
+
+1. The coordinator sends RELEASE in its session (so only the holder of the PSK can). The payload is fixed, against a
+   stray record.
+2. The AP erases the PSK and its name, reads them back, and answers EV_RELEASED: status 0 when they are gone, else 2,
+   and then it keeps its PSK. Status 0: the AP restarts, which also drops every tag key it held and opens the claim
+   window of a fresh start.
+3. The new coordinator claims it within that window, as a new AP. The old one forgets the AP once it saw status 0.
+
+An AP that is released and not claimed in time has no PSK: it can be claimed after its next power-on, or provisioned
+over USB.
 
 ## Secure channel
 
@@ -82,6 +97,7 @@ Byte 0 is the type.
 | 33 OEPL1_DATA | c->a | `imageId(4) block offset(2) data(<= 1 KB)` |
 | 34 TX_POWER | c->a | `dBm` (int8): the radio clamps it to what it supports and answers B3 |
 | 35 SCAN | c->a | `mask(4) perChannel(2) slice gap(2)`: measure channels, see "Channel measurement" below. mask 0 stops a running scan |
+| 36 RELEASE | c->a | `"OEPL2-RELEASE"` (13 bytes ASCII): erase the link PSK and restart claimable, see "Release" above (AP fw 0312) |
 | A1 EV_JOIN | a->c | `tag(8) rssi lqi joinReq...` |
 | A2 EV_CHECKIN | a->c | `tag(8) ctr(4) rssi lqi cmdSeqSent(2) body` (the CHECKIN body as received, up to 64 bytes) |
 | A3 EV_BLOCK | a->c | `tag(8) imageId(4) block(2) sent retries noAck` |
@@ -101,6 +117,7 @@ Byte 0 is the type.
 | B2 EV_OEPL1_XFER | a->c | `tag(8) kind block parts frames lateMs(2)`: kind 0 block sent, 1 complete, 2 refused |
 | B3 EV_TXPOWER | a->c | `dBm` (int8): what the radio applied |
 | B4 EV_SCAN | a->c | 40 bytes per measured channel, see "Channel measurement" below |
+| B5 EV_RELEASED | a->c | `status`: 0 the PSK is erased and the AP restarts now; 1 refused (the payload isn't the one above), 2 not stored (the AP keeps its PSK) |
 
 ## AP behaviour
 

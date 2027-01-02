@@ -417,6 +417,7 @@ groups:
       OEPL1_DATA: {value: 0x33}
       TX_POWER: {value: 0x34}
       SCAN: {value: 0x35, doc: "mask(4) perChannel(2) slice gap(2): measure channels (AP fw 030D+)"}
+      RELEASE: {value: 0x36, doc: "\"OEPL2-RELEASE\": erase the link PSK and restart claimable (AP fw 0312, spec/12 Release)"}
 
   link_event:
     prefix: OEPL2_E
@@ -444,3 +445,4 @@ groups:
       OEPL1_XFER: {value: 0xB2}
       TXPOWER: {value: 0xB3}
       SCAN: {value: 0xB4, doc: "40 bytes per measured channel (spec/12 Channel measurement)"}
+      RELEASED: {value: 0xB5, doc: "status: 0 released (the AP restarts), 1 refused, 2 not stored"}
