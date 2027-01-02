@@ -34,8 +34,21 @@ The coordinator asks the AP for its address and offers *Set up over the network*
   listens on the network learns nothing. Someone who can intercept the connection during the setup, or who sets the
   AP up before you do, could take the AP over, and with it the keys of the tags it serves. Do it on a network you
   trust. Where the AP has USB, setting it up over USB is safer.
-- **Afterwards** the AP keeps its key; it can't be set up over the network again until it is reflashed (or given a
-  new key over USB).
+- **Afterwards** the AP keeps its key; it can't be set up over the network again until its coordinator releases it
+  (below), it is reflashed, or it gets a new key over USB.
+
+### Moving an AP to another coordinator
+
+An AP works for the coordinator that holds its link key. To move it: on the old coordinator, *Remove* it and tick
+**Release it, so another coordinator can claim it**. The AP erases its key and restarts. Then, within 10 minutes, add
+it on the new coordinator *By path*, without a link key, and set it up over the network (above).
+
+- Releasing needs AP firmware 0312 or later, and the AP must be connected.
+- Missed the 10 minutes? Switch the AP off and on (an OEPL1 AP moved to OEPL2: *Restart the radio* on its own web
+  page), and add it again.
+- Without releasing, *Remove* only makes the coordinator forget the AP: the AP keeps its key, and no other
+  coordinator can use it.
+- Its tags stay paired with the old coordinator: they move to its other APs.
 
 This needs AP firmware that supports it: ESP32 APs from the release after 030C. The EFR32 APs (experimental) have it
 too.
